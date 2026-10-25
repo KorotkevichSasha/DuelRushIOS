@@ -34,7 +34,7 @@ struct PracticeJournal {
     init(baseDirectory: URL? = nil) { self.baseDirectory = baseDirectory }
     private var writeOptions: Data.WritingOptions {
         #if os(iOS)
-        return [.atomic, .completeUntilFirstUserAuthentication]
+        return [.atomic, .completeFileProtectionUntilFirstUserAuthentication]
         #else
         return [.atomic]
         #endif
