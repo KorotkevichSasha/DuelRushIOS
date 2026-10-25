@@ -28,3 +28,10 @@ scripts/verify-windows.ps1
 *.pem
 *.key
 node_modules/
+# Superseded notes and one-time asset generation from the initial port.
+/APP_STORE_CHECKLIST.md
+/DESIGN_UPDATE.md
+/PORTING_STATUS.md
+/SERVER_DEPLOYMENT.md
+/scripts/make-source-bundle.py
+/scripts/prepare-assets.py
