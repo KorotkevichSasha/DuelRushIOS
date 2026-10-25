@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Tokens: Codable, Equatable {
+public struct Tokens: Codable, Equatable, Sendable {
     public let accessToken: String
     public let refreshToken: String
 }

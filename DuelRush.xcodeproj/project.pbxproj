@@ -1,177 +1,544 @@
 // !$*UTF8*$!
 {
 	archiveVersion = 1;
-	classes = {};
+	classes = {
+	};
 	objectVersion = 56;
 	objects = {
-/* Begin PBXFileReference section */
-		922560C52EC1F921D04A354E = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/App/AppState.swift"; sourceTree = "<group>"; };
-		1A57D9397A13979CF5306DC1 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/App/DuelRushApp.swift"; sourceTree = "<group>"; };
-		4295F295F681485FE512E846 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/APIClient.swift"; sourceTree = "<group>"; };
-		081BD803B696114F20803F20 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/AnswerEvaluator.swift"; sourceTree = "<group>"; };
-		CE98D1E62A75CFA5FC8BD369 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/CommercePreview.swift"; sourceTree = "<group>"; };
-		B66DAEF66836061083456F0A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/DuelFeatures.swift"; sourceTree = "<group>"; };
-		3D79D44234AF101BC0E6FA00 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/FriendInvites.swift"; sourceTree = "<group>"; };
-		3F15599A323E94A673175A29 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/LearningProgress.swift"; sourceTree = "<group>"; };
-		735AC2D85D6A92CA156B2378 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/LocalAccountIdentity.swift"; sourceTree = "<group>"; };
-		0ED455069F93D7954D9BA109 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/Models.swift"; sourceTree = "<group>"; };
-		70F9C94050D4AEB76D86DCFD = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/OfflineDuelRules.swift"; sourceTree = "<group>"; };
-		43C8B81546485AFB37CBA373 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/PracticeJournal.swift"; sourceTree = "<group>"; };
-		31D11F54B353A1CC6586273A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/QuestionPresentation.swift"; sourceTree = "<group>"; };
-		DE3A582126E6420195D4B3CA = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/QuizEngine.swift"; sourceTree = "<group>"; };
-		E1E2F1D5D009ABC32005B888 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/STOMPFrame.swift"; sourceTree = "<group>"; };
-		274B2B85E0B0E6B57D5BF44C = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/SpeechSimilarity.swift"; sourceTree = "<group>"; };
-		BCDC55B3098D67FD4A6031B2 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/TokenVault.swift"; sourceTree = "<group>"; };
-		72DB91F59C366029FBF2636F = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Core/WorkoutMode.swift"; sourceTree = "<group>"; };
-		42FF52C4D53F039B7D9E92DB = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Services/ApplePurchases.swift"; sourceTree = "<group>"; };
-		0F940D4CBC7254F16A419B8F = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Services/DuelChatController.swift"; sourceTree = "<group>"; };
-		AEC4B9227DF076001FD137FF = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Services/DuelSocket.swift"; sourceTree = "<group>"; };
-		020C5401B8F58BCC6FA44DCB = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Services/GoogleLogin.swift"; sourceTree = "<group>"; };
-		A197B3AC3831FF6A88D42223 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Services/InteractionFeedback.swift"; sourceTree = "<group>"; };
-		71163FEB2D80BF61AFE7EC7E = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Services/KeychainVault.swift"; sourceTree = "<group>"; };
-		C4D7BC52BA88F42202600628 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Services/SpeechController.swift"; sourceTree = "<group>"; };
-		C1EF73483614320D1BBE22E7 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Services/StudyReminder.swift"; sourceTree = "<group>"; };
-		6F860C9D8EC0A617A478B572 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/AppleLoginButton.swift"; sourceTree = "<group>"; };
-		E0BFAE517336E287350BDE1C = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/AppleShopView.swift"; sourceTree = "<group>"; };
-		882BBD793407B56092E9DF2F = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/ArenaView.swift"; sourceTree = "<group>"; };
-		B45C69D1C867035B27DDD897 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/AuthView.swift"; sourceTree = "<group>"; };
-		DA6DA843A5EB3EAB8B8D9249 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/CommercePreviewView.swift"; sourceTree = "<group>"; };
-		464624815CD20BFE96BAABAF = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/Components.swift"; sourceTree = "<group>"; };
-		BFE20F2C7559B87CB0D89A3A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/DesignSystem.swift"; sourceTree = "<group>"; };
-		96BA71401FA0A5796678F28A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/DuelChatView.swift"; sourceTree = "<group>"; };
-		C878875ABAB738D7B8810D55 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/DuelOutcomeView.swift"; sourceTree = "<group>"; };
-		736F5CE261284DF84C610C74 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/FeaturePreviewView.swift"; sourceTree = "<group>"; };
-		9ABE8363A2DF66D5E828FD67 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/FriendInviteView.swift"; sourceTree = "<group>"; };
-		BCA6358E0A72734AB88259BB = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/FriendsView.swift"; sourceTree = "<group>"; };
-		12A2F64FE3C062A15624CB9E = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/LearnView.swift"; sourceTree = "<group>"; };
-		149FCEADDBB5D5FC85E9BBDE = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/ListeningView.swift"; sourceTree = "<group>"; };
-		27D9B2C2E0F167D18251CC1C = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/OnboardingView.swift"; sourceTree = "<group>"; };
-		1BB967B50D72072AA04114E1 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/ProfileView.swift"; sourceTree = "<group>"; };
-		6AE77B065CCBB1598006D79C = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/ProgressViews.swift"; sourceTree = "<group>"; };
-		B7A5DD064ED7BE8EEF8993A8 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/RankingView.swift"; sourceTree = "<group>"; };
-		3C3FBE30AA2FA772CD66CFA8 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/StoreView.swift"; sourceTree = "<group>"; };
-		2453684261E421B8E4C2C354 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/WorkoutAnswerInput.swift"; sourceTree = "<group>"; };
-		F9237D772DF2565E4B09D735 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DuelRush/Views/WorkoutView.swift"; sourceTree = "<group>"; };
-		BC1AC9B0EF82F81289881A0C = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "DuelRush/Resources/Assets.xcassets"; sourceTree = "<group>"; };
-		84FBF04423137438148D5D4C = { isa = PBXFileReference; lastKnownFileType = text.json; path = "DuelRush/Resources/offline-questions.json"; sourceTree = "<group>"; };
-		D366C675657DCD56B2E61E62 = { isa = PBXFileReference; lastKnownFileType = text.json; path = "DuelRush/Resources/daily-tips.json"; sourceTree = "<group>"; };
-		7C7D24335EBCB6222C2D50D1 = { isa = PBXFileReference; lastKnownFileType = text.xml; path = "DuelRush/Resources/PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
-		693E350AAF04D34D9A34AD20 = { isa = PBXFileReference; lastKnownFileType = audio.wav; path = "DuelRush/Resources/ui_tap.wav"; sourceTree = "<group>"; };
-		AFBB5413BB738F4700F8D8A9 = { isa = PBXFileReference; lastKnownFileType = audio.wav; path = "DuelRush/Resources/ui_correct.wav"; sourceTree = "<group>"; };
-		EC89A448A2A654622590B68C = { isa = PBXFileReference; lastKnownFileType = audio.wav; path = "DuelRush/Resources/ui_incorrect.wav"; sourceTree = "<group>"; };
-		A9353AD190ED4680937DDD23 = { isa = PBXFileReference; lastKnownFileType = audio.wav; path = "DuelRush/Resources/ui_reward.wav"; sourceTree = "<group>"; };
-		30A34A3979ACA1C2DBED3AE3 = { isa = PBXFileReference; lastKnownFileType = text.xml; path = "DuelRush/Resources/Info.plist"; sourceTree = "<group>"; };
-		FE32A9C6A80F2A4A63062F4C = { isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "DuelRush/Resources/SignIn.xcconfig"; sourceTree = "<group>"; };
-		D09E33066812F2BF9ED0E478 = { isa = PBXFileReference; lastKnownFileType = text.xml; path = "DuelRush/Resources/DuelRush.entitlements"; sourceTree = "<group>"; };
-		A8792157CB4F27FB949C035F = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuelRush.app; sourceTree = BUILT_PRODUCTS_DIR; };
-/* End PBXFileReference section */
 
 /* Begin PBXBuildFile section */
-		BB4FD635C7DA0FF4B54FE673 = { isa = PBXBuildFile; fileRef = 922560C52EC1F921D04A354E; };
-		3A52D2959FD2502DB217B79E = { isa = PBXBuildFile; fileRef = 1A57D9397A13979CF5306DC1; };
-		58902A2CE3E05EEC69DC535F = { isa = PBXBuildFile; fileRef = 4295F295F681485FE512E846; };
-		3339B8FD3E13D7022BE4AE3D = { isa = PBXBuildFile; fileRef = 081BD803B696114F20803F20; };
-		31249A2FC3E7C65694ECBB92 = { isa = PBXBuildFile; fileRef = CE98D1E62A75CFA5FC8BD369; };
-		A3F697ED72EA3C475507B587 = { isa = PBXBuildFile; fileRef = B66DAEF66836061083456F0A; };
-		F183BCFE933D7D920F20258B = { isa = PBXBuildFile; fileRef = 3D79D44234AF101BC0E6FA00; };
-		2CF84DA7B7719C4C2E471169 = { isa = PBXBuildFile; fileRef = 3F15599A323E94A673175A29; };
-		0B0CFBC9C52E79781B4EA18C = { isa = PBXBuildFile; fileRef = 735AC2D85D6A92CA156B2378; };
-		772A09750843419551347FA9 = { isa = PBXBuildFile; fileRef = 0ED455069F93D7954D9BA109; };
-		246C69354F20D2EB6973FDF4 = { isa = PBXBuildFile; fileRef = 70F9C94050D4AEB76D86DCFD; };
-		52635F00DE9588AF6E68DA1D = { isa = PBXBuildFile; fileRef = 43C8B81546485AFB37CBA373; };
-		E05A62B3A0EA1F2B12C57575 = { isa = PBXBuildFile; fileRef = 31D11F54B353A1CC6586273A; };
-		101971D0F88D2540B8CC1631 = { isa = PBXBuildFile; fileRef = DE3A582126E6420195D4B3CA; };
-		18820F8F5E29F3C658689275 = { isa = PBXBuildFile; fileRef = E1E2F1D5D009ABC32005B888; };
-		5DE1BBE1988BEEF1F4986377 = { isa = PBXBuildFile; fileRef = 274B2B85E0B0E6B57D5BF44C; };
-		FA92C7DE690D17C84943DE0F = { isa = PBXBuildFile; fileRef = BCDC55B3098D67FD4A6031B2; };
-		CDDCC85169312D2224798851 = { isa = PBXBuildFile; fileRef = 72DB91F59C366029FBF2636F; };
-		1EC0578C7EB5476118043951 = { isa = PBXBuildFile; fileRef = 42FF52C4D53F039B7D9E92DB; };
-		11A284DFA9523E74A1A1BD56 = { isa = PBXBuildFile; fileRef = 0F940D4CBC7254F16A419B8F; };
-		B9E2675C28F2C72AA5C801F0 = { isa = PBXBuildFile; fileRef = AEC4B9227DF076001FD137FF; };
-		9121D2F5F89E6DF7CDE03B14 = { isa = PBXBuildFile; fileRef = 020C5401B8F58BCC6FA44DCB; };
-		C974669FA011195BDF7F8D14 = { isa = PBXBuildFile; fileRef = A197B3AC3831FF6A88D42223; };
-		4FB696CAF0585FF9C3950430 = { isa = PBXBuildFile; fileRef = 71163FEB2D80BF61AFE7EC7E; };
-		88FAAFD10E3E78F9759A90FB = { isa = PBXBuildFile; fileRef = C4D7BC52BA88F42202600628; };
-		E16E5EF7961706124D65395F = { isa = PBXBuildFile; fileRef = C1EF73483614320D1BBE22E7; };
-		CFD3EDFD185EA84F21C3F17C = { isa = PBXBuildFile; fileRef = 6F860C9D8EC0A617A478B572; };
-		E98ED15DA7CBB56D17BE3206 = { isa = PBXBuildFile; fileRef = E0BFAE517336E287350BDE1C; };
-		2EAAE5EC51876B9E467837AA = { isa = PBXBuildFile; fileRef = 882BBD793407B56092E9DF2F; };
-		BC5E1C622E65194AB19A39AD = { isa = PBXBuildFile; fileRef = B45C69D1C867035B27DDD897; };
-		E249D091D9408A36F4D7B147 = { isa = PBXBuildFile; fileRef = DA6DA843A5EB3EAB8B8D9249; };
-		2923B45D2A7C6E34F82C7D24 = { isa = PBXBuildFile; fileRef = 464624815CD20BFE96BAABAF; };
-		DE569D7AF520650AE71E6FF1 = { isa = PBXBuildFile; fileRef = BFE20F2C7559B87CB0D89A3A; };
-		CD0EB2D507851FD0A6598323 = { isa = PBXBuildFile; fileRef = 96BA71401FA0A5796678F28A; };
-		25E00F425BC10EC33103B86C = { isa = PBXBuildFile; fileRef = C878875ABAB738D7B8810D55; };
-		D50F969D55DEAB8356B3BE94 = { isa = PBXBuildFile; fileRef = 736F5CE261284DF84C610C74; };
-		F5261BEF6BB180BD470AED6F = { isa = PBXBuildFile; fileRef = 9ABE8363A2DF66D5E828FD67; };
-		C625236695DBA17C7DB0A9F0 = { isa = PBXBuildFile; fileRef = BCA6358E0A72734AB88259BB; };
-		9D81C9B1DD80D1C2A3602A36 = { isa = PBXBuildFile; fileRef = 12A2F64FE3C062A15624CB9E; };
-		E74CC2F264CD1DECDF246C08 = { isa = PBXBuildFile; fileRef = 149FCEADDBB5D5FC85E9BBDE; };
-		80F4A24C28F9DC8009F66ECD = { isa = PBXBuildFile; fileRef = 27D9B2C2E0F167D18251CC1C; };
-		F3C695154C42091AFC04CFB0 = { isa = PBXBuildFile; fileRef = 1BB967B50D72072AA04114E1; };
-		7E94F62F88188DD287C4B777 = { isa = PBXBuildFile; fileRef = 6AE77B065CCBB1598006D79C; };
-		BB1C7DC027DAB639140B3D4E = { isa = PBXBuildFile; fileRef = B7A5DD064ED7BE8EEF8993A8; };
-		7A29EF1FE69F4669F03609A9 = { isa = PBXBuildFile; fileRef = 3C3FBE30AA2FA772CD66CFA8; };
-		9396BA6E2659E10775C4AB4A = { isa = PBXBuildFile; fileRef = 2453684261E421B8E4C2C354; };
-		FC15B220964CDAF953E409CA = { isa = PBXBuildFile; fileRef = F9237D772DF2565E4B09D735; };
-		466654963EF8986F0EE62A9E = { isa = PBXBuildFile; fileRef = BC1AC9B0EF82F81289881A0C; };
-		119E825102C80604DCB2A816 = { isa = PBXBuildFile; fileRef = 84FBF04423137438148D5D4C; };
-		F7B8343E25152C9409F09235 = { isa = PBXBuildFile; fileRef = D366C675657DCD56B2E61E62; };
-		011E6E44E2583F14BB76AE1F = { isa = PBXBuildFile; fileRef = 7C7D24335EBCB6222C2D50D1; };
-		EF5F6B74B6F12568BC419CF9 = { isa = PBXBuildFile; fileRef = 693E350AAF04D34D9A34AD20; };
-		626AD31F51B77C507A3F1E34 = { isa = PBXBuildFile; fileRef = AFBB5413BB738F4700F8D8A9; };
-		371B55415D8203625272CC44 = { isa = PBXBuildFile; fileRef = EC89A448A2A654622590B68C; };
-		FEE99C206F492C73D61886F4 = { isa = PBXBuildFile; fileRef = A9353AD190ED4680937DDD23; };
-		9B827CAE460CA0FC38CD188F = { isa = PBXBuildFile; productRef = 2F39C64BCD1B05E3BB1AAF80; };
-		F0FE722730595EE56BC74933 = { isa = PBXBuildFile; productRef = 6EAE7FC30B6E589AEBDC855C; };
+		011E6E44E2583F14BB76AE1F /* DuelRush/Resources/PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7C7D24335EBCB6222C2D50D1 /* DuelRush/Resources/PrivacyInfo.xcprivacy */; };
+		0B0CFBC9C52E79781B4EA18C /* DuelRush/Core/LocalAccountIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 735AC2D85D6A92CA156B2378 /* DuelRush/Core/LocalAccountIdentity.swift */; };
+		101971D0F88D2540B8CC1631 /* DuelRush/Core/QuizEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3A582126E6420195D4B3CA /* DuelRush/Core/QuizEngine.swift */; };
+		119E825102C80604DCB2A816 /* DuelRush/Resources/offline-questions.json in Resources */ = {isa = PBXBuildFile; fileRef = 84FBF04423137438148D5D4C /* DuelRush/Resources/offline-questions.json */; };
+		11A284DFA9523E74A1A1BD56 /* DuelRush/Services/DuelChatController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F940D4CBC7254F16A419B8F /* DuelRush/Services/DuelChatController.swift */; };
+		18820F8F5E29F3C658689275 /* DuelRush/Core/STOMPFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1E2F1D5D009ABC32005B888 /* DuelRush/Core/STOMPFrame.swift */; };
+		1EC0578C7EB5476118043951 /* DuelRush/Services/ApplePurchases.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42FF52C4D53F039B7D9E92DB /* DuelRush/Services/ApplePurchases.swift */; };
+		246C69354F20D2EB6973FDF4 /* DuelRush/Core/OfflineDuelRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70F9C94050D4AEB76D86DCFD /* DuelRush/Core/OfflineDuelRules.swift */; };
+		25E00F425BC10EC33103B86C /* DuelRush/Views/DuelOutcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C878875ABAB738D7B8810D55 /* DuelRush/Views/DuelOutcomeView.swift */; };
+		2923B45D2A7C6E34F82C7D24 /* DuelRush/Views/Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464624815CD20BFE96BAABAF /* DuelRush/Views/Components.swift */; };
+		2CF84DA7B7719C4C2E471169 /* DuelRush/Core/LearningProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F15599A323E94A673175A29 /* DuelRush/Core/LearningProgress.swift */; };
+		2EAAE5EC51876B9E467837AA /* DuelRush/Views/ArenaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 882BBD793407B56092E9DF2F /* DuelRush/Views/ArenaView.swift */; };
+		31249A2FC3E7C65694ECBB92 /* DuelRush/Core/CommercePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE98D1E62A75CFA5FC8BD369 /* DuelRush/Core/CommercePreview.swift */; };
+		3339B8FD3E13D7022BE4AE3D /* DuelRush/Core/AnswerEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081BD803B696114F20803F20 /* DuelRush/Core/AnswerEvaluator.swift */; };
+		371B55415D8203625272CC44 /* DuelRush/Resources/ui_incorrect.wav in Resources */ = {isa = PBXBuildFile; fileRef = EC89A448A2A654622590B68C /* DuelRush/Resources/ui_incorrect.wav */; };
+		3A52D2959FD2502DB217B79E /* DuelRush/App/DuelRushApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A57D9397A13979CF5306DC1 /* DuelRush/App/DuelRushApp.swift */; };
+		466654963EF8986F0EE62A9E /* DuelRush/Resources/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BC1AC9B0EF82F81289881A0C /* DuelRush/Resources/Assets.xcassets */; };
+		4FB696CAF0585FF9C3950430 /* DuelRush/Services/KeychainVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71163FEB2D80BF61AFE7EC7E /* DuelRush/Services/KeychainVault.swift */; };
+		52635F00DE9588AF6E68DA1D /* DuelRush/Core/PracticeJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43C8B81546485AFB37CBA373 /* DuelRush/Core/PracticeJournal.swift */; };
+		58902A2CE3E05EEC69DC535F /* DuelRush/Core/APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4295F295F681485FE512E846 /* DuelRush/Core/APIClient.swift */; };
+		5DE1BBE1988BEEF1F4986377 /* DuelRush/Core/SpeechSimilarity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274B2B85E0B0E6B57D5BF44C /* DuelRush/Core/SpeechSimilarity.swift */; };
+		626AD31F51B77C507A3F1E34 /* DuelRush/Resources/ui_correct.wav in Resources */ = {isa = PBXBuildFile; fileRef = AFBB5413BB738F4700F8D8A9 /* DuelRush/Resources/ui_correct.wav */; };
+		772A09750843419551347FA9 /* DuelRush/Core/Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ED455069F93D7954D9BA109 /* DuelRush/Core/Models.swift */; };
+		7A29EF1FE69F4669F03609A9 /* DuelRush/Views/StoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3FBE30AA2FA772CD66CFA8 /* DuelRush/Views/StoreView.swift */; };
+		7E94F62F88188DD287C4B777 /* DuelRush/Views/ProgressViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE77B065CCBB1598006D79C /* DuelRush/Views/ProgressViews.swift */; };
+		80F4A24C28F9DC8009F66ECD /* DuelRush/Views/OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D9B2C2E0F167D18251CC1C /* DuelRush/Views/OnboardingView.swift */; };
+		88FAAFD10E3E78F9759A90FB /* DuelRush/Services/SpeechController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4D7BC52BA88F42202600628 /* DuelRush/Services/SpeechController.swift */; };
+		9121D2F5F89E6DF7CDE03B14 /* DuelRush/Services/GoogleLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 020C5401B8F58BCC6FA44DCB /* DuelRush/Services/GoogleLogin.swift */; };
+		9396BA6E2659E10775C4AB4A /* DuelRush/Views/WorkoutAnswerInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2453684261E421B8E4C2C354 /* DuelRush/Views/WorkoutAnswerInput.swift */; };
+		9B827CAE460CA0FC38CD188F /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 2F39C64BCD1B05E3BB1AAF80 /* GoogleSignIn */; };
+		9D81C9B1DD80D1C2A3602A36 /* DuelRush/Views/LearnView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A2F64FE3C062A15624CB9E /* DuelRush/Views/LearnView.swift */; };
+		A3F697ED72EA3C475507B587 /* DuelRush/Core/DuelFeatures.swift in Sources */ = {isa = PBXBuildFile; fileRef = B66DAEF66836061083456F0A /* DuelRush/Core/DuelFeatures.swift */; };
+		B9E2675C28F2C72AA5C801F0 /* DuelRush/Services/DuelSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEC4B9227DF076001FD137FF /* DuelRush/Services/DuelSocket.swift */; };
+		BB1C7DC027DAB639140B3D4E /* DuelRush/Views/RankingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A5DD064ED7BE8EEF8993A8 /* DuelRush/Views/RankingView.swift */; };
+		BB4FD635C7DA0FF4B54FE673 /* DuelRush/App/AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 922560C52EC1F921D04A354E /* DuelRush/App/AppState.swift */; };
+		BC5E1C622E65194AB19A39AD /* DuelRush/Views/AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B45C69D1C867035B27DDD897 /* DuelRush/Views/AuthView.swift */; };
+		C625236695DBA17C7DB0A9F0 /* DuelRush/Views/FriendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCA6358E0A72734AB88259BB /* DuelRush/Views/FriendsView.swift */; };
+		C974669FA011195BDF7F8D14 /* DuelRush/Services/InteractionFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = A197B3AC3831FF6A88D42223 /* DuelRush/Services/InteractionFeedback.swift */; };
+		CD0EB2D507851FD0A6598323 /* DuelRush/Views/DuelChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96BA71401FA0A5796678F28A /* DuelRush/Views/DuelChatView.swift */; };
+		CDDCC85169312D2224798851 /* DuelRush/Core/WorkoutMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72DB91F59C366029FBF2636F /* DuelRush/Core/WorkoutMode.swift */; };
+		CFD3EDFD185EA84F21C3F17C /* DuelRush/Views/AppleLoginButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F860C9D8EC0A617A478B572 /* DuelRush/Views/AppleLoginButton.swift */; };
+		D50F969D55DEAB8356B3BE94 /* DuelRush/Views/FeaturePreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736F5CE261284DF84C610C74 /* DuelRush/Views/FeaturePreviewView.swift */; };
+		DE569D7AF520650AE71E6FF1 /* DuelRush/Views/DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE20F2C7559B87CB0D89A3A /* DuelRush/Views/DesignSystem.swift */; };
+		E05A62B3A0EA1F2B12C57575 /* DuelRush/Core/QuestionPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D11F54B353A1CC6586273A /* DuelRush/Core/QuestionPresentation.swift */; };
+		E16E5EF7961706124D65395F /* DuelRush/Services/StudyReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1EF73483614320D1BBE22E7 /* DuelRush/Services/StudyReminder.swift */; };
+		E249D091D9408A36F4D7B147 /* DuelRush/Views/CommercePreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA6DA843A5EB3EAB8B8D9249 /* DuelRush/Views/CommercePreviewView.swift */; };
+		E74CC2F264CD1DECDF246C08 /* DuelRush/Views/ListeningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149FCEADDBB5D5FC85E9BBDE /* DuelRush/Views/ListeningView.swift */; };
+		E98ED15DA7CBB56D17BE3206 /* DuelRush/Views/AppleShopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0BFAE517336E287350BDE1C /* DuelRush/Views/AppleShopView.swift */; };
+		EF5F6B74B6F12568BC419CF9 /* DuelRush/Resources/ui_tap.wav in Resources */ = {isa = PBXBuildFile; fileRef = 693E350AAF04D34D9A34AD20 /* DuelRush/Resources/ui_tap.wav */; };
+		F0FE722730595EE56BC74933 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 6EAE7FC30B6E589AEBDC855C /* GoogleSignInSwift */; };
+		F183BCFE933D7D920F20258B /* DuelRush/Core/FriendInvites.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D79D44234AF101BC0E6FA00 /* DuelRush/Core/FriendInvites.swift */; };
+		F3C695154C42091AFC04CFB0 /* DuelRush/Views/ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BB967B50D72072AA04114E1 /* DuelRush/Views/ProfileView.swift */; };
+		F5261BEF6BB180BD470AED6F /* DuelRush/Views/FriendInviteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABE8363A2DF66D5E828FD67 /* DuelRush/Views/FriendInviteView.swift */; };
+		F7B8343E25152C9409F09235 /* DuelRush/Resources/daily-tips.json in Resources */ = {isa = PBXBuildFile; fileRef = D366C675657DCD56B2E61E62 /* DuelRush/Resources/daily-tips.json */; };
+		FA92C7DE690D17C84943DE0F /* DuelRush/Core/TokenVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCDC55B3098D67FD4A6031B2 /* DuelRush/Core/TokenVault.swift */; };
+		FC15B220964CDAF953E409CA /* DuelRush/Views/WorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9237D772DF2565E4B09D735 /* DuelRush/Views/WorkoutView.swift */; };
+		FEE99C206F492C73D61886F4 /* DuelRush/Resources/ui_reward.wav in Resources */ = {isa = PBXBuildFile; fileRef = A9353AD190ED4680937DDD23 /* DuelRush/Resources/ui_reward.wav */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXGroup section */
-		0035FE99EA2940F7FA633A58 = { isa = PBXGroup; children = (26528A5FC3CFAE9924D0FA33, 5BAB63C60BF318DAB40A4F04,); sourceTree = "<group>"; };
-		26528A5FC3CFAE9924D0FA33 = { isa = PBXGroup; children = (922560C52EC1F921D04A354E, 1A57D9397A13979CF5306DC1, 4295F295F681485FE512E846, 081BD803B696114F20803F20, CE98D1E62A75CFA5FC8BD369, B66DAEF66836061083456F0A, 3D79D44234AF101BC0E6FA00, 3F15599A323E94A673175A29, 735AC2D85D6A92CA156B2378, 0ED455069F93D7954D9BA109, 70F9C94050D4AEB76D86DCFD, 43C8B81546485AFB37CBA373, 31D11F54B353A1CC6586273A, DE3A582126E6420195D4B3CA, E1E2F1D5D009ABC32005B888, 274B2B85E0B0E6B57D5BF44C, BCDC55B3098D67FD4A6031B2, 72DB91F59C366029FBF2636F, 42FF52C4D53F039B7D9E92DB, 0F940D4CBC7254F16A419B8F, AEC4B9227DF076001FD137FF, 020C5401B8F58BCC6FA44DCB, A197B3AC3831FF6A88D42223, 71163FEB2D80BF61AFE7EC7E, C4D7BC52BA88F42202600628, C1EF73483614320D1BBE22E7, 6F860C9D8EC0A617A478B572, E0BFAE517336E287350BDE1C, 882BBD793407B56092E9DF2F, B45C69D1C867035B27DDD897, DA6DA843A5EB3EAB8B8D9249, 464624815CD20BFE96BAABAF, BFE20F2C7559B87CB0D89A3A, 96BA71401FA0A5796678F28A, C878875ABAB738D7B8810D55, 736F5CE261284DF84C610C74, 9ABE8363A2DF66D5E828FD67, BCA6358E0A72734AB88259BB, 12A2F64FE3C062A15624CB9E, 149FCEADDBB5D5FC85E9BBDE, 27D9B2C2E0F167D18251CC1C, 1BB967B50D72072AA04114E1, 6AE77B065CCBB1598006D79C, B7A5DD064ED7BE8EEF8993A8, 3C3FBE30AA2FA772CD66CFA8, 2453684261E421B8E4C2C354, F9237D772DF2565E4B09D735, BC1AC9B0EF82F81289881A0C, 84FBF04423137438148D5D4C, D366C675657DCD56B2E61E62, 7C7D24335EBCB6222C2D50D1, 693E350AAF04D34D9A34AD20, AFBB5413BB738F4700F8D8A9, EC89A448A2A654622590B68C, A9353AD190ED4680937DDD23, 30A34A3979ACA1C2DBED3AE3, FE32A9C6A80F2A4A63062F4C, D09E33066812F2BF9ED0E478,); name = DuelRush; sourceTree = "<group>"; };
-		5BAB63C60BF318DAB40A4F04 = { isa = PBXGroup; children = (A8792157CB4F27FB949C035F,); name = Products; sourceTree = "<group>"; };
-/* End PBXGroup section */
-
-/* Begin PBXSourcesBuildPhase section */
-		25C0F6508062A578DA9C6120 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (BB4FD635C7DA0FF4B54FE673, 3A52D2959FD2502DB217B79E, 58902A2CE3E05EEC69DC535F, 3339B8FD3E13D7022BE4AE3D, 31249A2FC3E7C65694ECBB92, A3F697ED72EA3C475507B587, F183BCFE933D7D920F20258B, 2CF84DA7B7719C4C2E471169, 0B0CFBC9C52E79781B4EA18C, 772A09750843419551347FA9, 246C69354F20D2EB6973FDF4, 52635F00DE9588AF6E68DA1D, E05A62B3A0EA1F2B12C57575, 101971D0F88D2540B8CC1631, 18820F8F5E29F3C658689275, 5DE1BBE1988BEEF1F4986377, FA92C7DE690D17C84943DE0F, CDDCC85169312D2224798851, 1EC0578C7EB5476118043951, 11A284DFA9523E74A1A1BD56, B9E2675C28F2C72AA5C801F0, 9121D2F5F89E6DF7CDE03B14, C974669FA011195BDF7F8D14, 4FB696CAF0585FF9C3950430, 88FAAFD10E3E78F9759A90FB, E16E5EF7961706124D65395F, CFD3EDFD185EA84F21C3F17C, E98ED15DA7CBB56D17BE3206, 2EAAE5EC51876B9E467837AA, BC5E1C622E65194AB19A39AD, E249D091D9408A36F4D7B147, 2923B45D2A7C6E34F82C7D24, DE569D7AF520650AE71E6FF1, CD0EB2D507851FD0A6598323, 25E00F425BC10EC33103B86C, D50F969D55DEAB8356B3BE94, F5261BEF6BB180BD470AED6F, C625236695DBA17C7DB0A9F0, 9D81C9B1DD80D1C2A3602A36, E74CC2F264CD1DECDF246C08, 80F4A24C28F9DC8009F66ECD, F3C695154C42091AFC04CFB0, 7E94F62F88188DD287C4B777, BB1C7DC027DAB639140B3D4E, 7A29EF1FE69F4669F03609A9, 9396BA6E2659E10775C4AB4A, FC15B220964CDAF953E409CA,); runOnlyForDeploymentPostprocessing = 0; };
-/* End PBXSourcesBuildPhase section */
-
-/* Begin PBXResourcesBuildPhase section */
-		4F0E9CC917A96D222D322AB3 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (466654963EF8986F0EE62A9E, 119E825102C80604DCB2A816, F7B8343E25152C9409F09235, 011E6E44E2583F14BB76AE1F, EF5F6B74B6F12568BC419CF9, 626AD31F51B77C507A3F1E34, 371B55415D8203625272CC44, FEE99C206F492C73D61886F4,); runOnlyForDeploymentPostprocessing = 0; };
-/* End PBXResourcesBuildPhase section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		4C45C09AC88DFB4D4368AB38 = { isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/google/GoogleSignIn-iOS"; requirement = { kind = exactVersion; version = 9.0.0; }; };
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		2F39C64BCD1B05E3BB1AAF80 = { isa = XCSwiftPackageProductDependency; package = 4C45C09AC88DFB4D4368AB38; productName = GoogleSignIn; };
-		6EAE7FC30B6E589AEBDC855C = { isa = XCSwiftPackageProductDependency; package = 4C45C09AC88DFB4D4368AB38; productName = GoogleSignInSwift; };
-/* End XCSwiftPackageProductDependency section */
+/* Begin PBXFileReference section */
+		020C5401B8F58BCC6FA44DCB /* DuelRush/Services/GoogleLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Services/GoogleLogin.swift; sourceTree = "<group>"; };
+		081BD803B696114F20803F20 /* DuelRush/Core/AnswerEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/AnswerEvaluator.swift; sourceTree = "<group>"; };
+		0ED455069F93D7954D9BA109 /* DuelRush/Core/Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/Models.swift; sourceTree = "<group>"; };
+		0F940D4CBC7254F16A419B8F /* DuelRush/Services/DuelChatController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Services/DuelChatController.swift; sourceTree = "<group>"; };
+		12A2F64FE3C062A15624CB9E /* DuelRush/Views/LearnView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/LearnView.swift; sourceTree = "<group>"; };
+		149FCEADDBB5D5FC85E9BBDE /* DuelRush/Views/ListeningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/ListeningView.swift; sourceTree = "<group>"; };
+		1A57D9397A13979CF5306DC1 /* DuelRush/App/DuelRushApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/App/DuelRushApp.swift; sourceTree = "<group>"; };
+		1BB967B50D72072AA04114E1 /* DuelRush/Views/ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/ProfileView.swift; sourceTree = "<group>"; };
+		2453684261E421B8E4C2C354 /* DuelRush/Views/WorkoutAnswerInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/WorkoutAnswerInput.swift; sourceTree = "<group>"; };
+		274B2B85E0B0E6B57D5BF44C /* DuelRush/Core/SpeechSimilarity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/SpeechSimilarity.swift; sourceTree = "<group>"; };
+		27D9B2C2E0F167D18251CC1C /* DuelRush/Views/OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/OnboardingView.swift; sourceTree = "<group>"; };
+		30A34A3979ACA1C2DBED3AE3 /* DuelRush/Resources/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = DuelRush/Resources/Info.plist; sourceTree = "<group>"; };
+		31D11F54B353A1CC6586273A /* DuelRush/Core/QuestionPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/QuestionPresentation.swift; sourceTree = "<group>"; };
+		3C3FBE30AA2FA772CD66CFA8 /* DuelRush/Views/StoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/StoreView.swift; sourceTree = "<group>"; };
+		3D79D44234AF101BC0E6FA00 /* DuelRush/Core/FriendInvites.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/FriendInvites.swift; sourceTree = "<group>"; };
+		3F15599A323E94A673175A29 /* DuelRush/Core/LearningProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/LearningProgress.swift; sourceTree = "<group>"; };
+		4295F295F681485FE512E846 /* DuelRush/Core/APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/APIClient.swift; sourceTree = "<group>"; };
+		42FF52C4D53F039B7D9E92DB /* DuelRush/Services/ApplePurchases.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Services/ApplePurchases.swift; sourceTree = "<group>"; };
+		43C8B81546485AFB37CBA373 /* DuelRush/Core/PracticeJournal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/PracticeJournal.swift; sourceTree = "<group>"; };
+		464624815CD20BFE96BAABAF /* DuelRush/Views/Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/Components.swift; sourceTree = "<group>"; };
+		693E350AAF04D34D9A34AD20 /* DuelRush/Resources/ui_tap.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = DuelRush/Resources/ui_tap.wav; sourceTree = "<group>"; };
+		6AE77B065CCBB1598006D79C /* DuelRush/Views/ProgressViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/ProgressViews.swift; sourceTree = "<group>"; };
+		6F860C9D8EC0A617A478B572 /* DuelRush/Views/AppleLoginButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/AppleLoginButton.swift; sourceTree = "<group>"; };
+		70F9C94050D4AEB76D86DCFD /* DuelRush/Core/OfflineDuelRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/OfflineDuelRules.swift; sourceTree = "<group>"; };
+		71163FEB2D80BF61AFE7EC7E /* DuelRush/Services/KeychainVault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Services/KeychainVault.swift; sourceTree = "<group>"; };
+		72DB91F59C366029FBF2636F /* DuelRush/Core/WorkoutMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/WorkoutMode.swift; sourceTree = "<group>"; };
+		735AC2D85D6A92CA156B2378 /* DuelRush/Core/LocalAccountIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/LocalAccountIdentity.swift; sourceTree = "<group>"; };
+		736F5CE261284DF84C610C74 /* DuelRush/Views/FeaturePreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/FeaturePreviewView.swift; sourceTree = "<group>"; };
+		7C7D24335EBCB6222C2D50D1 /* DuelRush/Resources/PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = DuelRush/Resources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		84FBF04423137438148D5D4C /* DuelRush/Resources/offline-questions.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "DuelRush/Resources/offline-questions.json"; sourceTree = "<group>"; };
+		882BBD793407B56092E9DF2F /* DuelRush/Views/ArenaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/ArenaView.swift; sourceTree = "<group>"; };
+		922560C52EC1F921D04A354E /* DuelRush/App/AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/App/AppState.swift; sourceTree = "<group>"; };
+		96BA71401FA0A5796678F28A /* DuelRush/Views/DuelChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/DuelChatView.swift; sourceTree = "<group>"; };
+		9ABE8363A2DF66D5E828FD67 /* DuelRush/Views/FriendInviteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/FriendInviteView.swift; sourceTree = "<group>"; };
+		A197B3AC3831FF6A88D42223 /* DuelRush/Services/InteractionFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Services/InteractionFeedback.swift; sourceTree = "<group>"; };
+		A8792157CB4F27FB949C035F /* DuelRush.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuelRush.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A9353AD190ED4680937DDD23 /* DuelRush/Resources/ui_reward.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = DuelRush/Resources/ui_reward.wav; sourceTree = "<group>"; };
+		AEC4B9227DF076001FD137FF /* DuelRush/Services/DuelSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Services/DuelSocket.swift; sourceTree = "<group>"; };
+		AFBB5413BB738F4700F8D8A9 /* DuelRush/Resources/ui_correct.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = DuelRush/Resources/ui_correct.wav; sourceTree = "<group>"; };
+		B45C69D1C867035B27DDD897 /* DuelRush/Views/AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/AuthView.swift; sourceTree = "<group>"; };
+		B66DAEF66836061083456F0A /* DuelRush/Core/DuelFeatures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/DuelFeatures.swift; sourceTree = "<group>"; };
+		B7A5DD064ED7BE8EEF8993A8 /* DuelRush/Views/RankingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/RankingView.swift; sourceTree = "<group>"; };
+		BC1AC9B0EF82F81289881A0C /* DuelRush/Resources/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = DuelRush/Resources/Assets.xcassets; sourceTree = "<group>"; };
+		BCA6358E0A72734AB88259BB /* DuelRush/Views/FriendsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/FriendsView.swift; sourceTree = "<group>"; };
+		BCDC55B3098D67FD4A6031B2 /* DuelRush/Core/TokenVault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/TokenVault.swift; sourceTree = "<group>"; };
+		BFE20F2C7559B87CB0D89A3A /* DuelRush/Views/DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/DesignSystem.swift; sourceTree = "<group>"; };
+		C1EF73483614320D1BBE22E7 /* DuelRush/Services/StudyReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Services/StudyReminder.swift; sourceTree = "<group>"; };
+		C4D7BC52BA88F42202600628 /* DuelRush/Services/SpeechController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Services/SpeechController.swift; sourceTree = "<group>"; };
+		C878875ABAB738D7B8810D55 /* DuelRush/Views/DuelOutcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/DuelOutcomeView.swift; sourceTree = "<group>"; };
+		CE98D1E62A75CFA5FC8BD369 /* DuelRush/Core/CommercePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/CommercePreview.swift; sourceTree = "<group>"; };
+		D09E33066812F2BF9ED0E478 /* DuelRush/Resources/DuelRush.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = DuelRush/Resources/DuelRush.entitlements; sourceTree = "<group>"; };
+		D366C675657DCD56B2E61E62 /* DuelRush/Resources/daily-tips.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "DuelRush/Resources/daily-tips.json"; sourceTree = "<group>"; };
+		DA6DA843A5EB3EAB8B8D9249 /* DuelRush/Views/CommercePreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/CommercePreviewView.swift; sourceTree = "<group>"; };
+		DE3A582126E6420195D4B3CA /* DuelRush/Core/QuizEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/QuizEngine.swift; sourceTree = "<group>"; };
+		E0BFAE517336E287350BDE1C /* DuelRush/Views/AppleShopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/AppleShopView.swift; sourceTree = "<group>"; };
+		E1E2F1D5D009ABC32005B888 /* DuelRush/Core/STOMPFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/STOMPFrame.swift; sourceTree = "<group>"; };
+		EC89A448A2A654622590B68C /* DuelRush/Resources/ui_incorrect.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = DuelRush/Resources/ui_incorrect.wav; sourceTree = "<group>"; };
+		F9237D772DF2565E4B09D735 /* DuelRush/Views/WorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/WorkoutView.swift; sourceTree = "<group>"; };
+		FE32A9C6A80F2A4A63062F4C /* DuelRush/Resources/SignIn.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = DuelRush/Resources/SignIn.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		990EC40CD4283E5380995E5F = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (9B827CAE460CA0FC38CD188F, F0FE722730595EE56BC74933,); runOnlyForDeploymentPostprocessing = 0; };
+		990EC40CD4283E5380995E5F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9B827CAE460CA0FC38CD188F /* GoogleSignIn in Frameworks */,
+				F0FE722730595EE56BC74933 /* GoogleSignInSwift in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
+/* Begin PBXGroup section */
+		0035FE99EA2940F7FA633A58 = {
+			isa = PBXGroup;
+			children = (
+				26528A5FC3CFAE9924D0FA33 /* DuelRush */,
+				5BAB63C60BF318DAB40A4F04 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		26528A5FC3CFAE9924D0FA33 /* DuelRush */ = {
+			isa = PBXGroup;
+			children = (
+				922560C52EC1F921D04A354E /* DuelRush/App/AppState.swift */,
+				1A57D9397A13979CF5306DC1 /* DuelRush/App/DuelRushApp.swift */,
+				4295F295F681485FE512E846 /* DuelRush/Core/APIClient.swift */,
+				081BD803B696114F20803F20 /* DuelRush/Core/AnswerEvaluator.swift */,
+				CE98D1E62A75CFA5FC8BD369 /* DuelRush/Core/CommercePreview.swift */,
+				B66DAEF66836061083456F0A /* DuelRush/Core/DuelFeatures.swift */,
+				3D79D44234AF101BC0E6FA00 /* DuelRush/Core/FriendInvites.swift */,
+				3F15599A323E94A673175A29 /* DuelRush/Core/LearningProgress.swift */,
+				735AC2D85D6A92CA156B2378 /* DuelRush/Core/LocalAccountIdentity.swift */,
+				0ED455069F93D7954D9BA109 /* DuelRush/Core/Models.swift */,
+				70F9C94050D4AEB76D86DCFD /* DuelRush/Core/OfflineDuelRules.swift */,
+				43C8B81546485AFB37CBA373 /* DuelRush/Core/PracticeJournal.swift */,
+				31D11F54B353A1CC6586273A /* DuelRush/Core/QuestionPresentation.swift */,
+				DE3A582126E6420195D4B3CA /* DuelRush/Core/QuizEngine.swift */,
+				E1E2F1D5D009ABC32005B888 /* DuelRush/Core/STOMPFrame.swift */,
+				274B2B85E0B0E6B57D5BF44C /* DuelRush/Core/SpeechSimilarity.swift */,
+				BCDC55B3098D67FD4A6031B2 /* DuelRush/Core/TokenVault.swift */,
+				72DB91F59C366029FBF2636F /* DuelRush/Core/WorkoutMode.swift */,
+				42FF52C4D53F039B7D9E92DB /* DuelRush/Services/ApplePurchases.swift */,
+				0F940D4CBC7254F16A419B8F /* DuelRush/Services/DuelChatController.swift */,
+				AEC4B9227DF076001FD137FF /* DuelRush/Services/DuelSocket.swift */,
+				020C5401B8F58BCC6FA44DCB /* DuelRush/Services/GoogleLogin.swift */,
+				A197B3AC3831FF6A88D42223 /* DuelRush/Services/InteractionFeedback.swift */,
+				71163FEB2D80BF61AFE7EC7E /* DuelRush/Services/KeychainVault.swift */,
+				C4D7BC52BA88F42202600628 /* DuelRush/Services/SpeechController.swift */,
+				C1EF73483614320D1BBE22E7 /* DuelRush/Services/StudyReminder.swift */,
+				6F860C9D8EC0A617A478B572 /* DuelRush/Views/AppleLoginButton.swift */,
+				E0BFAE517336E287350BDE1C /* DuelRush/Views/AppleShopView.swift */,
+				882BBD793407B56092E9DF2F /* DuelRush/Views/ArenaView.swift */,
+				B45C69D1C867035B27DDD897 /* DuelRush/Views/AuthView.swift */,
+				DA6DA843A5EB3EAB8B8D9249 /* DuelRush/Views/CommercePreviewView.swift */,
+				464624815CD20BFE96BAABAF /* DuelRush/Views/Components.swift */,
+				BFE20F2C7559B87CB0D89A3A /* DuelRush/Views/DesignSystem.swift */,
+				96BA71401FA0A5796678F28A /* DuelRush/Views/DuelChatView.swift */,
+				C878875ABAB738D7B8810D55 /* DuelRush/Views/DuelOutcomeView.swift */,
+				736F5CE261284DF84C610C74 /* DuelRush/Views/FeaturePreviewView.swift */,
+				9ABE8363A2DF66D5E828FD67 /* DuelRush/Views/FriendInviteView.swift */,
+				BCA6358E0A72734AB88259BB /* DuelRush/Views/FriendsView.swift */,
+				12A2F64FE3C062A15624CB9E /* DuelRush/Views/LearnView.swift */,
+				149FCEADDBB5D5FC85E9BBDE /* DuelRush/Views/ListeningView.swift */,
+				27D9B2C2E0F167D18251CC1C /* DuelRush/Views/OnboardingView.swift */,
+				1BB967B50D72072AA04114E1 /* DuelRush/Views/ProfileView.swift */,
+				6AE77B065CCBB1598006D79C /* DuelRush/Views/ProgressViews.swift */,
+				B7A5DD064ED7BE8EEF8993A8 /* DuelRush/Views/RankingView.swift */,
+				3C3FBE30AA2FA772CD66CFA8 /* DuelRush/Views/StoreView.swift */,
+				2453684261E421B8E4C2C354 /* DuelRush/Views/WorkoutAnswerInput.swift */,
+				F9237D772DF2565E4B09D735 /* DuelRush/Views/WorkoutView.swift */,
+				BC1AC9B0EF82F81289881A0C /* DuelRush/Resources/Assets.xcassets */,
+				84FBF04423137438148D5D4C /* DuelRush/Resources/offline-questions.json */,
+				D366C675657DCD56B2E61E62 /* DuelRush/Resources/daily-tips.json */,
+				7C7D24335EBCB6222C2D50D1 /* DuelRush/Resources/PrivacyInfo.xcprivacy */,
+				693E350AAF04D34D9A34AD20 /* DuelRush/Resources/ui_tap.wav */,
+				AFBB5413BB738F4700F8D8A9 /* DuelRush/Resources/ui_correct.wav */,
+				EC89A448A2A654622590B68C /* DuelRush/Resources/ui_incorrect.wav */,
+				A9353AD190ED4680937DDD23 /* DuelRush/Resources/ui_reward.wav */,
+				30A34A3979ACA1C2DBED3AE3 /* DuelRush/Resources/Info.plist */,
+				FE32A9C6A80F2A4A63062F4C /* DuelRush/Resources/SignIn.xcconfig */,
+				D09E33066812F2BF9ED0E478 /* DuelRush/Resources/DuelRush.entitlements */,
+			);
+			name = DuelRush;
+			sourceTree = "<group>";
+		};
+		5BAB63C60BF318DAB40A4F04 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A8792157CB4F27FB949C035F /* DuelRush.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
 /* Begin PBXNativeTarget section */
-		34A04005BCAF206EEC990BD9 = { isa = PBXNativeTarget; buildConfigurationList = 04229C262AC03CB8C1234C52; buildPhases = (25C0F6508062A578DA9C6120, 990EC40CD4283E5380995E5F, 4F0E9CC917A96D222D322AB3,); buildRules = (); dependencies = (); packageProductDependencies = (2F39C64BCD1B05E3BB1AAF80, 6EAE7FC30B6E589AEBDC855C,); name = DuelRush; productName = DuelRush; productReference = A8792157CB4F27FB949C035F; productType = "com.apple.product-type.application"; };
+		34A04005BCAF206EEC990BD9 /* DuelRush */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04229C262AC03CB8C1234C52 /* Build configuration list for PBXNativeTarget "DuelRush" */;
+			buildPhases = (
+				25C0F6508062A578DA9C6120 /* Sources */,
+				990EC40CD4283E5380995E5F /* Frameworks */,
+				4F0E9CC917A96D222D322AB3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DuelRush;
+			packageProductDependencies = (
+				2F39C64BCD1B05E3BB1AAF80 /* GoogleSignIn */,
+				6EAE7FC30B6E589AEBDC855C /* GoogleSignInSwift */,
+			);
+			productName = DuelRush;
+			productReference = A8792157CB4F27FB949C035F /* DuelRush.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		244210E48437B6556980A702 = { isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 2600; TargetAttributes = { 34A04005BCAF206EEC990BD9 = { CreatedOnToolsVersion = 26.0; }; }; }; buildConfigurationList = AAB2723FF2C8E6D1C298C1E4; compatibilityVersion = "Xcode 14.0"; developmentRegion = ru; hasScannedForEncodings = 0; knownRegions = (ru, en, Base,); mainGroup = 0035FE99EA2940F7FA633A58; productRefGroup = 5BAB63C60BF318DAB40A4F04; projectDirPath = ""; projectRoot = ""; packageReferences = (4C45C09AC88DFB4D4368AB38,); targets = (34A04005BCAF206EEC990BD9,); };
+		244210E48437B6556980A702 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					34A04005BCAF206EEC990BD9 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = AAB2723FF2C8E6D1C298C1E4 /* Build configuration list for PBXProject "DuelRush" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ru,
+				en,
+				Base,
+			);
+			mainGroup = 0035FE99EA2940F7FA633A58;
+			packageReferences = (
+				4C45C09AC88DFB4D4368AB38 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
+			productRefGroup = 5BAB63C60BF318DAB40A4F04 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				34A04005BCAF206EEC990BD9 /* DuelRush */,
+			);
+		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		4F0E9CC917A96D222D322AB3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				466654963EF8986F0EE62A9E /* DuelRush/Resources/Assets.xcassets in Resources */,
+				119E825102C80604DCB2A816 /* DuelRush/Resources/offline-questions.json in Resources */,
+				F7B8343E25152C9409F09235 /* DuelRush/Resources/daily-tips.json in Resources */,
+				011E6E44E2583F14BB76AE1F /* DuelRush/Resources/PrivacyInfo.xcprivacy in Resources */,
+				EF5F6B74B6F12568BC419CF9 /* DuelRush/Resources/ui_tap.wav in Resources */,
+				626AD31F51B77C507A3F1E34 /* DuelRush/Resources/ui_correct.wav in Resources */,
+				371B55415D8203625272CC44 /* DuelRush/Resources/ui_incorrect.wav in Resources */,
+				FEE99C206F492C73D61886F4 /* DuelRush/Resources/ui_reward.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		25C0F6508062A578DA9C6120 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB4FD635C7DA0FF4B54FE673 /* DuelRush/App/AppState.swift in Sources */,
+				3A52D2959FD2502DB217B79E /* DuelRush/App/DuelRushApp.swift in Sources */,
+				58902A2CE3E05EEC69DC535F /* DuelRush/Core/APIClient.swift in Sources */,
+				3339B8FD3E13D7022BE4AE3D /* DuelRush/Core/AnswerEvaluator.swift in Sources */,
+				31249A2FC3E7C65694ECBB92 /* DuelRush/Core/CommercePreview.swift in Sources */,
+				A3F697ED72EA3C475507B587 /* DuelRush/Core/DuelFeatures.swift in Sources */,
+				F183BCFE933D7D920F20258B /* DuelRush/Core/FriendInvites.swift in Sources */,
+				2CF84DA7B7719C4C2E471169 /* DuelRush/Core/LearningProgress.swift in Sources */,
+				0B0CFBC9C52E79781B4EA18C /* DuelRush/Core/LocalAccountIdentity.swift in Sources */,
+				772A09750843419551347FA9 /* DuelRush/Core/Models.swift in Sources */,
+				246C69354F20D2EB6973FDF4 /* DuelRush/Core/OfflineDuelRules.swift in Sources */,
+				52635F00DE9588AF6E68DA1D /* DuelRush/Core/PracticeJournal.swift in Sources */,
+				E05A62B3A0EA1F2B12C57575 /* DuelRush/Core/QuestionPresentation.swift in Sources */,
+				101971D0F88D2540B8CC1631 /* DuelRush/Core/QuizEngine.swift in Sources */,
+				18820F8F5E29F3C658689275 /* DuelRush/Core/STOMPFrame.swift in Sources */,
+				5DE1BBE1988BEEF1F4986377 /* DuelRush/Core/SpeechSimilarity.swift in Sources */,
+				FA92C7DE690D17C84943DE0F /* DuelRush/Core/TokenVault.swift in Sources */,
+				CDDCC85169312D2224798851 /* DuelRush/Core/WorkoutMode.swift in Sources */,
+				1EC0578C7EB5476118043951 /* DuelRush/Services/ApplePurchases.swift in Sources */,
+				11A284DFA9523E74A1A1BD56 /* DuelRush/Services/DuelChatController.swift in Sources */,
+				B9E2675C28F2C72AA5C801F0 /* DuelRush/Services/DuelSocket.swift in Sources */,
+				9121D2F5F89E6DF7CDE03B14 /* DuelRush/Services/GoogleLogin.swift in Sources */,
+				C974669FA011195BDF7F8D14 /* DuelRush/Services/InteractionFeedback.swift in Sources */,
+				4FB696CAF0585FF9C3950430 /* DuelRush/Services/KeychainVault.swift in Sources */,
+				88FAAFD10E3E78F9759A90FB /* DuelRush/Services/SpeechController.swift in Sources */,
+				E16E5EF7961706124D65395F /* DuelRush/Services/StudyReminder.swift in Sources */,
+				CFD3EDFD185EA84F21C3F17C /* DuelRush/Views/AppleLoginButton.swift in Sources */,
+				E98ED15DA7CBB56D17BE3206 /* DuelRush/Views/AppleShopView.swift in Sources */,
+				2EAAE5EC51876B9E467837AA /* DuelRush/Views/ArenaView.swift in Sources */,
+				BC5E1C622E65194AB19A39AD /* DuelRush/Views/AuthView.swift in Sources */,
+				E249D091D9408A36F4D7B147 /* DuelRush/Views/CommercePreviewView.swift in Sources */,
+				2923B45D2A7C6E34F82C7D24 /* DuelRush/Views/Components.swift in Sources */,
+				DE569D7AF520650AE71E6FF1 /* DuelRush/Views/DesignSystem.swift in Sources */,
+				CD0EB2D507851FD0A6598323 /* DuelRush/Views/DuelChatView.swift in Sources */,
+				25E00F425BC10EC33103B86C /* DuelRush/Views/DuelOutcomeView.swift in Sources */,
+				D50F969D55DEAB8356B3BE94 /* DuelRush/Views/FeaturePreviewView.swift in Sources */,
+				F5261BEF6BB180BD470AED6F /* DuelRush/Views/FriendInviteView.swift in Sources */,
+				C625236695DBA17C7DB0A9F0 /* DuelRush/Views/FriendsView.swift in Sources */,
+				9D81C9B1DD80D1C2A3602A36 /* DuelRush/Views/LearnView.swift in Sources */,
+				E74CC2F264CD1DECDF246C08 /* DuelRush/Views/ListeningView.swift in Sources */,
+				80F4A24C28F9DC8009F66ECD /* DuelRush/Views/OnboardingView.swift in Sources */,
+				F3C695154C42091AFC04CFB0 /* DuelRush/Views/ProfileView.swift in Sources */,
+				7E94F62F88188DD287C4B777 /* DuelRush/Views/ProgressViews.swift in Sources */,
+				BB1C7DC027DAB639140B3D4E /* DuelRush/Views/RankingView.swift in Sources */,
+				7A29EF1FE69F4669F03609A9 /* DuelRush/Views/StoreView.swift in Sources */,
+				9396BA6E2659E10775C4AB4A /* DuelRush/Views/WorkoutAnswerInput.swift in Sources */,
+				FC15B220964CDAF953E409CA /* DuelRush/Views/WorkoutView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
 /* Begin XCBuildConfiguration section */
-		2B23A31EEC75B029432F2445 = { isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; SWIFT_STRICT_CONCURRENCY = targeted; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_COMPILATION_MODE = singlefile; }; name = Debug; };
-		EDDA600A3F771F810A8065C9 = { isa = XCBuildConfiguration; baseConfigurationReference = FE32A9C6A80F2A4A63062F4C; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CODE_SIGN_ENTITLEMENTS = "DuelRush/Resources/DuelRush.entitlements"; CURRENT_PROJECT_VERSION = 2; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "DuelRush/Resources/Info.plist"; MARKETING_VERSION = 1.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.duelrush.app; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; }; name = Debug; };
-		07CA1E69F6068DEA30A4DA6B = { isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; SWIFT_STRICT_CONCURRENCY = targeted; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_TESTABILITY = NO; SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_COMPILATION_MODE = wholemodule; }; name = Release; };
-		594BCDCC96599D88EF772A08 = { isa = XCBuildConfiguration; baseConfigurationReference = FE32A9C6A80F2A4A63062F4C; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CODE_SIGN_ENTITLEMENTS = "DuelRush/Resources/DuelRush.entitlements"; CURRENT_PROJECT_VERSION = 2; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "DuelRush/Resources/Info.plist"; MARKETING_VERSION = 1.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.duelrush.app; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; TARGETED_DEVICE_FAMILY = "1,2"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = ""; }; name = Release; };
+		07CA1E69F6068DEA30A4DA6B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		2B23A31EEC75B029432F2445 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = singlefile;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		594BCDCC96599D88EF772A08 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FE32A9C6A80F2A4A63062F4C /* DuelRush/Resources/SignIn.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DuelRush/Resources/DuelRush.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 5FGRVCSUD9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DuelRush/Resources/Info.plist;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.duelrush.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EDDA600A3F771F810A8065C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FE32A9C6A80F2A4A63062F4C /* DuelRush/Resources/SignIn.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DuelRush/Resources/DuelRush.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 5FGRVCSUD9;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DuelRush/Resources/Info.plist;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.duelrush.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		AAB2723FF2C8E6D1C298C1E4 = { isa = XCConfigurationList; buildConfigurations = (2B23A31EEC75B029432F2445, 07CA1E69F6068DEA30A4DA6B,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		04229C262AC03CB8C1234C52 = { isa = XCConfigurationList; buildConfigurations = (EDDA600A3F771F810A8065C9, 594BCDCC96599D88EF772A08,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		04229C262AC03CB8C1234C52 /* Build configuration list for PBXNativeTarget "DuelRush" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDDA600A3F771F810A8065C9 /* Debug */,
+				594BCDCC96599D88EF772A08 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AAB2723FF2C8E6D1C298C1E4 /* Build configuration list for PBXProject "DuelRush" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B23A31EEC75B029432F2445 /* Debug */,
+				07CA1E69F6068DEA30A4DA6B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4C45C09AC88DFB4D4368AB38 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = exactVersion;
+				version = 9.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2F39C64BCD1B05E3BB1AAF80 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C45C09AC88DFB4D4368AB38 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		6EAE7FC30B6E589AEBDC855C /* GoogleSignInSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C45C09AC88DFB4D4368AB38 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignInSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = 244210E48437B6556980A702;
+	rootObject = 244210E48437B6556980A702 /* Project object */;
 }
