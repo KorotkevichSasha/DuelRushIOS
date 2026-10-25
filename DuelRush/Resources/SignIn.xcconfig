@@ -1,0 +1,4 @@
+// Public OAuth identifiers; no client secret belongs in the iOS app.
+// The iOS client must be registered for the same Bundle Identifier as the target.
+GOOGLE_IOS_CLIENT_ID = 208579853938-ql2bjnr6bqs8c51lr6d4v5ktmu77g6ul.apps.googleusercontent.com
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.208579853938-ql2bjnr6bqs8c51lr6d4v5ktmu77g6ul

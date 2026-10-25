@@ -1,0 +1,4292 @@
+[
+  {
+    "id": "offline-1",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna ___ English every week.",
+    "options": [
+      "studies",
+      "study",
+      "studied",
+      "is"
+    ],
+    "correctAnswers": [
+      "studies"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-2",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ the report every week. (подсказка: «писать»; Present Simple для you)",
+    "options": [],
+    "correctAnswers": [
+      "write"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-3",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи готовит ужин каждую неделю.",
+    "options": [
+      "Sophie",
+      "prepares",
+      "dinner",
+      "every",
+      "week"
+    ],
+    "correctAnswers": [
+      "Sophie prepares dinner every week."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-4",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna ___ English yesterday.",
+    "options": [
+      "studied",
+      "study",
+      "studies"
+    ],
+    "correctAnswers": [
+      "studied"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-5",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Mark ___ the report yesterday. (подсказка: «написал»; неправильный глагол в Past Simple)",
+    "options": [],
+    "correctAnswers": [
+      "wrote"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-6",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи приготовила ужин вчера.",
+    "options": [
+      "Sophie",
+      "prepared",
+      "dinner",
+      "yesterday"
+    ],
+    "correctAnswers": [
+      "Sophie prepared dinner yesterday."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-7",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna ___ study English tomorrow.",
+    "options": [
+      "will",
+      "did",
+      "has",
+      "is"
+    ],
+    "correctAnswers": [
+      "will"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-8",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ write the report next Monday. (подсказка: вспомогательный глагол Future Simple)",
+    "options": [],
+    "correctAnswers": [
+      "will"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-9",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи приготовит ужин сегодня вечером.",
+    "options": [
+      "Sophie",
+      "will",
+      "prepare",
+      "dinner",
+      "this",
+      "evening"
+    ],
+    "correctAnswers": [
+      "Sophie will prepare dinner this evening."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-10",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna ___ studying English right now.",
+    "options": [
+      "is",
+      "am",
+      "was",
+      "has"
+    ],
+    "correctAnswers": [
+      "is"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-11",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ writing the report right now. (подсказка: форма to be для you/they)",
+    "options": [],
+    "correctAnswers": [
+      "are"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-12",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи сейчас готовит ужин.",
+    "options": [
+      "Sophie",
+      "is",
+      "preparing",
+      "dinner",
+      "right",
+      "now"
+    ],
+    "correctAnswers": [
+      "Sophie is preparing dinner right now."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-13",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna ___ already studied English.",
+    "options": [
+      "has",
+      "is",
+      "did",
+      "was"
+    ],
+    "correctAnswers": [
+      "has"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-14",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ already written the report. (подсказка: вспомогательный глагол Present Perfect для you/they)",
+    "options": [],
+    "correctAnswers": [
+      "have"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-15",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи уже приготовила ужин.",
+    "options": [
+      "Sophie",
+      "has",
+      "already",
+      "prepared",
+      "dinner"
+    ],
+    "correctAnswers": [
+      "Sophie has already prepared dinner."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-16",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Lena has the ability to swim two kilometres, so she ___ complete this distance.",
+    "options": [
+      "can",
+      "must",
+      "should"
+    ],
+    "correctAnswers": [
+      "can"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-17",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ wear a seat belt in the car. (подсказка: «должны»; логический вывод с высокой уверенностью)",
+    "options": [],
+    "correctAnswers": [
+      "must"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-18",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи может прочитать этот короткий рассказ без словаря.",
+    "options": [
+      "Sophie",
+      "can",
+      "read",
+      "this",
+      "short",
+      "story",
+      "without",
+      "a",
+      "dictionary"
+    ],
+    "correctAnswers": [
+      "Sophie can read this short story without a dictionary."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-19",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "I took ___ umbrella because it was raining.",
+    "options": [
+      "an",
+      "a",
+      "the"
+    ],
+    "correctAnswers": [
+      "an"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-20",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Leo wants to become ___ engineer. (подсказка: неопределённый артикль перед гласным звуком)",
+    "options": [],
+    "correctAnswers": [
+      "an"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-21",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Майя взяла маленькую собаку из местного приюта.",
+    "options": [
+      "Maya",
+      "adopted",
+      "a",
+      "small",
+      "dog",
+      "from",
+      "the",
+      "local",
+      "shelter"
+    ],
+    "correctAnswers": [
+      "Maya adopted a small dog from the local shelter."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-22",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The keys are ___ the kitchen table.",
+    "options": [
+      "on",
+      "at",
+      "into"
+    ],
+    "correctAnswers": [
+      "on"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-23",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Our lesson starts ___ 9:00. (подсказка: предлог для точного времени или конкретной точки)",
+    "options": [],
+    "correctAnswers": [
+      "at"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-24",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Дети играют в саду.",
+    "options": [
+      "The",
+      "children",
+      "are",
+      "playing",
+      "in",
+      "the",
+      "garden"
+    ],
+    "correctAnswers": [
+      "The children are playing in the garden."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-25",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "If water ___ below zero degrees, it freezes.",
+    "options": [
+      "cools",
+      "will cool",
+      "cooled"
+    ],
+    "correctAnswers": [
+      "cools"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-26",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "If you leave now, you ___ the 8:15 train. (подсказка: «успеешь на поезд»; результат в будущем)",
+    "options": [],
+    "correctAnswers": [
+      "will catch"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-27",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Если завтра пойдёт дождь, мы перенесём пикник в помещение.",
+    "options": [
+      "If",
+      "it",
+      "rains",
+      "tomorrow,",
+      "we",
+      "will",
+      "move",
+      "the",
+      "picnic",
+      "indoors"
+    ],
+    "correctAnswers": [
+      "If it rains tomorrow, we will move the picnic indoors."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-28",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "English ___ by the class every week.",
+    "options": [
+      "is studied",
+      "is study",
+      "has studied"
+    ],
+    "correctAnswers": [
+      "is studied"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-29",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The report and the notes ___ by the class every week. (подсказка: «пишутся»; Present Simple Passive, множественное число)",
+    "options": [],
+    "correctAnswers": [
+      "are written"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-30",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Ужин готовится классом каждую неделю.",
+    "options": [
+      "Dinner",
+      "is",
+      "prepared",
+      "by",
+      "the",
+      "class",
+      "every",
+      "week"
+    ],
+    "correctAnswers": [
+      "Dinner is prepared by the class every week."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-31",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Lina said, “I am tired.” Lina said that she ___ tired.",
+    "options": [
+      "was",
+      "is",
+      "has been"
+    ],
+    "correctAnswers": [
+      "was"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-32",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Tom said, “I like this song.” Tom said that he ___ the song. (подсказка: сдвиньте like из Present Simple в Past Simple)",
+    "options": [],
+    "correctAnswers": [
+      "liked"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-33",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Мия сказала, что готова уйти.",
+    "options": [
+      "Mia",
+      "said",
+      "that",
+      "she",
+      "was",
+      "ready",
+      "to",
+      "leave"
+    ],
+    "correctAnswers": [
+      "Mia said that she was ready to leave."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-34",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The museum guide gave us ___ directions, so nobody got lost.",
+    "options": [
+      "clear",
+      "clearly",
+      "confusing"
+    ],
+    "correctAnswers": [
+      "clear"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-35",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Please speak ___ so the children can follow you. (подсказка: «медленно»; требуется наречие)",
+    "options": [],
+    "correctAnswers": [
+      "slowly"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-36",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Маленькая собака терпеливо ждала у двери.",
+    "options": [
+      "The",
+      "little",
+      "dog",
+      "waited",
+      "patiently",
+      "by",
+      "the",
+      "door"
+    ],
+    "correctAnswers": [
+      "The little dog waited patiently by the door."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-37",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "A train travelling at 180 km/h is ___ than a bus travelling at 90 km/h.",
+    "options": [
+      "faster",
+      "slower",
+      "the fastest"
+    ],
+    "correctAnswers": [
+      "faster"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-38",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The blue suitcase weighs 24 kg; it is ___ than the 12 kg red one. (подсказка: сравнительная форма прилагательного heavy)",
+    "options": [],
+    "correctAnswers": [
+      "heavier"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-39",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Это упражнение проще, чем то, которое мы выполняли вчера.",
+    "options": [
+      "This",
+      "exercise",
+      "is",
+      "easier",
+      "than",
+      "the",
+      "one",
+      "we",
+      "completed",
+      "yesterday"
+    ],
+    "correctAnswers": [
+      "This exercise is easier than the one we completed yesterday."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-40",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The tutor ___ helped me is from Canada.",
+    "options": [
+      "who",
+      "which",
+      "where"
+    ],
+    "correctAnswers": [
+      "who"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-41",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The book ___ contains the exercises is on the desk. (подсказка: относительное местоимение для предмета; допустимы два варианта)",
+    "options": [],
+    "correctAnswers": [
+      "which",
+      "that"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-42",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Я поблагодарил студента, который нашел мою тетрадь.",
+    "options": [
+      "I",
+      "thanked",
+      "the",
+      "student",
+      "who",
+      "found",
+      "my",
+      "notebook"
+    ],
+    "correctAnswers": [
+      "I thanked the student who found my notebook."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-43",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "They ___ a new lesson every week.",
+    "options": [
+      "read",
+      "reads",
+      "are reading"
+    ],
+    "correctAnswers": [
+      "read"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-44",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister ___ the piano every week. (подсказка: «заниматься на пианино»; Present Simple для she)",
+    "options": [],
+    "correctAnswers": [
+      "practices"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-45",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Дети повторяют эту задачу каждую неделю.",
+    "options": [
+      "The",
+      "children",
+      "review",
+      "this",
+      "problem",
+      "every",
+      "week"
+    ],
+    "correctAnswers": [
+      "The children review this problem every week."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-46",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Daniel ___ a new lesson yesterday.",
+    "options": [
+      "read",
+      "reads",
+      "is reading"
+    ],
+    "correctAnswers": [
+      "read"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-47",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister ___ the piano yesterday. (подсказка: «занималась»; правильный глагол в Past Simple)",
+    "options": [],
+    "correctAnswers": [
+      "practiced"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-48",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Наш учитель вчера рассматривал эту задачу.",
+    "options": [
+      "Our",
+      "teacher",
+      "reviewed",
+      "this",
+      "problem",
+      "yesterday"
+    ],
+    "correctAnswers": [
+      "Our teacher reviewed this problem yesterday."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-49",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "They ___ read a new lesson after lunch.",
+    "options": [
+      "will",
+      "did",
+      "has",
+      "is"
+    ],
+    "correctAnswers": [
+      "will"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-50",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister ___ practice the piano before the meeting. (подсказка: вспомогательный глагол Future Simple)",
+    "options": [],
+    "correctAnswers": [
+      "will"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-51",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "В следующем месяце дети рассмотрят эту задачу.",
+    "options": [
+      "The",
+      "children",
+      "will",
+      "review",
+      "this",
+      "problem",
+      "next",
+      "month"
+    ],
+    "correctAnswers": [
+      "The children will review this problem next month."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-52",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "They ___ reading a new lesson right now.",
+    "options": [
+      "are",
+      "am",
+      "was",
+      "has"
+    ],
+    "correctAnswers": [
+      "are"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-53",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister ___ practicing the piano right now. (подсказка: форма to be для he/she)",
+    "options": [],
+    "correctAnswers": [
+      "is"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-54",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Дети сейчас рассматривают эту задачу.",
+    "options": [
+      "The",
+      "children",
+      "are",
+      "reviewing",
+      "this",
+      "problem",
+      "right",
+      "now"
+    ],
+    "correctAnswers": [
+      "The children are reviewing this problem right now."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-55",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "They ___ already read a new lesson.",
+    "options": [
+      "have",
+      "is",
+      "did",
+      "was"
+    ],
+    "correctAnswers": [
+      "have"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-56",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister ___ already practiced the piano. (подсказка: вспомогательный глагол Present Perfect для he/she)",
+    "options": [],
+    "correctAnswers": [
+      "has"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-57",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Дети уже рассмотрели эту задачу.",
+    "options": [
+      "The",
+      "children",
+      "have",
+      "already",
+      "reviewed",
+      "this",
+      "problem"
+    ],
+    "correctAnswers": [
+      "The children have already reviewed this problem."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-58",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The forecast says rain is possible, so it ___ rain this afternoon.",
+    "options": [
+      "may",
+      "must",
+      "should"
+    ],
+    "correctAnswers": [
+      "may"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-59",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ drink some water if you feel tired. (подсказка: «следует»; совет или рекомендация)",
+    "options": [],
+    "correctAnswers": [
+      "should"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-60",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Посетители должны оставить сумки на стойке регистрации.",
+    "options": [
+      "Visitors",
+      "must",
+      "leave",
+      "their",
+      "bags",
+      "at",
+      "reception"
+    ],
+    "correctAnswers": [
+      "Visitors must leave their bags at reception."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-61",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Could you close ___ window beside you?",
+    "options": [
+      "the",
+      "a",
+      "an"
+    ],
+    "correctAnswers": [
+      "the"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-62",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "We watched ___ moon rise above the lake. (подсказка: определённый артикль для конкретного или уникального объекта)",
+    "options": [],
+    "correctAnswers": [
+      "the"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-63",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "В моей сумке лежат апельсин и банан.",
+    "options": [
+      "There",
+      "is",
+      "an",
+      "orange",
+      "and",
+      "a",
+      "banana",
+      "in",
+      "my",
+      "bag"
+    ],
+    "correctAnswers": [
+      "There is an orange and a banana in my bag."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-64",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "We usually travel ___ train when we visit Warsaw.",
+    "options": [
+      "by",
+      "on",
+      "with"
+    ],
+    "correctAnswers": [
+      "by"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-65",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Please put the milk ___ the fridge. (подсказка: предлог «в»; внутри места или в составе области)",
+    "options": [],
+    "correctAnswers": [
+      "in"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-66",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Майя перешла через мост до заката.",
+    "options": [
+      "Maya",
+      "walked",
+      "across",
+      "the",
+      "bridge",
+      "before",
+      "sunset"
+    ],
+    "correctAnswers": [
+      "Maya walked across the bridge before sunset."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-67",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Plants die if they ___ enough water.",
+    "options": [
+      "do not get",
+      "will not get",
+      "did not get"
+    ],
+    "correctAnswers": [
+      "do not get"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-68",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "If Emma finishes early, she ___ us at the café. (подсказка: «встретится с нами»; результат в будущем)",
+    "options": [],
+    "correctAnswers": [
+      "will meet"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-69",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Позвони мне, если тебе понадобится помощь с анкетой.",
+    "options": [
+      "Call",
+      "me",
+      "if",
+      "you",
+      "need",
+      "help",
+      "with",
+      "the",
+      "form"
+    ],
+    "correctAnswers": [
+      "Call me if you need help with the form."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-70",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "A new lesson and the notes ___ by the class every week.",
+    "options": [
+      "are read",
+      "is read",
+      "have read"
+    ],
+    "correctAnswers": [
+      "are read"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-71",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The piano ___ by the class every week. (подсказка: «на нём занимаются»; Present Simple Passive, единственное число)",
+    "options": [],
+    "correctAnswers": [
+      "is practiced"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-72",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Эта задача и записи просматриваются классом каждую неделю.",
+    "options": [
+      "This",
+      "problem",
+      "and",
+      "the",
+      "notes",
+      "are",
+      "reviewed",
+      "by",
+      "the",
+      "class",
+      "every",
+      "week"
+    ],
+    "correctAnswers": [
+      "This problem and the notes are reviewed by the class every week."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-73",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "“We are waiting outside,” they said. They said that they ___ waiting outside.",
+    "options": [
+      "were",
+      "are",
+      "had"
+    ],
+    "correctAnswers": [
+      "were"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-74",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Ben said, “I cannot swim.” Ben said that he ___ swim. (подсказка: сдвиньте cannot в прошедшую форму)",
+    "options": [],
+    "correctAnswers": [
+      "could not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-75",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Учитель сказал нам, что тест был лёгким.",
+    "options": [
+      "The",
+      "teacher",
+      "told",
+      "us",
+      "that",
+      "the",
+      "test",
+      "was",
+      "easy"
+    ],
+    "correctAnswers": [
+      "The teacher told us that the test was easy."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-76",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "This suitcase is too ___ for the overhead shelf.",
+    "options": [
+      "large",
+      "largely",
+      "softly"
+    ],
+    "correctAnswers": [
+      "large"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-77",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Mia smiled ___ when she opened her birthday present. (подсказка: «счастливо»; требуется наречие)",
+    "options": [],
+    "correctAnswers": [
+      "happily"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-78",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Осторожный водитель безопасно остановился перед переходом.",
+    "options": [
+      "The",
+      "careful",
+      "driver",
+      "stopped",
+      "safely",
+      "before",
+      "the",
+      "crossing"
+    ],
+    "correctAnswers": [
+      "The careful driver stopped safely before the crossing."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-79",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Today the weather is ___ than yesterday: it is sunny and warm.",
+    "options": [
+      "better",
+      "worse",
+      "the best"
+    ],
+    "correctAnswers": [
+      "better"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-80",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The second documentary kept everyone engaged; it was ___ than the first. (подсказка: сравнительная форма interesting)",
+    "options": [],
+    "correctAnswers": [
+      "more interesting"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-81",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "В нашем новом классе тише, чем в комнате рядом со столовой.",
+    "options": [
+      "Our",
+      "new",
+      "classroom",
+      "is",
+      "quieter",
+      "than",
+      "the",
+      "room",
+      "beside",
+      "the",
+      "cafeteria"
+    ],
+    "correctAnswers": [
+      "Our new classroom is quieter than the room beside the cafeteria."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-82",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "We met a writer ___ novels have won several awards.",
+    "options": [
+      "whose",
+      "who",
+      "which"
+    ],
+    "correctAnswers": [
+      "whose"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-83",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "This is the café ___ our language club meets. (подсказка: относительное слово для места)",
+    "options": [],
+    "correctAnswers": [
+      "where"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-84",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Фильм, который мы смотрели вчера, был вдохновляющим.",
+    "options": [
+      "The",
+      "film",
+      "that",
+      "we",
+      "watched",
+      "yesterday",
+      "was",
+      "inspiring"
+    ],
+    "correctAnswers": [
+      "The film that we watched yesterday was inspiring."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-85",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The new student ___ the morning news every week.",
+    "options": [
+      "finishes",
+      "finish",
+      "finished",
+      "is"
+    ],
+    "correctAnswers": [
+      "finishes"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-86",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "These students ___ an interesting book every week. (подсказка: «обсуждать»; Present Simple для they)",
+    "options": [],
+    "correctAnswers": [
+      "discuss"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-87",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Молодой ученый каждую неделю решает еженедельную викторину.",
+    "options": [
+      "A",
+      "young",
+      "scientist",
+      "solves",
+      "the",
+      "weekly",
+      "quiz",
+      "every",
+      "week"
+    ],
+    "correctAnswers": [
+      "A young scientist solves the weekly quiz every week."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-88",
+    "difficulty": "EASY",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The new student ___ the morning news yesterday.",
+    "options": [
+      "finished",
+      "finish",
+      "finishes"
+    ],
+    "correctAnswers": [
+      "finished"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-89",
+    "difficulty": "EASY",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Their manager ___ an interesting book yesterday. (подсказка: «обсудил»; правильный глагол в Past Simple)",
+    "options": [],
+    "correctAnswers": [
+      "discussed"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-90",
+    "difficulty": "EASY",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Вчера молодой учёный решил еженедельную викторину.",
+    "options": [
+      "A",
+      "young",
+      "scientist",
+      "solved",
+      "the",
+      "weekly",
+      "quiz",
+      "yesterday"
+    ],
+    "correctAnswers": [
+      "A young scientist solved the weekly quiz yesterday."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-91",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ Anna usually study English at home?",
+    "options": [
+      "Does",
+      "Is",
+      "Has",
+      "Did"
+    ],
+    "correctAnswers": [
+      "Does"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-92",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ You usually write the report at school? (подсказка: вспомогательный глагол Present Simple для you/they)",
+    "options": [],
+    "correctAnswers": [
+      "Do"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-93",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи обычно готовит ужин в библиотеке?",
+    "options": [
+      "Does",
+      "Sophie",
+      "usually",
+      "prepare",
+      "dinner",
+      "in",
+      "the",
+      "library"
+    ],
+    "correctAnswers": [
+      "Does Sophie usually prepare dinner in the library?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-94",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ Anna study English at home last week?",
+    "options": [
+      "Did",
+      "Does",
+      "Has",
+      "Was"
+    ],
+    "correctAnswers": [
+      "Did"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-95",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ Mark write the report at school last week? (подсказка: вспомогательный глагол для вопроса в Past Simple)",
+    "options": [],
+    "correctAnswers": [
+      "Did"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-96",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи готовила ужин в библиотеке на прошлой неделе?",
+    "options": [
+      "Did",
+      "Sophie",
+      "prepare",
+      "dinner",
+      "in",
+      "the",
+      "library",
+      "last",
+      "week"
+    ],
+    "correctAnswers": [
+      "Did Sophie prepare dinner in the library last week?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-97",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ Anna study English tomorrow?",
+    "options": [
+      "Will",
+      "Does",
+      "Has",
+      "Was"
+    ],
+    "correctAnswers": [
+      "Will"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-98",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ You write the report next Monday? (подсказка: вспомогательный глагол Future Simple)",
+    "options": [],
+    "correctAnswers": [
+      "Will"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-99",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи приготовит ужин сегодня вечером?",
+    "options": [
+      "Will",
+      "Sophie",
+      "prepare",
+      "dinner",
+      "this",
+      "evening"
+    ],
+    "correctAnswers": [
+      "Will Sophie prepare dinner this evening?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-100",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ Anna studying English at the moment?",
+    "options": [
+      "Is",
+      "Does",
+      "Has",
+      "Did"
+    ],
+    "correctAnswers": [
+      "Is"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-101",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ You writing the report at the moment? (подсказка: форма to be для you/they)",
+    "options": [],
+    "correctAnswers": [
+      "Are"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-102",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи сейчас готовит ужин?",
+    "options": [
+      "Is",
+      "Sophie",
+      "preparing",
+      "dinner",
+      "at",
+      "the",
+      "moment"
+    ],
+    "correctAnswers": [
+      "Is Sophie preparing dinner at the moment?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-103",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ Anna ever studied English at home?",
+    "options": [
+      "Has",
+      "Did",
+      "Does",
+      "Was"
+    ],
+    "correctAnswers": [
+      "Has"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-104",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ You ever written the report at school? (подсказка: вспомогательный глагол Present Perfect для you/they)",
+    "options": [],
+    "correctAnswers": [
+      "Have"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-105",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи когда-нибудь готовила ужин в библиотеке?",
+    "options": [
+      "Has",
+      "Sophie",
+      "ever",
+      "prepared",
+      "dinner",
+      "in",
+      "the",
+      "library"
+    ],
+    "correctAnswers": [
+      "Has Sophie ever prepared dinner in the library?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-106",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The lights are on and her coat is here; she ___ be inside.",
+    "options": [
+      "must",
+      "might",
+      "cannot"
+    ],
+    "correctAnswers": [
+      "must"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-107",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "His car is gone, so he ___ have left already. (подсказка: «должны»; логический вывод с высокой уверенностью)",
+    "options": [],
+    "correctAnswers": [
+      "must"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-108",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Тебе следовало сделать резервную копию файлов перед обновлением системы.",
+    "options": [
+      "You",
+      "should",
+      "have",
+      "backed",
+      "up",
+      "the",
+      "files",
+      "before",
+      "updating",
+      "the",
+      "system"
+    ],
+    "correctAnswers": [
+      "You should have backed up the files before updating the system."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-109",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Sara can play ___ violin very well.",
+    "options": [
+      "the",
+      "a",
+      "an"
+    ],
+    "correctAnswers": [
+      "the"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-110",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "We spent a week in ___ Netherlands. (подсказка: определённый артикль для конкретного или уникального объекта)",
+    "options": [],
+    "correctAnswers": [
+      "the"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-111",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "После обеда мы прогулялись вдоль Темзы.",
+    "options": [
+      "After",
+      "lunch,",
+      "we",
+      "walked",
+      "along",
+      "the",
+      "River",
+      "Thames"
+    ],
+    "correctAnswers": [
+      "After lunch, we walked along the River Thames."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-112",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The conference has been postponed ___ next Monday.",
+    "options": [
+      "until",
+      "during",
+      "since"
+    ],
+    "correctAnswers": [
+      "until"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-113",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "She divided the presentation ___ three short sections. (подсказка: предлог направления «внутрь»)",
+    "options": [],
+    "correctAnswers": [
+      "into"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-114",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Велосипедист проехал несколько километров вдоль реки.",
+    "options": [
+      "The",
+      "cyclist",
+      "rode",
+      "along",
+      "the",
+      "river",
+      "for",
+      "several",
+      "kilometres"
+    ],
+    "correctAnswers": [
+      "The cyclist rode along the river for several kilometres."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-115",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "If I ___ more free time, I would learn Italian.",
+    "options": [
+      "had",
+      "have",
+      "would have"
+    ],
+    "correctAnswers": [
+      "had"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-116",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Maya would accept the job if it ___ closer to home. (подсказка: нереальное условие с глаголом to be)",
+    "options": [],
+    "correctAnswers": [
+      "were"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-117",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Если бы мы жили у моря, мы бы плавали каждое утро.",
+    "options": [
+      "If",
+      "we",
+      "lived",
+      "near",
+      "the",
+      "sea,",
+      "we",
+      "would",
+      "swim",
+      "every",
+      "morning"
+    ],
+    "correctAnswers": [
+      "If we lived near the sea, we would swim every morning."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-118",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "English ___ before the teacher arrived.",
+    "options": [
+      "was studied",
+      "is studied",
+      "has studied",
+      "was study"
+    ],
+    "correctAnswers": [
+      "was studied"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-119",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The report and the notes ___ before the teacher arrived. (подсказка: «были написаны»; Past Simple Passive, множественное число)",
+    "options": [],
+    "correctAnswers": [
+      "were written"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-120",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Ужин был приготовлен до прихода учителя.",
+    "options": [
+      "Dinner",
+      "was",
+      "prepared",
+      "before",
+      "the",
+      "teacher",
+      "arrived"
+    ],
+    "correctAnswers": [
+      "Dinner was prepared before the teacher arrived."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-121",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "“Do you work here?” she asked me. She asked me if I ___ there.",
+    "options": [
+      "worked",
+      "work",
+      "had work"
+    ],
+    "correctAnswers": [
+      "worked"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-122",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "“Where did you park?” Leo asked. Leo asked where I ___. (подсказка: действие произошло до вопроса; используйте Past Perfect)",
+    "options": [],
+    "correctAnswers": [
+      "had parked"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-123",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Нора спросила, началась ли уже встреча.",
+    "options": [
+      "Nora",
+      "asked",
+      "whether",
+      "the",
+      "meeting",
+      "had",
+      "already",
+      "started"
+    ],
+    "correctAnswers": [
+      "Nora asked whether the meeting had already started."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-124",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The audience listened ___ while the scientist explained the discovery.",
+    "options": [
+      "attentively",
+      "attentive",
+      "attention"
+    ],
+    "correctAnswers": [
+      "attentively"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-125",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The instructions were surprisingly ___ despite the complex equipment. (подсказка: «понятными»; после were требуется прилагательное)",
+    "options": [],
+    "correctAnswers": [
+      "clear"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-126",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Опытный пилот плавно посадил самолёт во время сильного дождя.",
+    "options": [
+      "The",
+      "experienced",
+      "pilot",
+      "landed",
+      "the",
+      "plane",
+      "smoothly",
+      "in",
+      "heavy",
+      "rain"
+    ],
+    "correctAnswers": [
+      "The experienced pilot landed the plane smoothly in heavy rain."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-127",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Mount Everest is ___ mountain above sea level.",
+    "options": [
+      "the highest",
+      "higher",
+      "the lowest"
+    ],
+    "correctAnswers": [
+      "the highest"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-128",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Of the three printers, model C had no failures, so it is ___. (подсказка: превосходная форма reliable)",
+    "options": [],
+    "correctAnswers": [
+      "the most reliable"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-129",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Майя дала самое ясное объяснение во всем классе.",
+    "options": [
+      "Maya",
+      "gave",
+      "the",
+      "clearest",
+      "explanation",
+      "in",
+      "the",
+      "whole",
+      "class"
+    ],
+    "correctAnswers": [
+      "Maya gave the clearest explanation in the whole class."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-130",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "I spoke to the engineer ___ designed this bridge.",
+    "options": [
+      "who",
+      "which",
+      "where"
+    ],
+    "correctAnswers": [
+      "who"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-131",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The software ___ we use for lessons works offline. (подсказка: относительное местоимение для предмета; допустимы два варианта)",
+    "options": [],
+    "correctAnswers": [
+      "which",
+      "that"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-132",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Статья, которую вы рекомендовали, разъяснила это правило.",
+    "options": [
+      "The",
+      "article",
+      "that",
+      "you",
+      "recommended",
+      "clarified",
+      "the",
+      "rule"
+    ],
+    "correctAnswers": [
+      "The article that you recommended clarified the rule."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-133",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ They usually read a new lesson near the station?",
+    "options": [
+      "Do",
+      "Is",
+      "Has",
+      "Did"
+    ],
+    "correctAnswers": [
+      "Do"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-134",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ My sister usually practice the piano at the office? (подсказка: вспомогательный глагол Present Simple для he/she)",
+    "options": [],
+    "correctAnswers": [
+      "Does"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-135",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Дети обычно рассматривают эту задачу в парке?",
+    "options": [
+      "Do",
+      "the",
+      "children",
+      "usually",
+      "review",
+      "this",
+      "problem",
+      "in",
+      "the",
+      "park"
+    ],
+    "correctAnswers": [
+      "Do the children usually review this problem in the park?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-136",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ Daniel read a new lesson near the station last week?",
+    "options": [
+      "Did",
+      "Does",
+      "Has",
+      "Was"
+    ],
+    "correctAnswers": [
+      "Did"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-137",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ My sister practice the piano at the office last week? (подсказка: вспомогательный глагол для вопроса в Past Simple)",
+    "options": [],
+    "correctAnswers": [
+      "Did"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-138",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Наш учитель рассматривал эту задачу в парке на прошлой неделе?",
+    "options": [
+      "Did",
+      "our",
+      "teacher",
+      "review",
+      "this",
+      "problem",
+      "in",
+      "the",
+      "park",
+      "last",
+      "week"
+    ],
+    "correctAnswers": [
+      "Did our teacher review this problem in the park last week?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-139",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ They read a new lesson after lunch?",
+    "options": [
+      "Will",
+      "Does",
+      "Has",
+      "Was"
+    ],
+    "correctAnswers": [
+      "Will"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-140",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ My sister practice the piano before the meeting? (подсказка: вспомогательный глагол Future Simple)",
+    "options": [],
+    "correctAnswers": [
+      "Will"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-141",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Будут ли дети рассматривать эту задачу в следующем месяце?",
+    "options": [
+      "Will",
+      "the",
+      "children",
+      "review",
+      "this",
+      "problem",
+      "next",
+      "month"
+    ],
+    "correctAnswers": [
+      "Will the children review this problem next month?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-142",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ They reading a new lesson at the moment?",
+    "options": [
+      "Are",
+      "Does",
+      "Has",
+      "Did"
+    ],
+    "correctAnswers": [
+      "Are"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-143",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ My sister practicing the piano at the moment? (подсказка: форма to be для he/she)",
+    "options": [],
+    "correctAnswers": [
+      "Is"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-144",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Дети сейчас рассматривают эту проблему?",
+    "options": [
+      "Are",
+      "the",
+      "children",
+      "reviewing",
+      "this",
+      "problem",
+      "at",
+      "the",
+      "moment"
+    ],
+    "correctAnswers": [
+      "Are the children reviewing this problem at the moment?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-145",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ They ever read a new lesson near the station?",
+    "options": [
+      "Have",
+      "Did",
+      "Does",
+      "Was"
+    ],
+    "correctAnswers": [
+      "Have"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-146",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ My sister ever practiced the piano at the office? (подсказка: вспомогательный глагол Present Perfect для he/she)",
+    "options": [],
+    "correctAnswers": [
+      "Has"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-147",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Рассматривали ли дети когда-нибудь эту задачу в парке?",
+    "options": [
+      "Have",
+      "the",
+      "children",
+      "ever",
+      "reviewed",
+      "this",
+      "problem",
+      "in",
+      "the",
+      "park"
+    ],
+    "correctAnswers": [
+      "Have the children ever reviewed this problem in the park?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-148",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "That explanation ___ be correct; it contradicts the verified data.",
+    "options": [
+      "cannot",
+      "must",
+      "should"
+    ],
+    "correctAnswers": [
+      "cannot"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-149",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The parcel is late; it ___ have been sent to the wrong address. (подсказка: «возможно, могли»; неуверенное предположение)",
+    "options": [],
+    "correctAnswers": [
+      "might"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-150",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Сотрудники могут работать из дома по пятницам.",
+    "options": [
+      "Employees",
+      "are",
+      "allowed",
+      "to",
+      "work",
+      "from",
+      "home",
+      "on",
+      "Fridays"
+    ],
+    "correctAnswers": [
+      "Employees are allowed to work from home on Fridays."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-151",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The meeting begins at ___ end of the corridor.",
+    "options": [
+      "the",
+      "an",
+      "a"
+    ],
+    "correctAnswers": [
+      "the"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-152",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Omar thanked ___ captain who had supported the team. (подсказка: определённый артикль для конкретного или уникального объекта)",
+    "options": [],
+    "correctAnswers": [
+      "the"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-153",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Мой брат изучает химию в университете.",
+    "options": [
+      "My",
+      "brother",
+      "studies",
+      "chemistry",
+      "at",
+      "university"
+    ],
+    "correctAnswers": [
+      "My brother studies chemistry at university."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-154",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Everyone agreed ___ the final version of the schedule.",
+    "options": [
+      "on",
+      "to",
+      "at"
+    ],
+    "correctAnswers": [
+      "on"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-155",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The cabin is hidden ___ tall pine trees. (подсказка: «среди» множества предметов)",
+    "options": [],
+    "correctAnswers": [
+      "among"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-156",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Мы прибыли в театр прямо перед закрытием дверей.",
+    "options": [
+      "We",
+      "arrived",
+      "at",
+      "the",
+      "theatre",
+      "just",
+      "before",
+      "the",
+      "doors",
+      "closed"
+    ],
+    "correctAnswers": [
+      "We arrived at the theatre just before the doors closed."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-157",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "What would you do if you ___ a wallet in the street?",
+    "options": [
+      "found",
+      "find",
+      "would find"
+    ],
+    "correctAnswers": [
+      "found"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-158",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "If Daniel knew her number, he ___ her now. (подсказка: «позвонил бы»; результат нереального условия)",
+    "options": [],
+    "correctAnswers": [
+      "would call"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-159",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Я бы не купил тот ноутбук, если бы цена не снизилась.",
+    "options": [
+      "I",
+      "would",
+      "not",
+      "buy",
+      "that",
+      "laptop",
+      "unless",
+      "the",
+      "price",
+      "dropped"
+    ],
+    "correctAnswers": [
+      "I would not buy that laptop unless the price dropped."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-160",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "A new lesson and the notes ___ before the teacher arrived.",
+    "options": [
+      "were read",
+      "is read",
+      "has read"
+    ],
+    "correctAnswers": [
+      "were read"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-161",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The piano ___ before the teacher arrived. (подсказка: «на нём занимались»; Past Simple Passive, единственное число)",
+    "options": [],
+    "correctAnswers": [
+      "was practiced"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-162",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Эта задача и записи были просмотрены до прихода учителя.",
+    "options": [
+      "This",
+      "problem",
+      "and",
+      "the",
+      "notes",
+      "were",
+      "reviewed",
+      "before",
+      "the",
+      "teacher",
+      "arrived"
+    ],
+    "correctAnswers": [
+      "This problem and the notes were reviewed before the teacher arrived."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-163",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "“Please close the door,” he said. He asked me ___ the door.",
+    "options": [
+      "to close",
+      "closing",
+      "close"
+    ],
+    "correctAnswers": [
+      "to close"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-164",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "“Do not touch the screen,” the technician said. The technician warned us ___ the screen. (подсказка: отрицательный инфинитив после warned us)",
+    "options": [],
+    "correctAnswers": [
+      "not to touch"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-165",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Гид сказал нам встретиться у музея в полдень.",
+    "options": [
+      "The",
+      "guide",
+      "told",
+      "us",
+      "to",
+      "meet",
+      "outside",
+      "the",
+      "museum",
+      "at",
+      "noon"
+    ],
+    "correctAnswers": [
+      "The guide told us to meet outside the museum at noon."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-166",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Nora completed the calculation ___ and found the error.",
+    "options": [
+      "accurately",
+      "accurate",
+      "accuracy"
+    ],
+    "correctAnswers": [
+      "accurately"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-167",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The room became ___ quiet when the results appeared. (подсказка: «необычно»; наречие усиливает quiet)",
+    "options": [],
+    "correctAnswers": [
+      "unusually"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-168",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Команда спокойно отреагировала на неожиданное изменение.",
+    "options": [
+      "The",
+      "team",
+      "responded",
+      "calmly",
+      "to",
+      "the",
+      "unexpected",
+      "change"
+    ],
+    "correctAnswers": [
+      "The team responded calmly to the unexpected change."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-169",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Saturday is ___ day at this market; it receives the most visitors.",
+    "options": [
+      "the busiest",
+      "busier",
+      "the quietest"
+    ],
+    "correctAnswers": [
+      "the busiest"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-170",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The hostel costs $30, less than every other option; it is ___. (подсказка: «наименее дорогой»; превосходная конструкция)",
+    "options": [],
+    "correctAnswers": [
+      "the least expensive"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-171",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Это было самое сложное задание на выпускном экзамене.",
+    "options": [
+      "It",
+      "was",
+      "the",
+      "most",
+      "challenging",
+      "task",
+      "in",
+      "the",
+      "final",
+      "exam"
+    ],
+    "correctAnswers": [
+      "It was the most challenging task in the final exam."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-172",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "We visited a school ___ students speak four languages.",
+    "options": [
+      "whose",
+      "which",
+      "whom"
+    ],
+    "correctAnswers": [
+      "whose"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-173",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Do you remember the room ___ the interview took place? (подсказка: относительное слово для места)",
+    "options": [],
+    "correctAnswers": [
+      "where"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-174",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Год, когда она переехала за границу, изменил ее карьеру.",
+    "options": [
+      "The",
+      "year",
+      "when",
+      "she",
+      "moved",
+      "abroad",
+      "changed",
+      "her",
+      "career"
+    ],
+    "correctAnswers": [
+      "The year when she moved abroad changed her career."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-175",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ the new student usually finish the morning news at the language club?",
+    "options": [
+      "Does",
+      "Is",
+      "Has",
+      "Did"
+    ],
+    "correctAnswers": [
+      "Does"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-176",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ these students usually discuss an interesting book in the city centre? (подсказка: вспомогательный глагол Present Simple для you/they)",
+    "options": [],
+    "correctAnswers": [
+      "Do"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-177",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Молодой учёный обычно решает еженедельную викторину у окна?",
+    "options": [
+      "Does",
+      "a",
+      "young",
+      "scientist",
+      "usually",
+      "solve",
+      "the",
+      "weekly",
+      "quiz",
+      "by",
+      "the",
+      "window"
+    ],
+    "correctAnswers": [
+      "Does a young scientist usually solve the weekly quiz by the window?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-178",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "___ the new student finish the morning news at the language club last week?",
+    "options": [
+      "Did",
+      "Does",
+      "Has",
+      "Was"
+    ],
+    "correctAnswers": [
+      "Did"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-179",
+    "difficulty": "MEDIUM",
+    "type": "FILL_IN_INPUT",
+    "questionText": "___ Their manager discuss an interesting book in the city centre last week? (подсказка: вспомогательный глагол для вопроса в Past Simple)",
+    "options": [],
+    "correctAnswers": [
+      "Did"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-180",
+    "difficulty": "MEDIUM",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Решал ли молодой учёный еженедельную викторину у окна на прошлой неделе?",
+    "options": [
+      "Did",
+      "a",
+      "young",
+      "scientist",
+      "solve",
+      "the",
+      "weekly",
+      "quiz",
+      "by",
+      "the",
+      "window",
+      "last",
+      "week"
+    ],
+    "correctAnswers": [
+      "Did a young scientist solve the weekly quiz by the window last week?"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-181",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna ___ normally study English unless it is necessary.",
+    "options": [
+      "does not",
+      "is not",
+      "did not",
+      "has not"
+    ],
+    "correctAnswers": [
+      "does not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-182",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ normally write the report unless it is necessary. (подсказка: отрицание Present Simple для you/they)",
+    "options": [],
+    "correctAnswers": [
+      "do not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-183",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи обычно не готовит ужин без необходимости.",
+    "options": [
+      "Sophie",
+      "does",
+      "not",
+      "normally",
+      "prepare",
+      "dinner",
+      "unless",
+      "it",
+      "is",
+      "necessary"
+    ],
+    "correctAnswers": [
+      "Sophie does not normally prepare dinner unless it is necessary."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-184",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna ___ study English because the schedule changed.",
+    "options": [
+      "did not",
+      "does not",
+      "had not",
+      "was not"
+    ],
+    "correctAnswers": [
+      "did not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-185",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Mark ___ write the report because the schedule changed. (подсказка: отрицание в Past Simple)",
+    "options": [],
+    "correctAnswers": [
+      "did not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-186",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи не приготовила ужин, потому что расписание изменилось.",
+    "options": [
+      "Sophie",
+      "did",
+      "not",
+      "prepare",
+      "dinner",
+      "because",
+      "the",
+      "schedule",
+      "changed"
+    ],
+    "correctAnswers": [
+      "Sophie did not prepare dinner because the schedule changed."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-187",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna ___ study English until everyone is ready.",
+    "options": [
+      "will not",
+      "does not",
+      "has not",
+      "was not"
+    ],
+    "correctAnswers": [
+      "will not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-188",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ write the report until everyone is ready. (подсказка: отрицание в Future Simple)",
+    "options": [],
+    "correctAnswers": [
+      "will not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-189",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи не будет готовить ужин, пока все не будут готовы.",
+    "options": [
+      "Sophie",
+      "will",
+      "not",
+      "prepare",
+      "dinner",
+      "until",
+      "everyone",
+      "is",
+      "ready"
+    ],
+    "correctAnswers": [
+      "Sophie will not prepare dinner until everyone is ready."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-190",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna ___ studying English because the system is offline.",
+    "options": [
+      "is not",
+      "does not",
+      "has not",
+      "did not"
+    ],
+    "correctAnswers": [
+      "is not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-191",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ writing the report because the system is offline. (подсказка: отрицательная форма to be для you/they)",
+    "options": [],
+    "correctAnswers": [
+      "are not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-192",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи не готовит ужин, потому что система не в сети.",
+    "options": [
+      "Sophie",
+      "is",
+      "not",
+      "preparing",
+      "dinner",
+      "because",
+      "the",
+      "system",
+      "is",
+      "offline"
+    ],
+    "correctAnswers": [
+      "Sophie is not preparing dinner because the system is offline."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-193",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna ___ studied English yet, although the deadline is close.",
+    "options": [
+      "has not",
+      "did not",
+      "is not",
+      "had not"
+    ],
+    "correctAnswers": [
+      "has not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-194",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ written the report yet, although the deadline is close. (подсказка: отрицание Present Perfect для you/they)",
+    "options": [],
+    "correctAnswers": [
+      "have not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-195",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи еще не приготовила ужин, хотя срок уже близок.",
+    "options": [
+      "Sophie",
+      "has",
+      "not",
+      "prepared",
+      "dinner",
+      "yet",
+      "although",
+      "the",
+      "deadline",
+      "is",
+      "close"
+    ],
+    "correctAnswers": [
+      "Sophie has not prepared dinner yet, although the deadline is close."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-196",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The ground is dry, so it ___ have rained last night.",
+    "options": [
+      "cannot",
+      "must not",
+      "should not"
+    ],
+    "correctAnswers": [
+      "cannot"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-197",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "You ___ informed the client before changing the contract. (подсказка: «следовало сделать»; модальный глагол о прошлом)",
+    "options": [],
+    "correctAnswers": [
+      "should have"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-198",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Комитет мог бы принять другое решение при наличии дополнительных доказательств.",
+    "options": [
+      "The",
+      "committee",
+      "might",
+      "have",
+      "reached",
+      "a",
+      "different",
+      "decision",
+      "with",
+      "more",
+      "evidence"
+    ],
+    "correctAnswers": [
+      "The committee might have reached a different decision with more evidence."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-199",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The research was carried out in ___ United Arab Emirates.",
+    "options": [
+      "the",
+      "a",
+      "an"
+    ],
+    "correctAnswers": [
+      "the"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-200",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "What ___ extraordinary piece of news! (подсказка: неопределённый артикль перед гласным звуком)",
+    "options": [],
+    "correctAnswers": [
+      "an"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-201",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Обвиняемому дали возможность воспользоваться презумпцией невиновности.",
+    "options": [
+      "The",
+      "accused",
+      "was",
+      "given",
+      "the",
+      "benefit",
+      "of",
+      "the",
+      "doubt"
+    ],
+    "correctAnswers": [
+      "The accused was given the benefit of the doubt."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-202",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Anna is responsible ___ organizing the workshop.",
+    "options": [
+      "for",
+      "of",
+      "at"
+    ],
+    "correctAnswers": [
+      "for"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-203",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Mark succeeded ___ solving the final puzzle. (подсказка: предлог «в»; внутри места или в составе области)",
+    "options": [],
+    "correctAnswers": [
+      "in"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-204",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Софи извинилась за опоздание на собеседование.",
+    "options": [
+      "Sophie",
+      "apologized",
+      "for",
+      "arriving",
+      "late",
+      "to",
+      "the",
+      "interview"
+    ],
+    "correctAnswers": [
+      "Sophie apologized for arriving late to the interview."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-205",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "If they ___ the warning, the accident would not have happened.",
+    "options": [
+      "had noticed",
+      "noticed",
+      "would notice"
+    ],
+    "correctAnswers": [
+      "had noticed"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-206",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "We would have arrived on time if the flight ___ delayed. (подсказка: отрицательная форма Past Perfect)",
+    "options": [],
+    "correctAnswers": [
+      "had not been"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-207",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Если бы я знал о дорожных работах, я бы выбрал другой маршрут.",
+    "options": [
+      "Had",
+      "I",
+      "known",
+      "about",
+      "the",
+      "roadworks,",
+      "I",
+      "would",
+      "have",
+      "chosen",
+      "another",
+      "route"
+    ],
+    "correctAnswers": [
+      "Had I known about the roadworks, I would have chosen another route."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-208",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "English ___ before the final review.",
+    "options": [
+      "should have been studied",
+      "should be studied",
+      "has been studied",
+      "was studied"
+    ],
+    "correctAnswers": [
+      "should have been studied"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-209",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The report and the notes ___ before the final review. (подсказка: «должны были быть написаны»; модальная пассивная конструкция)",
+    "options": [],
+    "correctAnswers": [
+      "should have been written"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-210",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Ужин должен был быть приготовлен до финального обзора.",
+    "options": [
+      "Dinner",
+      "should",
+      "have",
+      "been",
+      "prepared",
+      "before",
+      "the",
+      "final",
+      "review"
+    ],
+    "correctAnswers": [
+      "Dinner should have been prepared before the final review."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-211",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "“You should revise the conclusion,” the editor said. The editor ___ revising the conclusion.",
+    "options": [
+      "recommended",
+      "promised",
+      "denied"
+    ],
+    "correctAnswers": [
+      "recommended"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-212",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "“I did not leak the document,” she said. She ___ leaking the document. (подсказка: «отрицала»; после глагола используется герундий)",
+    "options": [],
+    "correctAnswers": [
+      "denied"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-213",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Свидетель утверждал, что видел, как подозреваемый покинул здание.",
+    "options": [
+      "The",
+      "witness",
+      "claimed",
+      "to",
+      "have",
+      "seen",
+      "the",
+      "suspect",
+      "leave",
+      "the",
+      "building"
+    ],
+    "correctAnswers": [
+      "The witness claimed to have seen the suspect leave the building."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-214",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The proposal is financially ___ but environmentally risky.",
+    "options": [
+      "viable",
+      "viably",
+      "viability"
+    ],
+    "correctAnswers": [
+      "viable"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-215",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The witness described the sequence remarkably ___. (подсказка: «точно»; требуется наречие)",
+    "options": [],
+    "correctAnswers": [
+      "accurately"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-216",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Комитет сохранял осторожный оптимизм по поводу пересмотренного плана.",
+    "options": [
+      "The",
+      "committee",
+      "remained",
+      "cautiously",
+      "optimistic",
+      "about",
+      "the",
+      "revised",
+      "plan"
+    ],
+    "correctAnswers": [
+      "The committee remained cautiously optimistic about the revised plan."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-217",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The sooner we leave, the ___ we will arrive.",
+    "options": [
+      "earlier",
+      "earliest",
+      "more early"
+    ],
+    "correctAnswers": [
+      "earlier"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-218",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "No other runner was ___ as Lina, who finished first. (подсказка: конструкция равенства as ... as)",
+    "options": [],
+    "correctAnswers": [
+      "as fast"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-219",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Чем более последовательно вы практикуетесь, тем увереннее вы становитесь.",
+    "options": [
+      "The",
+      "more",
+      "consistently",
+      "you",
+      "practise,",
+      "the",
+      "more",
+      "confident",
+      "you",
+      "become"
+    ],
+    "correctAnswers": [
+      "The more consistently you practise, the more confident you become."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-220",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Dr Patel, ___ led the research, will present the findings.",
+    "options": [
+      "who",
+      "which",
+      "that"
+    ],
+    "correctAnswers": [
+      "who"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-221",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The new library, ___ opened in May, is accessible at night. (подсказка: относительное местоимение для предмета)",
+    "options": [],
+    "correctAnswers": [
+      "which"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-222",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Елена, которую выбрал комитет, возглавит проект.",
+    "options": [
+      "Elena,",
+      "whom",
+      "the",
+      "committee",
+      "selected,",
+      "will",
+      "lead",
+      "the",
+      "project"
+    ],
+    "correctAnswers": [
+      "Elena, whom the committee selected, will lead the project."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-223",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "They ___ normally read a new lesson unless it is necessary.",
+    "options": [
+      "do not",
+      "is not",
+      "did not",
+      "has not"
+    ],
+    "correctAnswers": [
+      "do not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-224",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister ___ normally practice the piano unless it is necessary. (подсказка: отрицание Present Simple для he/she)",
+    "options": [],
+    "correctAnswers": [
+      "does not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-225",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Дети обычно не рассматривают эту проблему без необходимости.",
+    "options": [
+      "The",
+      "children",
+      "do",
+      "not",
+      "normally",
+      "review",
+      "this",
+      "problem",
+      "unless",
+      "it",
+      "is",
+      "necessary"
+    ],
+    "correctAnswers": [
+      "The children do not normally review this problem unless it is necessary."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-226",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Daniel ___ read a new lesson because the schedule changed.",
+    "options": [
+      "did not",
+      "does not",
+      "had not",
+      "was not"
+    ],
+    "correctAnswers": [
+      "did not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-227",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister ___ practice the piano because the schedule changed. (подсказка: отрицание в Past Simple)",
+    "options": [],
+    "correctAnswers": [
+      "did not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-228",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Наш учитель не стал рассматривать эту задачу, потому что расписание изменилось.",
+    "options": [
+      "Our",
+      "teacher",
+      "did",
+      "not",
+      "review",
+      "this",
+      "problem",
+      "because",
+      "the",
+      "schedule",
+      "changed"
+    ],
+    "correctAnswers": [
+      "Our teacher did not review this problem because the schedule changed."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-229",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "They ___ read a new lesson until everyone is ready.",
+    "options": [
+      "will not",
+      "does not",
+      "has not",
+      "was not"
+    ],
+    "correctAnswers": [
+      "will not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-230",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister ___ practice the piano until everyone is ready. (подсказка: отрицание в Future Simple)",
+    "options": [],
+    "correctAnswers": [
+      "will not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-231",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Дети не будут рассматривать эту задачу, пока все не будут готовы.",
+    "options": [
+      "The",
+      "children",
+      "will",
+      "not",
+      "review",
+      "this",
+      "problem",
+      "until",
+      "everyone",
+      "is",
+      "ready"
+    ],
+    "correctAnswers": [
+      "The children will not review this problem until everyone is ready."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-232",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "They ___ reading a new lesson because the system is offline.",
+    "options": [
+      "are not",
+      "does not",
+      "has not",
+      "did not"
+    ],
+    "correctAnswers": [
+      "are not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-233",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister ___ practicing the piano because the system is offline. (подсказка: отрицательная форма to be для he/she)",
+    "options": [],
+    "correctAnswers": [
+      "is not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-234",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Дети не рассматривают эту задачу, поскольку система отключена.",
+    "options": [
+      "The",
+      "children",
+      "are",
+      "not",
+      "reviewing",
+      "this",
+      "problem",
+      "because",
+      "the",
+      "system",
+      "is",
+      "offline"
+    ],
+    "correctAnswers": [
+      "The children are not reviewing this problem because the system is offline."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-235",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "They ___ read a new lesson yet, although the deadline is close.",
+    "options": [
+      "have not",
+      "did not",
+      "is not",
+      "had not"
+    ],
+    "correctAnswers": [
+      "have not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-236",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister ___ practiced the piano yet, although the deadline is close. (подсказка: отрицание Present Perfect для he/she)",
+    "options": [],
+    "correctAnswers": [
+      "has not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-237",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Ребята еще не разобрали эту задачу, хотя срок уже близок.",
+    "options": [
+      "The",
+      "children",
+      "have",
+      "not",
+      "reviewed",
+      "this",
+      "problem",
+      "yet",
+      "although",
+      "the",
+      "deadline",
+      "is",
+      "close"
+    ],
+    "correctAnswers": [
+      "The children have not reviewed this problem yet, although the deadline is close."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-238",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "She knew the route well; she ___ have needed a map.",
+    "options": [
+      "cannot",
+      "must not",
+      "should not"
+    ],
+    "correctAnswers": [
+      "cannot"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-239",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The documents are missing; someone ___ have removed them. (подсказка: «должны»; логический вывод с высокой уверенностью)",
+    "options": [],
+    "correctAnswers": [
+      "must"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-240",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Тебе не нужно было покупать молоко: дома было три бутылки.",
+    "options": [
+      "You",
+      "need",
+      "not",
+      "have",
+      "bought",
+      "any",
+      "milk;",
+      "there",
+      "were",
+      "three",
+      "bottles",
+      "at",
+      "home"
+    ],
+    "correctAnswers": [
+      "You need not have bought any milk; there were three bottles at home."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-241",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "She has ___ good knowledge of medieval history.",
+    "options": [
+      "a",
+      "the",
+      "an"
+    ],
+    "correctAnswers": [
+      "a"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-242",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "After years abroad, he sailed across ___ Atlantic Ocean. (подсказка: определённый артикль для конкретного или уникального объекта)",
+    "options": [],
+    "correctAnswers": [
+      "the"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-243",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "На рассвете спасатели наконец добрались до раненого альпиниста.",
+    "options": [
+      "At",
+      "dawn,",
+      "the",
+      "rescue",
+      "team",
+      "finally",
+      "reached",
+      "the",
+      "injured",
+      "climber"
+    ],
+    "correctAnswers": [
+      "At dawn, the rescue team finally reached the injured climber."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-244",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Daniel insisted ___ checking every source twice.",
+    "options": [
+      "on",
+      "in",
+      "for"
+    ],
+    "correctAnswers": [
+      "on"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-245",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "My sister is interested ___ computational linguistics. (подсказка: предлог «в»; внутри места или в составе области)",
+    "options": [],
+    "correctAnswers": [
+      "in"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-246",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Наш учитель поздравил нас со сдачей экзамена.",
+    "options": [
+      "Our",
+      "teacher",
+      "congratulated",
+      "us",
+      "on",
+      "passing",
+      "the",
+      "exam"
+    ],
+    "correctAnswers": [
+      "Our teacher congratulated us on passing the exam."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-247",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "If Lena had accepted the scholarship, she ___ in Rome now.",
+    "options": [
+      "would be studying",
+      "will study",
+      "studied"
+    ],
+    "correctAnswers": [
+      "would be studying"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-248",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Were the evidence stronger, the committee ___ the proposal. (подсказка: «одобрил бы»; результат инверсии во втором типе)",
+    "options": [],
+    "correctAnswers": [
+      "would approve"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-249",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Если бы не твоя помощь, мы бы пропустили срок.",
+    "options": [
+      "If",
+      "it",
+      "had",
+      "not",
+      "been",
+      "for",
+      "your",
+      "help,",
+      "we",
+      "would",
+      "have",
+      "missed",
+      "the",
+      "deadline"
+    ],
+    "correctAnswers": [
+      "If it had not been for your help, we would have missed the deadline."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-250",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "A new lesson and the notes ___ before the final review.",
+    "options": [
+      "should have been read",
+      "should be read",
+      "has been read",
+      "was read"
+    ],
+    "correctAnswers": [
+      "should have been read"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-251",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The piano ___ before the final review. (подсказка: «на нём следовало позаниматься»; модальная пассивная конструкция)",
+    "options": [],
+    "correctAnswers": [
+      "should have been practiced"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-252",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Эта проблема и примечания должны были быть рассмотрены до окончательного рассмотрения.",
+    "options": [
+      "This",
+      "problem",
+      "and",
+      "the",
+      "notes",
+      "should",
+      "have",
+      "been",
+      "reviewed",
+      "before",
+      "the",
+      "final",
+      "review"
+    ],
+    "correctAnswers": [
+      "This problem and the notes should have been reviewed before the final review."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-253",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "“Yes, I altered the figures,” the accountant said. The accountant ___ altering the figures.",
+    "options": [
+      "admitted",
+      "denied",
+      "suggested"
+    ],
+    "correctAnswers": [
+      "admitted"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-254",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "“I will resign if the policy remains,” he said. He ___ to resign if the policy remained. (подсказка: «пригрозил»; далее используется инфинитив)",
+    "options": [],
+    "correctAnswers": [
+      "threatened"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-255",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Председатель напомнил всем, что голосование было конфиденциальным.",
+    "options": [
+      "The",
+      "chairperson",
+      "reminded",
+      "everyone",
+      "that",
+      "the",
+      "vote",
+      "was",
+      "confidential"
+    ],
+    "correctAnswers": [
+      "The chairperson reminded everyone that the vote was confidential."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-256",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Her argument was ___ structured and supported by independent data.",
+    "options": [
+      "logically",
+      "logical",
+      "logic"
+    ],
+    "correctAnswers": [
+      "logically"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-257",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The two accounts are ___ different, despite their similar openings. (подсказка: «существенно»; требуется наречие)",
+    "options": [],
+    "correctAnswers": [
+      "substantially"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-258",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Лаборатория следует международно признанным стандартам безопасности.",
+    "options": [
+      "The",
+      "laboratory",
+      "follows",
+      "internationally",
+      "recognised",
+      "safety",
+      "standards"
+    ],
+    "correctAnswers": [
+      "The laboratory follows internationally recognised safety standards."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-259",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The revised process is ___ more efficient than the old one.",
+    "options": [
+      "considerably",
+      "most",
+      "very"
+    ],
+    "correctAnswers": [
+      "considerably"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-260",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "This is by far ___ proposal the committee has received. (подсказка: превосходная форма practical)",
+    "options": [],
+    "correctAnswers": [
+      "the most practical"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-261",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Чем менее загроможден слайд, тем легче его понять.",
+    "options": [
+      "The",
+      "less",
+      "cluttered",
+      "the",
+      "slide",
+      "is,",
+      "the",
+      "easier",
+      "it",
+      "is",
+      "to",
+      "understand"
+    ],
+    "correctAnswers": [
+      "The less cluttered the slide is, the easier it is to understand."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-262",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "Marcus, ___ first language is German, also speaks Japanese.",
+    "options": [
+      "whose",
+      "who",
+      "which"
+    ],
+    "correctAnswers": [
+      "whose"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-263",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "The old theatre, ___ we first met, has been restored. (подсказка: относительное слово для места)",
+    "options": [],
+    "correctAnswers": [
+      "where"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-264",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Срок, который уже был продлен, не может быть изменен повторно.",
+    "options": [
+      "The",
+      "deadline,",
+      "which",
+      "had",
+      "already",
+      "been",
+      "extended,",
+      "cannot",
+      "be",
+      "changed",
+      "again"
+    ],
+    "correctAnswers": [
+      "The deadline, which had already been extended, cannot be changed again."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-265",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The new student ___ normally finish the morning news unless it is necessary.",
+    "options": [
+      "does not",
+      "is not",
+      "did not",
+      "has not"
+    ],
+    "correctAnswers": [
+      "does not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-266",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "These students ___ normally discuss an interesting book unless it is necessary. (подсказка: отрицание Present Simple для you/they)",
+    "options": [],
+    "correctAnswers": [
+      "do not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-267",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Молодой ученый обычно не решает еженедельную викторину без необходимости.",
+    "options": [
+      "A",
+      "young",
+      "scientist",
+      "does",
+      "not",
+      "normally",
+      "solve",
+      "the",
+      "weekly",
+      "quiz",
+      "unless",
+      "it",
+      "is",
+      "necessary"
+    ],
+    "correctAnswers": [
+      "A young scientist does not normally solve the weekly quiz unless it is necessary."
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-268",
+    "difficulty": "HARD",
+    "type": "FILL_IN_CHOICE",
+    "questionText": "The new student ___ finish the morning news because the schedule changed.",
+    "options": [
+      "did not",
+      "does not",
+      "had not",
+      "was not"
+    ],
+    "correctAnswers": [
+      "did not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-269",
+    "difficulty": "HARD",
+    "type": "FILL_IN_INPUT",
+    "questionText": "Their manager ___ discuss an interesting book because the schedule changed. (подсказка: отрицание в Past Simple)",
+    "options": [],
+    "correctAnswers": [
+      "did not"
+    ],
+    "audioUrl": null
+  },
+  {
+    "id": "offline-270",
+    "difficulty": "HARD",
+    "type": "SENTENCE_CONSTRUCTION",
+    "questionText": "Молодой ученый не решил еженедельную викторину, потому что расписание изменилось.",
+    "options": [
+      "A",
+      "young",
+      "scientist",
+      "did",
+      "not",
+      "solve",
+      "the",
+      "weekly",
+      "quiz",
+      "because",
+      "the",
+      "schedule",
+      "changed"
+    ],
+    "correctAnswers": [
+      "A young scientist did not solve the weekly quiz because the schedule changed."
+    ],
+    "audioUrl": null
+  }
+]

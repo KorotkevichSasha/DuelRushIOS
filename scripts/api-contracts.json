@@ -1,0 +1,349 @@
+{
+  "sourceDate": "2026-10-25",
+  "models": {
+    "Tokens": {
+      "source": "response/JwtAuthenticationResponse.java",
+      "fields": [
+        "accessToken",
+        "refreshToken"
+      ],
+      "sha256": "b98997448cd2c83a1e368a6375dea24beab50ca7c12deee73119ec83269921c7"
+    },
+    "Registration": {
+      "source": "response/RegistrationResponse.java",
+      "fields": [
+        "email",
+        "emailSent",
+        "verificationRequired"
+      ],
+      "sha256": "d4ebfe53767f303672cdfcb80670c6b11ea68a18d1fd886b463b923664bdd08d"
+    },
+    "Economy": {
+      "source": "response/EconomyResponse.java",
+      "fields": [
+        "chatReactionMask",
+        "dailyGiftAvailable",
+        "dailyTipAvailable",
+        "duelStreakDays",
+        "duelStreakFreezeUntil",
+        "experience",
+        "experienceForNextLevel",
+        "experienceIntoLevel",
+        "gold",
+        "league",
+        "level",
+        "maxRushCharges",
+        "minutesPerCharge",
+        "nextRushChargeAt",
+        "ratingPoints",
+        "rewardBoostDuelsRemaining",
+        "rewardedAdAvailableAt",
+        "rewardedAdsRemainingToday",
+        "rushCharges",
+        "streakRepairAvailable",
+        "unlimitedEnergy",
+        "unlimitedEnergyUntil"
+      ],
+      "sha256": "2733e6acf3c8f47d1804504db45252c909742fce3647d624ed30a4f3683e2ca5"
+    },
+    "Profile": {
+      "source": "response/user/UserProfileResponse.java",
+      "fields": [
+        "avatarUrl",
+        "customAvatarUnlocked",
+        "economy",
+        "email",
+        "id",
+        "lastLogin",
+        "points",
+        "unlockedAvatarIndices",
+        "username"
+      ],
+      "sha256": "8dbe8e5a3c0fb1934e5c3a384cde4d4a8bca4080f04b784f043d644f92a72462"
+    },
+    "Question": {
+      "source": "response/QuestionDetailedResponse.java",
+      "fields": [
+        "audioUrl",
+        "correctAnswers",
+        "difficulty",
+        "id",
+        "options",
+        "questionText",
+        "type"
+      ],
+      "sha256": "8203e5c875f001a3bb8c228e4a5c388c0651334a08411c990dd908730e26fc2d"
+    },
+    "LessonSummary": {
+      "source": "response/TestSummaryResponse.java",
+      "fields": [
+        "difficulty",
+        "id",
+        "isCompleted",
+        "topic"
+      ],
+      "sha256": "17a067a1e25c8f1015fbf396f0d2832eb23690c2eb3e07d22f97c7fab7bd46eb"
+    },
+    "Lesson": {
+      "source": "response/TestDetailedResponse.java",
+      "fields": [
+        "difficulty",
+        "id",
+        "questions",
+        "topic"
+      ],
+      "sha256": "41a09dd9530e2dae8fc1423d1b44c69a88470ce0f937e0b5ee6caa35d67ce2f7"
+    },
+    "Word": {
+      "source": "response/WordProgressResponse.java",
+      "fields": [
+        "easinessFactor",
+        "nextReviewDate",
+        "repetitions",
+        "term",
+        "translation",
+        "userId",
+        "wordId"
+      ],
+      "sha256": "b5595563f9e0cee0254573b163f9270a86c1936c3aa248d08e072145e933f10a"
+    },
+    "Friend": {
+      "source": "response/user/FriendResponse.java",
+      "fields": [
+        "avatarUrl",
+        "id",
+        "points",
+        "username"
+      ],
+      "sha256": "3d1c10a3bd8197839e7848c0227b9bfacc3db0c35f83b70a40f5a021880d9c46"
+    },
+    "Relationship": {
+      "source": "response/RelationshipResponse.java",
+      "fields": [
+        "fromAvatarUrl",
+        "fromUserId",
+        "fromUsername",
+        "id",
+        "status",
+        "toAvatarUrl",
+        "toUserId",
+        "toUsername"
+      ],
+      "sha256": "ad5c80f1d466e60f81adf6e4ec7e01973c52672480fa41845ba750034520e166"
+    },
+    "League": {
+      "source": "response/LeagueResponse.java",
+      "fields": [
+        "id",
+        "minimumPoints",
+        "name",
+        "nextLeaguePoints",
+        "pointsToNextLeague",
+        "progressPercent"
+      ],
+      "sha256": "cbe271c6da35246f56b04c4ce3fee9c82d01b5c6db88fd7f137de58269599a2b"
+    },
+    "Leaderboard": {
+      "source": "response/LeaderboardResponse.java",
+      "fields": [
+        "currentUser",
+        "top"
+      ],
+      "sha256": "b007fc6df181b313df26c5596a029e619a0f4091f616e0d5350f88690a34088f"
+    },
+    "RankedUser": {
+      "source": "response/user/UserInLeaderboardResponse.java",
+      "fields": [
+        "avatarUrl",
+        "id",
+        "league",
+        "level",
+        "points",
+        "pointsToNextRank",
+        "rank",
+        "username"
+      ],
+      "sha256": "2a1a35b82b0a54d13d7d337e9253be9b5b91f6ef66fb958283e5f81ed0fc443a"
+    },
+    "Achievement": {
+      "source": "response/UserAchievementResponse.java",
+      "fields": [
+        "achievementId",
+        "currentValue",
+        "description",
+        "iconUrl",
+        "isAchieved",
+        "level",
+        "requiredValue",
+        "rewardClaimed",
+        "rewardGold",
+        "title",
+        "type"
+      ],
+      "sha256": "eb15170217514e469508ece6eebb29b46429ee7052226f042a4e235df0cd10f2"
+    },
+    "AchievementReward": {
+      "source": "response/AchievementClaimResponse.java",
+      "fields": [
+        "achievement",
+        "claimedGold",
+        "totalGold"
+      ],
+      "sha256": "6f2d1d081adba18eaec953ce9aaf5d99cd4e76fefc09608d4b4c7a5430fb5bc7"
+    },
+    "DailyGift": {
+      "source": "response/DailyGiftResponse.java",
+      "fields": [
+        "awarded",
+        "economy",
+        "goldAwarded",
+        "rushChargesAwarded"
+      ],
+      "sha256": "f9a899e22244d5bdd5ca4b892098b6fd12b54d52fd870558d96b9e862a0d8f52"
+    },
+    "LearningReward": {
+      "source": "response/LearningRewardResponse.java",
+      "fields": [
+        "firstCompletion",
+        "goldAwarded",
+        "totalGold"
+      ],
+      "sha256": "10d68d559403c06f6b0346febe00ff4802a88f29625c810beb2e081cd1f58e2c"
+    },
+    "Duel": {
+      "source": "response/DuelResponse.java",
+      "fields": [
+        "id",
+        "player1",
+        "player2",
+        "questions"
+      ],
+      "sha256": "152586230f5216f5da358252c9147d4a30f8c18fddaedbed279e1668cb6a20ff"
+    },
+    "DuelPlayer": {
+      "source": "response/user/UserInDuelResponse.java",
+      "fields": [
+        "avatarUrl",
+        "points",
+        "userId",
+        "username",
+        "virtualPlayer"
+      ],
+      "sha256": "18d00b1e0ed7d28fcefb740211761cad04534eaf7b4c3d433aa203a66ef6e416"
+    },
+    "DuelFound": {
+      "source": "event/DuelFoundEvent.java",
+      "fields": [
+        "difficulty",
+        "duel",
+        "durationMillis",
+        "friendChallenge",
+        "opponentId"
+      ],
+      "sha256": "5e43fc35dd201588134679b82ef0262aba2bc593c9aba9934a171a59f51aa4b5"
+    },
+    "DuelResult": {
+      "source": "event/DuelResultEvent.java",
+      "fields": [
+        "duelStreakDays",
+        "experienceAwarded",
+        "forfeitedBy",
+        "goldAwarded",
+        "leagueBonusGold",
+        "leagueId",
+        "leaguePromoted",
+        "levelBonusGold",
+        "levelPromoted",
+        "newLevel",
+        "newMaxRushCharges",
+        "player1Score",
+        "player2Score",
+        "previousLeagueId",
+        "previousLevel",
+        "previousMaxRushCharges",
+        "ratingDelta",
+        "rewardMultiplierApplied",
+        "winner"
+      ],
+      "sha256": "530d61d235f4e6bc009cd34a3a8ef01839561c6d672ee80ae79b9f76e9bef518"
+    },
+    "Challenge": {
+      "source": "event/DuelChallengeEvent.java",
+      "fields": [
+        "challengeId",
+        "challengerId",
+        "challengerUsername",
+        "difficulty",
+        "expiresAt"
+      ],
+      "sha256": "631f6e20bd8ec4584bbd75afb3dae4b2e1833ad103461b24cd5e6cfa9d0f7492"
+    },
+    "DuelHistory": {
+      "source": "response/DuelInHistoryResponse.java",
+      "fields": [
+        "id",
+        "mode",
+        "opponentAnswers",
+        "player1",
+        "player1Score",
+        "player1Time",
+        "player2",
+        "player2Score",
+        "player2Time",
+        "yourAnswers"
+      ],
+      "sha256": "c7af6fb99df06cb8fd3b606dfe1c6c39ce2b378d15c40d43ceb5cca45f307956"
+    },
+    "DuelReview": {
+      "source": "response/DuelAnswerReviewResponse.java",
+      "fields": [
+        "correct",
+        "correctAnswer",
+        "questionNumber",
+        "questionText",
+        "submittedAnswer",
+        "type"
+      ],
+      "sha256": "c9b4b1aa81d5cf72f8478d049cba83ad0689fa0c4063b37e16d74dda4bae4ae3"
+    },
+    "DuelStats": {
+      "source": "response/DuelStatsResponse.java",
+      "fields": [
+        "draws",
+        "losses",
+        "total",
+        "winRate",
+        "wins"
+      ],
+      "sha256": "1c91aa2c338e0098647c24066ab8952ebed2638c11d4761d004e7741e7a6bfd4"
+    },
+    "AudioQuestion": {
+      "source": "response/AudioQuestionResponse.java",
+      "fields": [
+        "audioUrl",
+        "id",
+        "questionText",
+        "type"
+      ],
+      "sha256": "8c06db85acb4ddbcda2951fb58460c19ac0b18107ac6e8e7215788b80fc60db9"
+    },
+    "SubmittedAnswer": {
+      "source": "request/DuelAnswerRequest.java",
+      "fields": [
+        "questionId",
+        "submittedAnswer"
+      ],
+      "sha256": "28e3bb2fce790da90aa1bd48c6623f2aa739f241daaadfa33f3a157ce10df04f"
+    },
+    "DuelFinish": {
+      "source": "request/DuelFinishRequest.java",
+      "fields": [
+        "answers",
+        "correctAnswers",
+        "duelId",
+        "timeSpent"
+      ],
+      "sha256": "5cff7721e128c1af23c5be40062ffc8086b22a03232802e99ccc4c160e38eed8"
+    }
+  }
+}
