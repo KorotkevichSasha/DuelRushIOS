@@ -9,7 +9,6 @@ struct LearnView: View {
             VStack(spacing: 20) {
                 ResumeWorkoutCard()
                 HeroCard(eyebrow: L10n.text("Каждый день — шаг вперёд"), title: L10n.text("Твой английский"), detail: L10n.text("Уроки, практика и умное повторение."), image: "learning")
-                LearningPathCard()
                 RushCard {
                     VStack(alignment: .leading, spacing: 14) {
                         Label(L10n.text("Слушай и запоминай"), systemImage: "headphones").font(.title2.bold())
@@ -22,6 +21,7 @@ struct LearnView: View {
                         }.buttonStyle(SoftButtonStyle(color: .purple))
                     }
                 }
+                LearningPathCard()
                 NavigationLink { PracticeSetupView() } label: { FeatureTile(title: L10n.text("Быстрая практика"), detail: L10n.text("Несколько минут, чтобы стать увереннее"), symbol: "sparkles", color: RushTheme.accent) }.buttonStyle(.plain)
                 NavigationLink { TopicsView() } label: { FeatureTile(title: L10n.text("Темы и уроки"), detail: L10n.text("Выбери тему и проходи её в своём темпе"), symbol: "books.vertical.fill", color: RushTheme.gold) }.buttonStyle(.plain)
                 NavigationLink { DailyTipView() } label: { FeatureTile(title: L10n.text("Совет дня"), detail: L10n.text("Полезная привычка и ежедневная награда"), symbol: "lightbulb.fill", color: RushTheme.gold) }.buttonStyle(.plain)

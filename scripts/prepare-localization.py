@@ -68,7 +68,7 @@ def migrate(source):
 
 if __name__ == '__main__':
     files = [*ROOT.glob('DuelRush/Views/*.swift'), *ROOT.glob('DuelRush/App/*.swift'), *ROOT.glob('DuelRush/Services/*.swift')]
-    files += [ROOT / ('DuelRush/Core/' + name) for name in ['APIClient.swift', 'WordReviewGrade.swift', 'OfflineDuelRules.swift', 'LearningProgress.swift']]
+    files += [ROOT / ('DuelRush/Core/' + name) for name in ['APIClient.swift', 'WordReviewGrade.swift', 'OfflineDuelRules.swift', 'LearningProgress.swift', 'CommercePreview.swift']]
     for file in files:
         if file.name == 'FeaturePreviewView.swift': continue
         text = migrate(file.read_text(encoding='utf-8'))
