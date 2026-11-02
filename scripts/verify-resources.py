@@ -30,9 +30,9 @@ assert info['GIDClientID'] == '$(GOOGLE_IOS_CLIENT_ID)'
 assert info['CFBundleURLTypes'][0]['CFBundleURLSchemes'] == ['$(GOOGLE_REVERSED_CLIENT_ID)']
 assert info['GIDServerClientID'].endswith('.apps.googleusercontent.com')
 project = (root / 'DuelRush.xcodeproj/project.pbxproj').read_text(encoding='utf-8')
-config_ref = re.search(r'([A-F0-9]{24}) = \{ isa = PBXFileReference;[^\n]*path = "DuelRush/Resources/SignIn.xcconfig"', project)
+config_ref = re.search(r'([A-F0-9]{24})(?: /\*[^\n]*?\*/)? = \{\s*isa = PBXFileReference;[^\n]*path = "?DuelRush/Resources/SignIn.xcconfig"?', project)
 assert config_ref, 'Missing Xcode configuration file reference'
-assert project.count('baseConfigurationReference = ' + config_ref.group(1) + ';') == 2, 'Both build configurations must use SignIn.xcconfig'
+assert len(re.findall('baseConfigurationReference = ' + config_ref.group(1) + r'(?: /\*.*?\*/)?;', project)) == 2, 'Both build configurations must use SignIn.xcconfig'
 with (resources / 'PrivacyInfo.xcprivacy').open('rb') as stream:
     privacy = plistlib.load(stream)
 assert privacy['NSPrivacyTracking'] is False

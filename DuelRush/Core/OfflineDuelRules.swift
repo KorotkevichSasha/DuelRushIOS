@@ -18,8 +18,8 @@ public enum OfflineDuelRules {
         return OfflineOpponent(name: name, score: score, timeSpent: Int(Double(duration) * (0.45 + min(1, max(0, timeRoll)) * 0.45)))
     }
     public static func outcome(yourScore: Int, yourTime: Int, opponent: OfflineOpponent) -> String {
-        if yourScore != opponent.score { return yourScore > opponent.score ? "Победа!" : "Победил бот" }
-        if yourTime != opponent.timeSpent { return yourTime < opponent.timeSpent ? "Победа!" : "Победил бот" }
-        return "Ничья"
+        if yourScore != opponent.score { return yourScore > opponent.score ? L10n.text("Победа!") : L10n.text("Победил бот") }
+        if yourTime != opponent.timeSpent { return yourTime < opponent.timeSpent ? L10n.text("Победа!") : L10n.text("Победил бот") }
+        return L10n.text("Ничья")
     }
 }

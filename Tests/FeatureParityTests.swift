@@ -16,7 +16,7 @@ final class FeatureParityTests: XCTestCase {
     func testHumanPreparationAndBotPreparationUseActualOpponent() throws {
         let raw = #"{"duel":{"id":"d","player1":{"userId":"one","username":"One","points":0,"virtualPlayer":false},"player2":{"userId":"two","username":"Bot","points":0,"virtualPlayer":true},"questions":[]},"opponentId":"two","difficulty":"EASY","durationMillis":180000,"friendChallenge":false}"#
         let bot = try JSONDecoder().decode(DuelFound.self, from: Data(raw.utf8))
-        XCTAssertEqual(DuelPreparation.seconds(for: bot), 0)
+        XCTAssertEqual(DuelPreparation.seconds(for: bot), 3)
         let human = try JSONDecoder().decode(DuelFound.self, from: Data(raw.replacingOccurrences(of: #""opponentId":"two""#, with: #""opponentId":"one""#).utf8))
         XCTAssertEqual(DuelPreparation.seconds(for: human), 3)
         let date = Date(timeIntervalSince1970: 100)

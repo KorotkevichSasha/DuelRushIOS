@@ -35,3 +35,5 @@ node_modules/
 /SERVER_DEPLOYMENT.md
 /scripts/make-source-bundle.py
 /scripts/prepare-assets.py
+__pycache__/
+*.pyc

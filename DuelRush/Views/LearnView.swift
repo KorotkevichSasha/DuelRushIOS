@@ -1,53 +1,69 @@
 import SwiftUI
 
 struct LearnView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     var body: some View {
+        let _ = interfaceLanguage
         ScrollView {
             VStack(spacing: 20) {
                 ResumeWorkoutCard()
-                HeroCard(eyebrow: "Каждый день — шаг вперёд", title: "Твой английский", detail: "Уроки, практика и умное повторение.", image: "learning")
+                HeroCard(eyebrow: L10n.text("Каждый день — шаг вперёд"), title: L10n.text("Твой английский"), detail: L10n.text("Уроки, практика и умное повторение."), image: "learning")
                 LearningPathCard()
-                NavigationLink { PracticeSetupView() } label: { FeatureTile(title: "Быстрая практика", detail: "Несколько минут, чтобы стать увереннее", symbol: "sparkles", color: RushTheme.accent) }.buttonStyle(.plain)
-                NavigationLink { WordsView() } label: { FeatureTile(title: "Твой словарь", detail: "Сохраняй слова и запоминай их надолго", symbol: "rectangle.on.rectangle.fill", color: .purple) }.buttonStyle(.plain)
-                NavigationLink { ListeningView() } label: { FeatureTile(title: "Аудирование", detail: "Слушай, произноси и понимай на слух", symbol: "headphones", color: RushTheme.teal) }.buttonStyle(.plain)
-                NavigationLink { TopicsView() } label: { FeatureTile(title: "Темы и уроки", detail: "Выбери тему и проходи её в своём темпе", symbol: "books.vertical.fill", color: RushTheme.gold) }.buttonStyle(.plain)
-                NavigationLink { DailyTipView() } label: { FeatureTile(title: "Совет дня", detail: "Полезная привычка и ежедневная награда", symbol: "lightbulb.fill", color: RushTheme.gold) }.buttonStyle(.plain)
+                RushCard {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Label(L10n.text("Слушай и запоминай"), systemImage: "headphones").font(.title2.bold())
+                        Text(L10n.text("Два самостоятельных режима для ежедневной практики.")).foregroundStyle(.secondary)
+                        NavigationLink { ListeningView() } label: {
+                            Label(L10n.text("Открыть аудирование"), systemImage: "waveform").frame(maxWidth: .infinity)
+                        }.buttonStyle(RushButtonStyle())
+                        NavigationLink { WordsView() } label: {
+                            Label(L10n.text("Словарь и интервальное повторение"), systemImage: "rectangle.on.rectangle.fill").frame(maxWidth: .infinity)
+                        }.buttonStyle(SoftButtonStyle(color: .purple))
+                    }
+                }
+                NavigationLink { PracticeSetupView() } label: { FeatureTile(title: L10n.text("Быстрая практика"), detail: L10n.text("Несколько минут, чтобы стать увереннее"), symbol: "sparkles", color: RushTheme.accent) }.buttonStyle(.plain)
+                NavigationLink { TopicsView() } label: { FeatureTile(title: L10n.text("Темы и уроки"), detail: L10n.text("Выбери тему и проходи её в своём темпе"), symbol: "books.vertical.fill", color: RushTheme.gold) }.buttonStyle(.plain)
+                NavigationLink { DailyTipView() } label: { FeatureTile(title: L10n.text("Совет дня"), detail: L10n.text("Полезная привычка и ежедневная награда"), symbol: "lightbulb.fill", color: RushTheme.gold) }.buttonStyle(.plain)
             }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle("Обучение")
+        }.background(RushTheme.background).navigationTitle(L10n.text("Обучение"))
             .task { do { try await state.loadLessons() } catch { state.error = error.localizedDescription } }
             .refreshable { do { try await state.loadLessons() } catch { state.error = error.localizedDescription } }
     }
 }
 
 struct PracticeSetupView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     @State private var difficulty = "MEDIUM"
     var body: some View {
+        let _ = interfaceLanguage
         ScrollView {
             VStack(spacing: 24) {
-                HeroCard(eyebrow: "Маленький шаг вперёд", title: "Быстрая практика", detail: "Выбери комфортную сложность. Здесь можно учиться без спешки и потери рейтинга.", image: "learning")
+                HeroCard(eyebrow: L10n.text("Маленький шаг вперёд"), title: L10n.text("Быстрая практика"), detail: L10n.text("Выбери комфортную сложность. Здесь можно учиться без спешки и потери рейтинга."), image: "learning")
                 DifficultyPicker(difficulty: $difficulty)
-                Button("Начать практику", systemImage: "play.fill") { state.perform { try await state.startPractice(difficulty: difficulty) } }.buttonStyle(RushButtonStyle()).disabled(state.busy)
+                Button(L10n.text("Начать практику"), systemImage: "play.fill") { state.perform { try await state.startPractice(difficulty: difficulty) } }.buttonStyle(RushButtonStyle()).disabled(state.busy)
                 ResumeWorkoutCard()
             }.padding(24).frame(maxWidth: 700).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle("Практика").navigationBarTitleDisplayMode(.inline)
+        }.background(RushTheme.background).navigationTitle(L10n.text("Практика")).navigationBarTitleDisplayMode(.inline)
     }
 }
 
 struct TopicsView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     private var topics: [String] { Array(Set(state.lessons.map(\.topic))).sorted() }
     var body: some View {
+        let _ = interfaceLanguage
         ScrollView {
             VStack(spacing: 20) {
                 if state.lessons.isEmpty {
-                    EmptyMessage(title: "Загружаем уроки", symbol: "book", detail: "Если список не появился, потяните экран вниз для обновления.")
+                    EmptyMessage(title: L10n.text("Загружаем уроки"), symbol: "book", detail: L10n.text("Если список не появился, потяните экран вниз для обновления."))
                 }
                 ForEach(topics, id: \.self) { topic in
                     RushCard {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text(topic).font(.title3.bold())
+                            Text(L10n.content(topic)).font(.title3.bold())
                             ForEach(state.lessons.filter { $0.topic == topic }.sorted { (["EASY", "MEDIUM", "HARD"].firstIndex(of: $0.difficulty) ?? 0) < (["EASY", "MEDIUM", "HARD"].firstIndex(of: $1.difficulty) ?? 0) }) { lesson in
                                 Button { state.perform { try await state.startLesson(lesson) } } label: {
                                     HStack {
@@ -55,7 +71,7 @@ struct TopicsView: View {
                                             .foregroundStyle(lesson.isCompleted ? .green : RushTheme.accent)
                                         Text(difficultyLabel(lesson.difficulty))
                                         Spacer()
-                                        Text(lesson.isCompleted ? "Пройден" : "Начать").font(.caption)
+                                        Text(lesson.isCompleted ? L10n.text("Пройден") : L10n.text("Начать")).font(.caption)
                                     }.padding(14)
                                         .background(lesson.isCompleted ? RushTheme.teal.opacity(0.08) : RushTheme.background, in: RoundedRectangle(cornerRadius: 16))
                                 }.buttonStyle(.plain).disabled(state.busy)
@@ -64,13 +80,14 @@ struct TopicsView: View {
                     }
                 }
             }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle("Темы и уроки")
+        }.background(RushTheme.background).navigationTitle(L10n.text("Темы и уроки"))
             .task { await load() }.refreshable { await load() }
     }
     private func load() async { do { try await state.loadLessons() } catch { state.error = error.localizedDescription } }
 }
 
 struct WordsView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     @State private var term = ""
     @State private var translation = ""
@@ -78,28 +95,34 @@ struct WordsView: View {
     @State private var flipped: Set<String> = []
     @State private var adding = false
     @State private var search = ""
+    @State private var reviewing = false
     private var visibleWords: [Word] {
         (dueOnly ? state.dueWords : state.words).filter {
             search.isEmpty || $0.term.localizedCaseInsensitiveContains(search) || $0.translation.localizedCaseInsensitiveContains(search)
         }
     }
     var body: some View {
+        let _ = interfaceLanguage
         ScrollView {
             LazyVStack(spacing: 18) {
                 RushCard {
                     HStack(spacing: 18) {
                         JewelIcon(symbol: "rectangle.on.rectangle.fill", color: .purple, size: 60)
                         VStack(alignment: .leading, spacing: 7) {
-                            Text("Слова, которые остаются с тобой").font(.title3.bold())
-                            Text("\(state.words.count) в словаре · \(state.dueWords.count) пора повторить").font(.caption).foregroundStyle(.secondary)
+                            Text(L10n.text("Слова, которые остаются с тобой")).font(.title3.bold())
+                            Text(L10n.text("\(state.words.count) в словаре · \(state.dueWords.count) пора повторить")).font(.caption).foregroundStyle(.secondary)
                         }
                     }
                 }
                 HStack(spacing: 10) {
-                    filter("Все слова", due: false)
-                    filter("Повторить · \(state.dueWords.count)", due: true)
+                    filter(L10n.text("Все слова"), due: false)
+                    filter(L10n.text("Повторить · \(state.dueWords.count)"), due: true)
                 }
-                Button("Добавить слово", systemImage: "plus") { adding = true }.buttonStyle(RushButtonStyle())
+                Text(L10n.text("Повторения синхронизируются с Android. Оценка ответа определяет следующую дату повторения."))
+                    .font(.footnote).foregroundStyle(.secondary)
+                Button(L10n.text("Повторить карточки · \(state.dueWords.count)"), systemImage: "play.rectangle.fill") { reviewing = true }
+                    .buttonStyle(RushButtonStyle()).disabled(state.busy || state.dueWords.isEmpty)
+                Button(L10n.text("Добавить слово"), systemImage: "plus") { adding = true }.buttonStyle(RushButtonStyle())
                 ForEach(visibleWords) { word in
                     RushCard {
                         VStack(alignment: .leading, spacing: 18) {
@@ -107,18 +130,18 @@ struct WordsView: View {
                                 Text(word.term).font(.system(.title, design: .rounded, weight: .bold))
                                 Spacer()
                                 Menu {
-                                    Button("Удалить слово", role: .destructive) {
+                                    Button(L10n.text("Удалить слово"), role: .destructive) {
                                         state.perform { try await state.api.empty("words/\(word.id)", method: "DELETE"); flipped.remove(word.id); try await state.loadWords() }
                                     }.disabled(state.busy)
-                                } label: { Image(systemName: "ellipsis").padding(12).foregroundStyle(.secondary) }.accessibilityLabel("Действия со словом")
+                                } label: { Image(systemName: "ellipsis").padding(12).foregroundStyle(.secondary) }.accessibilityLabel(L10n.text("Действия со словом"))
                             }
                             Button {
                                 if flipped.contains(word.id) { flipped.remove(word.id) } else { flipped.insert(word.id) }
                             } label: {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 8) {
-                                        Text(flipped.contains(word.id) ? "ПЕРЕВОД" : "ПРОВЕРЬ СЕБЯ").font(.caption2.bold()).tracking(2)
-                                        Text(flipped.contains(word.id) ? word.translation : "Вспомни перевод и нажми сюда").font(.title3)
+                                        Text(flipped.contains(word.id) ? L10n.text("ПЕРЕВОД") : L10n.text("ПРОВЕРЬ СЕБЯ")).font(.caption2.bold()).tracking(2)
+                                        Text(flipped.contains(word.id) ? word.translation : L10n.text("Вспомни перевод и нажми сюда")).font(.title3)
                                     }
                                     Spacer(); Image(systemName: "arrow.triangle.2.circlepath")
                                 }.foregroundStyle(flipped.contains(word.id) ? RushTheme.teal : .secondary)
@@ -126,15 +149,15 @@ struct WordsView: View {
                                     .background(RushTheme.teal.opacity(0.07), in: RoundedRectangle(cornerRadius: 18))
                             }.buttonStyle(.plain)
                             if flipped.contains(word.id) {
-                                Text("Как хорошо помнишь?").font(.caption.bold()).foregroundStyle(.secondary)
+                                Text(L10n.text("Как хорошо помнишь?")).font(.caption.bold()).foregroundStyle(.secondary)
                                 WordFlow {
-                                    reviewButton("Забыл", quality: 1, word: word, color: RushTheme.accent)
-                                    reviewButton("С трудом", quality: 3, word: word, color: .orange)
-                                    reviewButton("Помню", quality: 5, word: word, color: RushTheme.teal)
+                                    reviewButton(L10n.text("Забыл"), quality: 1, word: word, color: RushTheme.accent)
+                                    reviewButton(L10n.text("С трудом"), quality: 3, word: word, color: .orange)
+                                    reviewButton(L10n.text("Помню"), quality: 5, word: word, color: RushTheme.teal)
                                 }
                             }
                             HStack {
-                                Label("\(word.repetitions) повторений", systemImage: "arrow.clockwise")
+                                Label(L10n.text("\(word.repetitions) повторений"), systemImage: "arrow.clockwise")
                                 Spacer()
                                 if let date = parseDate(word.nextReviewDate) { Text(date, style: .date) }
                                 else { Text(word.nextReviewDate) }
@@ -143,20 +166,21 @@ struct WordsView: View {
                     }
                 }
                 if visibleWords.isEmpty {
-                    EmptyMessage(title: search.isEmpty ? (dueOnly ? "На сегодня всё!" : "Твоё первое слово") : "Слово не найдено", symbol: "book.closed.fill", detail: search.isEmpty ? (dueOnly ? "Возвращайся за следующими повторениями." : "Сохраняй новые слова, а мы напомним, когда их повторить.") : "Попробуй другой запрос.")
+                    EmptyMessage(title: search.isEmpty ? (dueOnly ? L10n.text("На сегодня всё!") : L10n.text("Твоё первое слово")) : L10n.text("Слово не найдено"), symbol: "book.closed.fill", detail: search.isEmpty ? (dueOnly ? L10n.text("Возвращайся за следующими повторениями.") : L10n.text("Сохраняй новые слова, а мы напомним, когда их повторить.")) : L10n.text("Попробуй другой запрос."))
                 }
             }.padding(20).frame(maxWidth: 700).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle("Твой словарь").searchable(text: $search, prompt: "Слово или перевод")
+        }.background(RushTheme.background).navigationTitle(L10n.text("Твой словарь")).searchable(text: $search, prompt: L10n.text("Слово или перевод"))
             .task { await load() }.refreshable { await load() }
+            .sheet(isPresented: $reviewing) { WordReviewView(words: state.dueWords) }
             .sheet(isPresented: $adding) {
                 NavigationStack {
                     ScrollView {
                         VStack(spacing: 24) {
                             JewelIcon(symbol: "plus", color: .purple, size: 64).padding(.top, 16)
-                            Text("Ещё одно слово в твою копилку").font(.title2.bold()).multilineTextAlignment(.center)
-                            RushField("Английское слово", symbol: "character.book.closed.fill") { TextField("Например, knowledge", text: $term).autocorrectionDisabled().textInputAutocapitalization(.never) }
-                            RushField("Перевод", symbol: "text.bubble.fill") { TextField("Например, знание", text: $translation) }
-                            Button("Сохранить слово") {
+                            Text(L10n.text("Ещё одно слово в твою копилку")).font(.title2.bold()).multilineTextAlignment(.center)
+                            RushField(L10n.text("Английское слово"), symbol: "character.book.closed.fill") { TextField(L10n.text("Например, knowledge"), text: $term).autocorrectionDisabled().textInputAutocapitalization(.never) }
+                            RushField(L10n.text("Перевод"), symbol: "text.bubble.fill") { TextField(L10n.text("Например, знание"), text: $translation) }
+                            Button(L10n.text("Сохранить слово")) {
                                 state.perform {
                                     try await state.api.empty("words", body: ["term": term.trimmingCharacters(in: .whitespacesAndNewlines), "translation": translation.trimmingCharacters(in: .whitespacesAndNewlines)])
                                     term = ""; translation = ""; adding = false
@@ -164,8 +188,8 @@ struct WordsView: View {
                                 }
                             }.buttonStyle(RushButtonStyle()).disabled(state.busy || term.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || translation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         }.padding(24)
-                    }.background(RushTheme.background).navigationTitle("Новое слово").navigationBarTitleDisplayMode(.inline)
-                        .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Закрыть") { adding = false }.disabled(state.busy) } }
+                    }.background(RushTheme.background).navigationTitle(L10n.text("Новое слово")).navigationBarTitleDisplayMode(.inline)
+                        .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L10n.text("Закрыть")) { adding = false }.disabled(state.busy) } }
                 }.presentationDetents([.large]).interactiveDismissDisabled(state.busy)
             }
     }

@@ -93,6 +93,11 @@ final class AppState: ObservableObject {
     @Published var historyPage = 0
     @Published var historyHasMore = false
     @Published var searching = false
+    @Published var searchDeadline: Date?
+    @Published var startingFallback = false
+    @Published var matchmakingEstimates: [String: MatchmakingEstimate] = [:]
+    private var matchmakingTask: Task<Void, Never>?
+    private var searchDifficulty = "MEDIUM"
     @Published var pendingFriendChallenge: Challenge?
     @Published var acceptingFriendChallenge: Challenge?
     var hasActiveInvitation: Bool { pendingFriendChallenge != nil || acceptingFriendChallenge != nil }
@@ -129,8 +134,12 @@ final class AppState: ObservableObject {
             self.perform { try await self.loadProfile() }
         }
         socket.onFailure = { [weak self] message in
-            self?.searching = false
-            self?.error = message
+            guard let self else { return }
+            if self.searching {
+                self.scheduleFallbackNow()
+                return
+            }
+            self.error = message
         }
         socket.onChallenge = { [weak self] challenge in
             guard self?.challenges.contains(where: { $0.id == challenge.id }) == false else { return }
@@ -293,10 +302,10 @@ final class AppState: ObservableObject {
             let names = ["MiaSpark", "AlexNova", "WordPilot", "LunaPhrase", "MaxVerbal", "IvySyntax"]
             let opponent = OfflineDuelRules.opponent(name: names.randomElement()!, difficulty: difficulty,
                 rolls: questions.map { _ in Double.random(in: 0..<1) }, timeRoll: Double.random(in: 0..<1))
-            workout = Workout(title: "Дуэль с \(opponent.name)", mode: .offline, questions: questions,
+            workout = Workout(title: L10n.text("Дуэль с \(opponent.name)"), mode: .offline, questions: questions,
                 durationMillis: OfflineDuelRules.durationMillis(difficulty: difficulty), offlineOpponent: opponent)
             if let workout { persistWorkout(workout) }
-        } else { try openWorkout(title: "Быстрая практика", mode: .practice, questions: questions) }
+        } else { try openWorkout(title: L10n.text("Быстрая практика"), mode: .practice, questions: questions) }
     }
     private func openWorkout(title: String, mode: WorkoutMode, questions: [Question]) throws {
         guard !questions.isEmpty, questions.allSatisfy({ !$0.correctAnswers.isEmpty }) else { throw APIError.emptyQuestions }
@@ -319,17 +328,17 @@ final class AppState: ObservableObject {
             switch session.mode {
             case .lesson(let id) where session.engine.allCorrect:
                 let reward: LearningReward = try await api.call("tests/\(id)/mark-as-passed", method: "POST")
-                session.reward = reward.goldAwarded > 0 ? "+\(reward.goldAwarded) золота" : "Урок уже пройден"
+                session.reward = reward.goldAwarded > 0 ? L10n.text("+\(reward.goldAwarded) золота") : L10n.text("Урок уже пройден")
             case .duel(let id):
                 let elapsed = max(0, min(180_000, Int((session.finishedAt ?? Date()).timeIntervalSince(session.started) * 1000)))
                 let request = DuelFinish(duelId: id, correctAnswers: session.engine.correctCount,
                     timeSpent: elapsed, answers: session.engine.answers)
                 try await api.empty("duels/finish", data: JSONEncoder().encode(request))
-                session.reward = "Ответы отправлены. Ждём результат соперника."
+                session.reward = L10n.text("Ответы отправлены. Ждём результат соперника.")
             case .lesson:
-                session.reward = "Для завершения урока ответьте верно на все вопросы."
+                session.reward = L10n.text("Для завершения урока ответьте верно на все вопросы.")
             case .practice, .offline:
-                session.reward = "Тренировка завершена"
+                session.reward = L10n.text("Тренировка завершена")
             }
             session.submitted = true
             try recordLocalResult(session)
@@ -390,20 +399,67 @@ final class AppState: ObservableObject {
             if socket.connected { return }
             try await Task.sleep(for: .milliseconds(100))
         }
-        throw APIError.response(0, "Не удалось подключиться к дуэлям.")
+        throw APIError.response(0, L10n.text("Не удалось подключиться к дуэлям."))
     }
     func startSearch(difficulty: String) async throws {
         try ensureCanStart()
         let generation = UUID()
         searchGeneration = generation
+        searchDifficulty = difficulty
         searching = true
+        startingFallback = false
+        searchDeadline = nil
         do {
             try await connectSocket()
             guard searching, searchGeneration == generation else { return }
             try await socket.join(difficulty: difficulty)
-        } catch { searching = false; throw error }
+            guard searching, searchGeneration == generation else { return }
+            let delay = MatchmakingTiming.fallbackDelay(matchmakingEstimates[difficulty]?.botFallbackSeconds)
+            searchDeadline = Date().addingTimeInterval(delay)
+            matchmakingTask = Task { [weak self] in
+                do { try await Task.sleep(for: .seconds(delay)) } catch { return }
+                await self?.startSearchFallback(generation: generation)
+            }
+        } catch {
+            guard searching, searchGeneration == generation else { return }
+            // REST can still start a server-hosted bot when WebSocket is unavailable.
+            await startSearchFallback(generation: generation)
+        }
+    }
+    func loadMatchmakingEstimate(difficulty: String) async {
+        do {
+            let value: MatchmakingEstimate = try await api.call("duels/matchmaking/estimate", query: ["difficulty": difficulty])
+            guard value.difficulty == difficulty else { return }
+            matchmakingEstimates[difficulty] = value
+        } catch { /* The bounded default keeps matchmaking usable on older servers. */ }
+    }
+    private func scheduleFallbackNow() {
+        guard searching, !startingFallback else { return }
+        matchmakingTask?.cancel()
+        let generation = searchGeneration
+        matchmakingTask = Task { [weak self] in await self?.startSearchFallback(generation: generation) }
+    }
+    private func startSearchFallback(generation: UUID) async {
+        guard searching, searchGeneration == generation, !startingFallback, workout == nil else { return }
+        startingFallback = true
+        searchDeadline = nil
+        // POST /computer atomically leaves the queue and returns an existing active human
+        // duel if matching won the race. Never invent a local rated result or charge twice.
+        do {
+            let found: DuelFound = try await api.call("duels/computer", method: "POST", query: ["difficulty": searchDifficulty])
+            guard searching, searchGeneration == generation, workout == nil else { return }
+            openDuel(found)
+        } catch {
+            guard searching, searchGeneration == generation else { return }
+            searching = false; startingFallback = false; searchDeadline = nil
+            self.error = error.localizedDescription
+        }
     }
     func cancelSearch() {
+        // Once REST creation begins, wait for its result rather than abandoning a paid duel.
+        guard !startingFallback else { return }
+        matchmakingTask?.cancel(); matchmakingTask = nil
+        searchDeadline = nil
         searchGeneration = UUID()
         let generation = searchGeneration
         searching = false
@@ -416,10 +472,12 @@ final class AppState: ObservableObject {
         }
     }
     func openDuel(_ found: DuelFound) {
+        matchmakingTask?.cancel(); matchmakingTask = nil
+        searchDeadline = nil; startingFallback = false
         searching = false
         if let current = workout, case .duel(let id) = current.mode, id == found.duel.id { return }
         guard signedIn, workout == nil else { return }
-        guard !found.duel.questions.isEmpty else { error = "В дуэли нет заданий."; return }
+        guard !found.duel.questions.isEmpty else { error = L10n.text("В дуэли нет заданий."); return }
         pendingFriendChallenge = nil; acceptingFriendChallenge = nil
         persistPendingChallenge()
         workout = Workout(title: "\(found.duel.player1.username) × \(found.duel.player2.username)",
@@ -444,7 +502,7 @@ final class AppState: ObservableObject {
         guard signedIn, profile?.id == owner, workout == nil else { return }
         pendingFriendChallenge = pending
         persistPendingChallenge()
-        notice = RewardNotice(title: "Вызов отправлен", detail: "Ждём \(friend.username). Оставайтесь в приложении.")
+        notice = RewardNotice(title: L10n.text("Вызов отправлен"), detail: L10n.text("Ждём \(friend.username). Оставайтесь в приложении."))
     }
     func respond(_ challenge: Challenge, accept: Bool) async throws {
         if accept {
@@ -473,16 +531,16 @@ final class AppState: ObservableObject {
     func claimGift() async throws {
         let gift: DailyGift = try await api.call("users/economy/daily-gift", method: "POST")
         economy = gift.economy
-        notice = RewardNotice(title: gift.awarded ? "Ежедневный подарок" : "Подарок уже получен",
-            detail: "+\(gift.goldAwarded) золота · +\(gift.rushChargesAwarded) Rush-искр")
+        notice = RewardNotice(title: gift.awarded ? L10n.text("Ежедневный подарок") : L10n.text("Подарок уже получен"),
+            detail: L10n.text("+\(gift.goldAwarded) золота · +\(gift.rushChargesAwarded) Rush-искр"))
     }
     func buyEconomy(_ path: String) async throws {
         economy = try await api.call("users/economy/\(path)", method: "POST")
-        notice = RewardNotice(title: "Готово", detail: "Баланс обновлён")
+        notice = RewardNotice(title: L10n.text("Готово"), detail: L10n.text("Баланс обновлён"))
     }
     func claimAchievement(_ achievement: Achievement) async throws {
         let reward: AchievementReward = try await api.call("achievements/\(achievement.id)/claim", method: "POST")
-        notice = RewardNotice(title: achievement.title, detail: "+\(reward.claimedGold) золота")
+        notice = RewardNotice(title: achievement.title, detail: L10n.text("+\(reward.claimedGold) золота"))
         try await loadAchievements()
         try await loadProfile()
     }
@@ -498,9 +556,9 @@ final class AppState: ObservableObject {
             if let found { openDuel(found); return }
             if pendingFriendChallenge?.id == challenge.id { pendingFriendChallenge = nil }
             persistPendingChallenge()
-            notice = RewardNotice(title: "Вызов уже завершён", detail: "Приглашение принято, отклонено или срок ожидания истёк. Если дуэль уже началась, отмена приглашения её не завершает.")
+            notice = RewardNotice(title: L10n.text("Вызов уже завершён"), detail: L10n.text("Приглашение принято, отклонено или срок ожидания истёк. Если дуэль уже началась, отмена приглашения её не завершает."))
         } catch APIError.response(let status, _) where status == 404 || status == 405 {
-            throw APIError.response(status, "Не удалось отменить вызов: сервер не поддерживает этот запрос. Приглашение истечёт через две минуты.")
+            throw APIError.response(status, L10n.text("Не удалось отменить вызов: сервер не поддерживает этот запрос. Приглашение истечёт через две минуты."))
         }
     }
 
@@ -508,13 +566,13 @@ final class AppState: ObservableObject {
 
     private func ensureCanStart(allowOffline: Bool = false) throws {
         if signedIn && profile == nil && (!allowOffline || LocalAccountIdentity.accountID(accessToken: api.tokens?.accessToken) == nil) {
-            throw APIError.response(0, "Профиль ещё не загружен. Обновите экран и попробуйте снова.")
+            throw APIError.response(0, L10n.text("Профиль ещё не загружен. Обновите экран и попробуйте снова."))
         }
         if let pendingFriendChallenge, let expiry = parseDate(pendingFriendChallenge.expiresAt), expiry.addingTimeInterval(300) <= Date() {
             self.pendingFriendChallenge = nil; persistPendingChallenge()
         }
         guard workout == nil, savedWorkout == nil, !searching, pendingFriendChallenge == nil, acceptingFriendChallenge == nil else {
-            throw APIError.response(0, "Сначала завершите текущее упражнение, поиск или вызов друга.")
+            throw APIError.response(0, L10n.text("Сначала завершите текущее упражнение, поиск или вызов друга."))
         }
     }
 
@@ -525,7 +583,7 @@ final class AppState: ObservableObject {
     func persistWorkout(_ session: Workout) {
         guard workout?.id == session.id else { return }
         do { try journal.save(session.snapshot, owner: journalOwner) }
-        catch { session.submissionError = "Не удалось сохранить упражнение на устройстве." }
+        catch { session.submissionError = L10n.text("Не удалось сохранить упражнение на устройстве.") }
     }
     func resumeSavedWorkout() {
         guard let savedWorkout, !savedWorkout.engine.questions.isEmpty else { return }
@@ -540,7 +598,7 @@ final class AppState: ObservableObject {
     func deleteLocalData() throws { try journal.deleteAll(owner: journalOwner) }
     func deleteAccount() async throws {
         try await api.empty("users/me", method: "DELETE")
-        do { try deleteLocalData() } catch { self.error = "Аккаунт удалён, но не удалось очистить локальную историю." }
+        do { try deleteLocalData() } catch { self.error = L10n.text("Аккаунт удалён, но не удалось очистить локальную историю.") }
         try signOut()
     }
     func recoverDuelResult(_ session: Workout) async throws {
@@ -562,12 +620,14 @@ final class AppState: ObservableObject {
             session.historyResult = completed
             session.submitted = true
             session.engine.finishOnTimeout()
-            session.reward = "Результат восстановлен с сервера"
+            session.reward = L10n.text("Результат восстановлен с сервера")
             persistWorkout(session)
             try await loadProfile()
         }
     }
     private func resetSession() {
+        matchmakingTask?.cancel(); matchmakingTask = nil
+        searchGeneration = UUID(); searchDeadline = nil; startingFallback = false
         purchases.stop()
         StudyReminder.cancel()
         workout?.chat.stop()

@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ListeningView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var speech = SpeechController()
@@ -9,38 +10,39 @@ struct ListeningView: View {
     @State private var speed = 1.0
     @State private var checked: Int?
     var body: some View {
+        let _ = interfaceLanguage
         ScrollView {
             VStack(spacing: 24) {
                 JewelIcon(symbol: "headphones", color: .purple, size: 100).padding(.vertical, 12)
-                Text("Слушай и повторяй").font(.title.bold())
-                Text("Прослушайте фразу, затем произнесите её или напишите услышанное.").multilineTextAlignment(.center).foregroundStyle(.secondary)
+                Text(L10n.text("Слушай и повторяй")).font(.title.bold())
+                Text(L10n.text("Прослушайте фразу, затем произнесите её или напишите услышанное.")).multilineTextAlignment(.center).foregroundStyle(.secondary)
                 RushCard {
                     VStack(spacing: 20) {
-                        Button("Прослушать фразу", systemImage: "speaker.wave.2.fill") {
+                        Button(L10n.text("Прослушать фразу"), systemImage: "speaker.wave.2.fill") {
                             if let question { speech.speak(question.questionText, audioURL: question.audioUrl, speed: speed) }
                         }.buttonStyle(RushButtonStyle()).disabled(question == nil || speech.recording)
-                        HStack { Text("Скорость"); Slider(value: $speed, in: 0.5...1.0); Text("\(Int(speed * 100))%") }
-                        Button(speech.recording ? "Закончить запись" : "Произнести", systemImage: speech.recording ? "stop.circle.fill" : "mic.fill") {
+                        HStack { Text(L10n.text("Скорость")); Slider(value: $speed, in: 0.5...1.0); Text("\(Int(speed * 100))%") }
+                        Button(speech.recording ? L10n.text("Закончить запись") : L10n.text("Произнести"), systemImage: speech.recording ? "stop.circle.fill" : "mic.fill") {
                             if speech.recording { speech.stopRecording() }
                             else { Task { await speech.startRecording() } }
                         }.buttonStyle(SoftButtonStyle(color: speech.recording ? RushTheme.accent : RushTheme.teal)).disabled(question == nil || checked != nil)
-                        RushField("Что ты услышал?", symbol: "pencil.line") {
-                            TextField("Напиши фразу или используй микрофон", text: $answer, axis: .vertical).lineLimit(3...6)
+                        RushField(L10n.text("Что ты услышал?"), symbol: "pencil.line") {
+                            TextField(L10n.text("Напиши фразу или используй микрофон"), text: $answer, axis: .vertical).lineLimit(3...6)
                                 .textInputAutocapitalization(.never).autocorrectionDisabled().disabled(checked != nil || speech.recording)
                         }
                         if let message = speech.error { Text(message).font(.footnote).foregroundStyle(.red) }
                         if let checked, let question {
-                            Text(checked >= 60 ? "Отлично! Совпадение \(checked)%" : "Попробуйте ещё. Совпадение \(checked)%")
+                            Text(checked >= 60 ? L10n.text("Отлично! Совпадение \(checked)%") : L10n.text("Попробуйте ещё. Совпадение \(checked)%"))
                                 .font(.headline).foregroundStyle(checked >= 60 ? .green : .orange)
-                            Text(question.questionText).font(.title3)
+                            Text(L10n.content(question.questionText, exercise: true)).font(.title3)
                         }
-                        Button(checked == nil ? "Проверить" : "Следующая фраза") {
+                        Button(checked == nil ? L10n.text("Проверить") : L10n.text("Следующая фраза")) {
                             if checked == nil { check() } else { state.perform { try await load() } }
                         }.buttonStyle(RushButtonStyle()).disabled(state.busy || speech.recording || (checked == nil && answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty))
                     }
                 }
             }.padding(24).frame(maxWidth: 600).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle("Аудирование")
+        }.background(RushTheme.background).navigationTitle(L10n.text("Аудирование"))
             .task { do { try await load() } catch { state.error = error.localizedDescription } }
             .onChange(of: speech.recognized) { _, value in answer = value }
             .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }
@@ -58,7 +60,7 @@ struct ListeningView: View {
         checked = percent
         state.perform {
             let reward: LearningReward = try await state.api.call("users/economy/listening-reward", method: "POST", query: ["similarityPercent": "\(percent)"])
-            if reward.goldAwarded > 0 { state.notice = RewardNotice(title: "Аудирование", detail: "+\(reward.goldAwarded) золота") }
+            if reward.goldAwarded > 0 { state.notice = RewardNotice(title: L10n.text("Аудирование"), detail: L10n.text("+\(reward.goldAwarded) золота")) }
             try await state.loadProfile()
         }
     }

@@ -26,8 +26,8 @@ enum StudyReminder {
             var parts = calendar.dateComponents([.year, .month, .day], from: date)
             parts.hour = 22; parts.minute = 0
             let content = UNMutableNotificationContent()
-            content.title = "Сохрани свою серию 🔥"
-            content.body = "Несколько минут английского — и ещё один шаг к победе."
+            content.title = L10n.text("Сохрани свою серию 🔥")
+            content.body = L10n.text("Несколько минут английского — и ещё один шаг к победе.")
             content.sound = .default
             let request = UNNotificationRequest(identifier: prefix + "\(offset)", content: content,
                 trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))

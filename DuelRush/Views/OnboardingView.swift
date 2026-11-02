@@ -1,21 +1,23 @@
 import SwiftUI
 
 struct OnboardingView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     var complete: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var step = 0
-    private let titles = ["Английский, который хочется практиковать", "Твой ход. Твоя победа.", "Расти вместе с друзьями"]
+    private let titles = [L10n.text("Английский, который хочется практиковать"), L10n.text("Твой ход. Твоя победа."), L10n.text("Расти вместе с друзьями")]
     private let details = [
-        "Проходи темы, слушай речь и сохраняй слова. Несколько минут каждый день складываются в уверенность.",
-        "Отвечай на вопросы в дуэлях, получай опыт и открывай лиги. Перед игрой с человеком будет три секунды на подготовку.",
-        "Приглашай друзей с iOS и Android, общайся в чате дуэли и собирай награды. Для общего прогресса нужен аккаунт."
+        L10n.text("Проходи темы, слушай речь и сохраняй слова. Несколько минут каждый день складываются в уверенность."),
+        L10n.text("Отвечай на вопросы в дуэлях, получай опыт и открывай лиги. Перед игрой с человеком будет три секунды на подготовку."),
+        L10n.text("Приглашай друзей с iOS и Android, общайся в чате дуэли и собирай награды. Для общего прогресса нужен аккаунт.")
     ]
     var body: some View {
+        let _ = interfaceLanguage
         VStack(spacing: 22) {
             HStack {
                 Text("DUELRUSH").font(.caption.bold()).tracking(3).foregroundStyle(RushTheme.accent)
                 Spacer()
-                Button("Пропустить") { finish() }.font(.subheadline.bold())
+                Button(L10n.text("Пропустить")) { finish() }.font(.subheadline.bold())
             }.padding(.horizontal, 24).padding(.top, 20)
             TabView(selection: $step) {
                 ForEach(0..<titles.count, id: \.self) { index in
@@ -34,8 +36,8 @@ struct OnboardingView: View {
                     Capsule().fill(step == index ? RushTheme.accent : Color.secondary.opacity(0.2))
                         .frame(width: step == index ? 28 : 8, height: 8)
                 }
-            }.accessibilityLabel("Шаг \(step + 1) из \(titles.count)")
-            Button(step == titles.count - 1 ? "Начать" : "Дальше") {
+            }.accessibilityLabel(L10n.text("Шаг \(step + 1) из \(titles.count)"))
+            Button(step == titles.count - 1 ? L10n.text("Начать") : L10n.text("Дальше")) {
                 if step == titles.count - 1 { finish() }
                 else { withAnimation(.easeInOut(duration: 0.2)) { step += 1 } }
             }.buttonStyle(RushButtonStyle()).padding(.horizontal, 24).padding(.bottom, 20)

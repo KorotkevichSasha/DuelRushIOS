@@ -11,10 +11,10 @@ enum ApplePurchaseError: LocalizedError {
     case disabled, unverified, anotherAccount, unexpectedDelivery
     var errorDescription: String? {
         switch self {
-        case .disabled: return "Покупки Apple пока недоступны."
-        case .unverified: return "Не удалось подтвердить подлинность покупки Apple."
-        case .anotherAccount: return "Эта покупка связана с другим аккаунтом DuelRush. Войдите в него для восстановления."
-        case .unexpectedDelivery: return "Сервер не подтвердил выдачу покупки. Она будет проверена повторно."
+        case .disabled: return L10n.text("Покупки Apple пока недоступны.")
+        case .unverified: return L10n.text("Не удалось подтвердить подлинность покупки Apple.")
+        case .anotherAccount: return L10n.text("Эта покупка связана с другим аккаунтом DuelRush. Войдите в него для восстановления.")
+        case .unexpectedDelivery: return L10n.text("Сервер не подтвердил выдачу покупки. Она будет проверена повторно.")
         }
     }
 }
@@ -77,9 +77,9 @@ final class ApplePurchases: ObservableObject {
             switch result {
             case .success(let verification):
                 try await deliver(verification)
-                message = "Покупка подтверждена, баланс обновлён."
+                message = L10n.text("Покупка подтверждена, баланс обновлён.")
             case .pending:
-                message = "Покупка ожидает подтверждения Apple. Награда появится после одобрения."
+                message = L10n.text("Покупка ожидает подтверждения Apple. Награда появится после одобрения.")
             case .userCancelled: break
             @unknown default: throw ApplePurchaseError.unexpectedDelivery
             }
@@ -94,7 +94,7 @@ final class ApplePurchases: ObservableObject {
             try await AppStore.sync()
             for await transaction in StoreKit.Transaction.unfinished { try await deliver(transaction) }
             for await entitlement in StoreKit.Transaction.currentEntitlements { try await deliver(entitlement) }
-            message = "Покупки проверены. Активные подписки восстановлены."
+            message = L10n.text("Покупки проверены. Активные подписки восстановлены.")
         } catch { message = error.localizedDescription }
     }
 

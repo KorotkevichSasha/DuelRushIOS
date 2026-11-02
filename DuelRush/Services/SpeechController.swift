@@ -48,11 +48,11 @@ final class SpeechController: ObservableObject {
         }
         guard generation == currentGeneration, !Task.isCancelled else { return }
         guard speechPermission == .authorized, microphone else {
-            error = "Разрешите микрофон и распознавание речи в настройках iPhone."
+            error = L10n.text("Разрешите микрофон и распознавание речи в настройках iPhone.")
             return
         }
         guard let recognizer, recognizer.isAvailable else {
-            error = "Распознавание английской речи сейчас недоступно. Ответ можно ввести вручную."
+            error = L10n.text("Распознавание английской речи сейчас недоступно. Ответ можно ввести вручную.")
             return
         }
         do {
@@ -64,7 +64,7 @@ final class SpeechController: ObservableObject {
             self.request = request
             let input = engine.inputNode
             let format = input.outputFormat(forBus: 0)
-            guard format.sampleRate > 0 else { throw APIError.response(0, "Микрофон недоступен.") }
+            guard format.sampleRate > 0 else { throw APIError.response(0, L10n.text("Микрофон недоступен.")) }
             input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in request.append(buffer) }
             hasTap = true
             recognized = ""

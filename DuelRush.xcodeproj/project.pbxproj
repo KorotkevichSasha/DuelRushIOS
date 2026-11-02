@@ -64,6 +64,11 @@
 		FA92C7DE690D17C84943DE0F /* DuelRush/Core/TokenVault.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCDC55B3098D67FD4A6031B2 /* DuelRush/Core/TokenVault.swift */; };
 		FC15B220964CDAF953E409CA /* DuelRush/Views/WorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9237D772DF2565E4B09D735 /* DuelRush/Views/WorkoutView.swift */; };
 		FEE99C206F492C73D61886F4 /* DuelRush/Resources/ui_reward.wav in Resources */ = {isa = PBXBuildFile; fileRef = A9353AD190ED4680937DDD23 /* DuelRush/Resources/ui_reward.wav */; };
+		D1FCC986A6CC4159B8AF1554 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDA5E5BEE8C04D4EA110C29D /* Localization.swift */; };
+		F1C0C6B1E4684F62A6E890A9 /* WordReviewGrade.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755B777645974D4B90A068D2 /* WordReviewGrade.swift */; };
+		34357CCE48A34E84A4798C72 /* WordReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD1E85DEAAB49CF84513394 /* WordReviewView.swift */; };
+		CC3B67C1F8344068B7B8CA71 /* Localization.json in Resources */ = {isa = PBXBuildFile; fileRef = 2E8741CCFCF24D5B8B53A39A /* Localization.json */; };
+		811112B561CB4BBE8094134E /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DE42E8E749514C04A1A705C5 /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -126,6 +131,11 @@
 		EC89A448A2A654622590B68C /* DuelRush/Resources/ui_incorrect.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = DuelRush/Resources/ui_incorrect.wav; sourceTree = "<group>"; };
 		F9237D772DF2565E4B09D735 /* DuelRush/Views/WorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/WorkoutView.swift; sourceTree = "<group>"; };
 		FE32A9C6A80F2A4A63062F4C /* DuelRush/Resources/SignIn.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = DuelRush/Resources/SignIn.xcconfig; sourceTree = "<group>"; };
+		FDA5E5BEE8C04D4EA110C29D /* Localization.swift */ = {isa = PBXFileReference; name = "Localization.swift"; path = "DuelRush/Core/Localization.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
+		755B777645974D4B90A068D2 /* WordReviewGrade.swift */ = {isa = PBXFileReference; name = "WordReviewGrade.swift"; path = "DuelRush/Core/WordReviewGrade.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
+		BDD1E85DEAAB49CF84513394 /* WordReviewView.swift */ = {isa = PBXFileReference; name = "WordReviewView.swift"; path = "DuelRush/Views/WordReviewView.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; explicitFileType = undefined; includeInIndex = 0; };
+		2E8741CCFCF24D5B8B53A39A /* Localization.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "DuelRush/Resources/Localization.json"; sourceTree = "<group>"; };
+		DE42E8E749514C04A1A705C5 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "DuelRush/Resources/InfoPlist.xcstrings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -146,6 +156,11 @@
 			children = (
 				26528A5FC3CFAE9924D0FA33 /* DuelRush */,
 				5BAB63C60BF318DAB40A4F04 /* Products */,
+				FDA5E5BEE8C04D4EA110C29D /* Localization.swift */,
+				755B777645974D4B90A068D2 /* WordReviewGrade.swift */,
+				BDD1E85DEAAB49CF84513394 /* WordReviewView.swift */,
+				2E8741CCFCF24D5B8B53A39A /* Localization.json */,
+				DE42E8E749514C04A1A705C5 /* InfoPlist.xcstrings */,
 			);
 			sourceTree = "<group>";
 		};
@@ -267,6 +282,9 @@
 			knownRegions = (
 				ru,
 				en,
+				tr,
+				es,
+				pt,
 				Base,
 			);
 			mainGroup = 0035FE99EA2940F7FA633A58;
@@ -295,6 +313,8 @@
 				626AD31F51B77C507A3F1E34 /* DuelRush/Resources/ui_correct.wav in Resources */,
 				371B55415D8203625272CC44 /* DuelRush/Resources/ui_incorrect.wav in Resources */,
 				FEE99C206F492C73D61886F4 /* DuelRush/Resources/ui_reward.wav in Resources */,
+				CC3B67C1F8344068B7B8CA71 /* Localization.json in Resources */,
+				811112B561CB4BBE8094134E /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -352,6 +372,9 @@
 				7A29EF1FE69F4669F03609A9 /* DuelRush/Views/StoreView.swift in Sources */,
 				9396BA6E2659E10775C4AB4A /* DuelRush/Views/WorkoutAnswerInput.swift in Sources */,
 				FC15B220964CDAF953E409CA /* DuelRush/Views/WorkoutView.swift in Sources */,
+				D1FCC986A6CC4159B8AF1554 /* Localization.swift in Sources */,
+				F1C0C6B1E4684F62A6E890A9 /* WordReviewGrade.swift in Sources */,
+				34357CCE48A34E84A4798C72 /* WordReviewView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

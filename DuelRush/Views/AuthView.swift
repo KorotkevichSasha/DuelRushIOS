@@ -2,7 +2,8 @@ import SwiftUI
 import GoogleSignInSwift
 
 struct AuthView: View {
-    enum Mode: String, CaseIterable { case login = "Вход", register = "Регистрация", verify = "Подтверждение", reset = "Сброс пароля" }
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
+    enum Mode: String, CaseIterable { case login = L10n.text("Вход"), register = L10n.text("Регистрация"), verify = L10n.text("Подтверждение"), reset = L10n.text("Сброс пароля") }
     @EnvironmentObject private var state: AppState
     @State private var mode: Mode = .login
     @State private var email = ""
@@ -15,21 +16,22 @@ struct AuthView: View {
 
     private var heading: String {
         switch mode {
-        case .login: return "С возвращением!"
-        case .register: return "Твоя история побед"
-        case .verify: return "Проверь почту"
-        case .reset: return "Вернём тебя в игру"
+        case .login: return L10n.text("С возвращением!")
+        case .register: return L10n.text("Твоя история побед")
+        case .verify: return L10n.text("Проверь почту")
+        case .reset: return L10n.text("Вернём тебя в игру")
         }
     }
     private var subtitle: String {
         switch mode {
-        case .login: return "Твой английский. Твои друзья. Твои победы."
-        case .register: return "Создай аккаунт и начни расти с каждой дуэлью."
-        case .verify: return "Остался один шаг — введи код из письма."
-        case .reset: return "Получи код на почту и придумай новый пароль."
+        case .login: return L10n.text("Твой английский. Твои друзья. Твои победы.")
+        case .register: return L10n.text("Создай аккаунт и начни расти с каждой дуэлью.")
+        case .verify: return L10n.text("Остался один шаг — введи код из письма.")
+        case .reset: return L10n.text("Получи код на почту и придумай новый пароль.")
         }
     }
     var body: some View {
+        let _ = interfaceLanguage
         NavigationStack {
             ScrollView {
                 VStack(spacing: 26) {
@@ -45,64 +47,64 @@ struct AuthView: View {
                         VStack(spacing: 20) {
                             if mode == .login || mode == .register {
                                 HStack {
-                                    modeButton("Войти", value: .login)
-                                    modeButton("Создать аккаунт", value: .register)
+                                    modeButton(L10n.text("Войти"), value: .login)
+                                    modeButton(L10n.text("Создать аккаунт"), value: .register)
                                 }.padding(5).background(RushTheme.background, in: Capsule())
                             }
-                            RushField("Электронная почта", symbol: "envelope.fill") {
+                            RushField(L10n.text("Электронная почта"), symbol: "envelope.fill") {
                                 TextField("you@example.com", text: $email).keyboardType(.emailAddress)
                                     .textContentType(.emailAddress).textInputAutocapitalization(.never).autocorrectionDisabled()
                             }
                             if mode == .register {
-                                RushField("Имя в игре", symbol: "person.fill") {
-                                    TextField("Никнейм от 5 символов", text: $username)
+                                RushField(L10n.text("Имя в игре"), symbol: "person.fill") {
+                                    TextField(L10n.text("Никнейм от 5 символов"), text: $username)
                                         .textContentType(.username).textInputAutocapitalization(.never).autocorrectionDisabled()
                                 }
                             }
                             if mode == .verify || mode == .reset {
-                                RushField("Код из письма", symbol: "lock.shield.fill") {
-                                    TextField("6 цифр", text: $code).keyboardType(.numberPad).textContentType(.oneTimeCode)
+                                RushField(L10n.text("Код из письма"), symbol: "lock.shield.fill") {
+                                    TextField(L10n.text("6 цифр"), text: $code).keyboardType(.numberPad).textContentType(.oneTimeCode)
                                         .onChange(of: code) { _, value in code = String(value.filter(\.isNumber).prefix(6)) }
                                 }
                             }
                             if mode != .verify {
-                                RushField(mode == .reset ? "Новый пароль" : "Пароль", symbol: "lock.fill") {
+                                RushField(mode == .reset ? L10n.text("Новый пароль") : L10n.text("Пароль"), symbol: "lock.fill") {
                                     Group {
-                                        if showPassword { TextField("Введите пароль", text: $password) }
-                                        else { SecureField("Введите пароль", text: $password) }
+                                        if showPassword { TextField(L10n.text("Введите пароль"), text: $password) }
+                                        else { SecureField(L10n.text("Введите пароль"), text: $password) }
                                     }.textContentType(mode == .login ? .password : .newPassword)
                                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                                     Button { showPassword.toggle() } label: {
                                         Image(systemName: showPassword ? "eye.slash.fill" : "eye.fill").foregroundStyle(.secondary)
-                                    }.accessibilityLabel(showPassword ? "Скрыть пароль" : "Показать пароль")
+                                    }.accessibilityLabel(showPassword ? L10n.text("Скрыть пароль") : L10n.text("Показать пароль"))
                                 }
                                 if mode != .login {
-                                    Text("Не менее 8 символов, латинская буква и цифра").font(.caption).foregroundStyle(.secondary)
+                                    Text(L10n.text("Не менее 8 символов, латинская буква и цифра")).font(.caption).foregroundStyle(.secondary)
                                 }
                             }
                             if let message {
                                 Label(message, systemImage: "info.circle.fill").font(.footnote).foregroundStyle(RushTheme.teal)
                             }
                             if mode == .reset {
-                                Button("Получить код восстановления", action: requestReset)
+                                Button(L10n.text("Получить код восстановления"), action: requestReset)
                                     .buttonStyle(SoftButtonStyle()).disabled(state.busy || !cleanEmail.contains("@"))
                             }
                             Button(action: submit) {
                                 HStack {
                                     if state.busy { ProgressView().tint(.white) }
-                                    Text(mode == .login ? "Войти в DuelRush" : mode == .register ? "Создать аккаунт" : mode == .reset ? "Сохранить пароль" : "Подтвердить почту")
+                                    Text(mode == .login ? L10n.text("Войти в DuelRush") : mode == .register ? L10n.text("Создать аккаунт") : mode == .reset ? L10n.text("Сохранить пароль") : L10n.text("Подтвердить почту"))
                                     Image(systemName: "arrow.right")
                                 }
                             }.buttonStyle(RushButtonStyle()).disabled(state.busy || !valid)
                             if mode == .login {
-                                Button("Забыли пароль?") { mode = .reset; password = ""; message = nil; code = "" }.font(.subheadline.bold())
-                                Button("Подтвердить почту") { mode = .verify; message = nil; code = "" }.font(.caption)
+                                Button(L10n.text("Забыли пароль?")) { mode = .reset; password = ""; message = nil; code = "" }.font(.subheadline.bold())
+                                Button(L10n.text("Подтвердить почту")) { mode = .verify; message = nil; code = "" }.font(.caption)
                             }
                             if mode == .verify {
-                                Button("Отправить письмо повторно", action: resend).buttonStyle(SoftButtonStyle()).disabled(state.busy)
+                                Button(L10n.text("Отправить письмо повторно"), action: resend).buttonStyle(SoftButtonStyle()).disabled(state.busy)
                             }
                             if mode == .login || mode == .register {
-                                HStack { Rectangle().frame(height: 1); Text("или").font(.caption); Rectangle().frame(height: 1) }.foregroundStyle(.secondary.opacity(0.4))
+                                HStack { Rectangle().frame(height: 1); Text(L10n.text("или")).font(.caption); Rectangle().frame(height: 1) }.foregroundStyle(.secondary.opacity(0.4))
                                 AppleLoginButton()
                                 ViewThatFits(in: .horizontal) {
                                     googleButton(style: .wide)
@@ -113,9 +115,9 @@ struct AuthView: View {
                         }
                     }
                     if mode == .verify || mode == .reset {
-                        Button("Вернуться ко входу") { mode = .login; password = ""; code = ""; message = nil }.disabled(state.busy)
+                        Button(L10n.text("Вернуться ко входу")) { mode = .login; password = ""; code = ""; message = nil }.disabled(state.busy)
                     }
-                    Link("Политика конфиденциальности", destination: AppConfig.privacyURL).font(.caption).foregroundStyle(.secondary)
+                    Link(L10n.text("Политика конфиденциальности"), destination: AppConfig.privacyURL).font(.caption).foregroundStyle(.secondary)
                 }.padding(24).frame(maxWidth: 520).frame(maxWidth: .infinity)
             }.scrollDismissesKeyboard(.interactively).background(RushTheme.background).toolbar(.hidden, for: .navigationBar)
         }
@@ -127,7 +129,7 @@ struct AuthView: View {
                 let tokens: Tokens = try await state.api.call("auth/google", method: "POST", body: ["idToken": token], authenticated: false)
                 try await state.authenticate(tokens)
             }
-        }.disabled(state.busy).accessibilityLabel("Продолжить с Google")
+        }.disabled(state.busy).accessibilityLabel(L10n.text("Продолжить с Google"))
     }
     private func modeButton(_ title: String, value: Mode) -> some View {
         Button { mode = value; message = nil; code = "" } label: {
@@ -162,7 +164,7 @@ struct AuthView: View {
                 let result: Registration = try await state.api.call("auth/sign-up", method: "POST",
                     body: ["email": cleanEmail, "password": password, "username": username], authenticated: false)
                 email = result.email; password = ""; mode = .verify
-                message = result.emailSent ? "Введите шестизначный код из письма." : "Аккаунт создан. Запросите письмо повторно."
+                message = result.emailSent ? L10n.text("Введите шестизначный код из письма.") : L10n.text("Аккаунт создан. Запросите письмо повторно.")
             case .verify:
                 let tokens: Tokens = try await state.api.call("auth/verify-email", method: "POST",
                     body: ["email": cleanEmail, "code": code], authenticated: false)
@@ -184,7 +186,7 @@ struct AuthView: View {
     private func resend() {
         state.perform {
             let result: Registration = try await state.api.call("auth/resend-verification", method: "POST", body: ["email": cleanEmail], authenticated: false)
-            message = result.emailSent ? "Письмо отправлено." : "Письмо пока не отправлено. Попробуйте позже."
+            message = result.emailSent ? L10n.text("Письмо отправлено.") : L10n.text("Письмо пока не отправлено. Попробуйте позже.")
         }
     }
 }

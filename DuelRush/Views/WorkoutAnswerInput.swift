@@ -6,6 +6,7 @@ private let sentenceDragHintKey = "duelrush.sentenceDrag.hintSeen"
 // Every question owns value snapshots of its options. No index from another
 // question is ever used to subscript the current server options array.
 struct WorkoutAnswerInput: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     let question: Question
     @Binding var answer: String
     let checked: Bool
@@ -35,9 +36,10 @@ struct WorkoutAnswerInput: View {
         self._options = State(initialValue: QuestionPresentation.options(question).enumerated().map { Option(id: $0.offset, text: $0.element) }.shuffled())
     }
     var body: some View {
+        let _ = interfaceLanguage
         VStack(alignment: .leading, spacing: 16) {
             if let hint = QuestionPresentation.prompt(question).hint {
-                Button(hintVisible ? "Скрыть подсказку" : "Показать подсказку", systemImage: "lightbulb") { hintVisible.toggle() }.font(.footnote.bold())
+                Button(hintVisible ? L10n.text("Скрыть подсказку") : L10n.text("Показать подсказку"), systemImage: "lightbulb") { hintVisible.toggle() }.font(.footnote.bold())
                 if hintVisible { Text(hint).font(.subheadline).foregroundStyle(.secondary).padding(14).background(RushTheme.gold.opacity(0.08), in: RoundedRectangle(cornerRadius: 16)) }
             }
             if question.type == "FILL_IN_CHOICE" { choiceInput }
@@ -73,21 +75,21 @@ struct WorkoutAnswerInput: View {
         }.buttonStyle(.plain).disabled(checked)
             .animation(.easeOut(duration: 0.18), value: checked)
             .accessibilityAddTraits(isSelected ? .isSelected : [])
-            .accessibilityValue(isCorrect ? "Правильный ответ" : isWrong ? "Неверный ответ" : isSelected ? "Выбрано, ещё не проверено" : "Не выбрано")
+            .accessibilityValue(isCorrect ? L10n.text("Правильный ответ") : isWrong ? L10n.text("Неверный ответ") : isSelected ? L10n.text("Выбрано, ещё не проверено") : L10n.text("Не выбрано"))
     }
     private var sentenceInput: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Label("Твоё предложение", systemImage: "text.alignleft").font(.caption.bold()).foregroundStyle(.secondary)
+                Label(L10n.text("Твоё предложение"), systemImage: "text.alignleft").font(.caption.bold()).foregroundStyle(.secondary)
                 Spacer()
-                Button("Сбросить") { selected = []; answer = "" }.font(.caption.bold()).disabled(selected.isEmpty || checked)
+                Button(L10n.text("Сбросить")) { selected = []; answer = "" }.font(.caption.bold()).disabled(selected.isEmpty || checked)
             }
             if !checked && showsDragHint {
-                Text("Перетащи слово на нужную позицию. Нажатие добавляет в конец, нажатие по слову в предложении убирает его.")
+                Text(L10n.text("Перетащи слово на нужную позицию. Нажатие добавляет в конец, нажатие по слову в предложении убирает его."))
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             sentenceWell
-            Text("Банк слов").font(.caption.bold()).foregroundStyle(.secondary)
+            Text(L10n.text("Банк слов")).font(.caption.bold()).foregroundStyle(.secondary)
             WordFlow {
                 ForEach(options) { option in
                     let used = selected.contains { $0.id == option.id }
@@ -97,7 +99,7 @@ struct WorkoutAnswerInput: View {
                         .background { bankChipFrame(option.id) }
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(option.text)
-                        .accessibilityHint(used ? "Уже в предложении" : "Нажми, чтобы добавить в конец. Перетащи в предложение, чтобы вставить в нужное место.")
+                        .accessibilityHint(used ? L10n.text("Уже в предложении") : L10n.text("Нажми, чтобы добавить в конец. Перетащи в предложение, чтобы вставить в нужное место."))
                         .accessibilityAddTraits(.isButton)
                         .accessibilityAction { activate(option, fromSentence: false) }
                 }
@@ -148,7 +150,7 @@ struct WorkoutAnswerInput: View {
     private var sentenceWell: some View {
         VStack(alignment: .leading, spacing: 12) {
             if selected.isEmpty {
-                Text(checked ? answer : "Перетащи сюда слова")
+                Text(checked ? answer : L10n.text("Перетащи сюда слова"))
                     .font(.subheadline).foregroundStyle(.secondary).padding(.vertical, 16)
             }
             WordFlow {
@@ -157,11 +159,11 @@ struct WorkoutAnswerInput: View {
                         .background { sentenceChipFrame(option.id) }
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(option.text)
-                        .accessibilityHint("Перетащи на новое место. Нажми, чтобы убрать.")
+                        .accessibilityHint(L10n.text("Перетащи на новое место. Нажми, чтобы убрать."))
                         .accessibilityAddTraits(.isButton)
-                        .accessibilityAction(named: Text("Раньше")) { move(option, by: -1) }
-                        .accessibilityAction(named: Text("Позже")) { move(option, by: 1) }
-                        .accessibilityAction(named: Text("Убрать")) { activate(option, fromSentence: true) }
+                        .accessibilityAction(named: Text(L10n.text("Раньше"))) { move(option, by: -1) }
+                        .accessibilityAction(named: Text(L10n.text("Позже"))) { move(option, by: 1) }
+                        .accessibilityAction(named: Text(L10n.text("Убрать"))) { activate(option, fromSentence: true) }
                 }
             }
             .animation(.spring(response: 0.28, dampingFraction: 0.86), value: sentenceWords.map(\.id))
@@ -331,11 +333,11 @@ struct WorkoutAnswerInput: View {
         VStack(spacing: 16) {
             if question.type == "AUDIO_RECOGNITION" {
                 Button { speech.speak(question.correctAnswers.first ?? question.questionText, audioURL: question.audioUrl) } label: {
-                    FeatureTile(title: "Прослушать фразу", detail: "Можно слушать несколько раз", symbol: "speaker.wave.2.fill", color: .purple)
+                    FeatureTile(title: L10n.text("Прослушать фразу"), detail: L10n.text("Можно слушать несколько раз"), symbol: "speaker.wave.2.fill", color: .purple)
                 }.buttonStyle(.plain)
             }
-            RushField("Твой ответ", symbol: "pencil.line") {
-                TextField("Напиши ответ здесь…", text: $answer, axis: .vertical).lineLimit(3...6)
+            RushField(L10n.text("Твой ответ"), symbol: "pencil.line") {
+                TextField(L10n.text("Напиши ответ здесь…"), text: $answer, axis: .vertical).lineLimit(3...6)
                     .textInputAutocapitalization(.never).autocorrectionDisabled().disabled(checked)
             }.padding(checked ? 8 : 0)
                 .background(checked ? sentenceTint.opacity(0.08) : Color.clear, in: RoundedRectangle(cornerRadius: 18))

@@ -1,9 +1,11 @@
 import SwiftUI
 
 struct DuelChatButton: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @ObservedObject var chat: DuelChatController
     let open: () -> Void
     var body: some View {
+        let _ = interfaceLanguage
         Button(action: open) {
             HStack(spacing: 6) {
                 Image(systemName: "bubble.left.and.bubble.right.fill")
@@ -12,14 +14,16 @@ struct DuelChatButton: View {
                         .padding(5).background(RushTheme.accent, in: Circle())
                 }
             }
-        }.accessibilityLabel(chat.unread > 0 ? "Чат, новых сообщений: \(chat.unread)" : "Открыть чат дуэли")
+        }.accessibilityLabel(chat.unread > 0 ? L10n.text("Чат, новых сообщений: \(chat.unread)") : L10n.text("Открыть чат дуэли"))
     }
 }
 
 struct DuelOpponentStatus: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     @ObservedObject var workout: Workout
     var body: some View {
+        let _ = interfaceLanguage
         if let opponent = workout.opponent(ownID: state.profile?.id) {
             HStack(spacing: 12) {
                 AvatarImage(path: opponent.avatarUrl, size: 36)
@@ -28,18 +32,19 @@ struct DuelOpponentStatus: View {
                     if let progress = workout.opponentProgress {
                         ProgressView(value: Double(min(progress.answeredQuestions, progress.totalQuestions)), total: Double(max(1, progress.totalQuestions)))
                             .tint(RushTheme.teal)
-                        Text(progress.finished ? "Закончил ответы" : "Ответил: \(progress.answeredQuestions) из \(progress.totalQuestions)")
+                        Text(progress.finished ? L10n.text("Закончил ответы") : L10n.text("Ответил: \(progress.answeredQuestions) из \(progress.totalQuestions)"))
                             .font(.caption2).foregroundStyle(.secondary)
-                    } else { Text("Соперник в игре").font(.caption2).foregroundStyle(.secondary) }
+                    } else { Text(L10n.text("Соперник в игре")).font(.caption2).foregroundStyle(.secondary) }
                 }
                 Spacer()
-                if opponent.virtualPlayer == true { Label("Бот", systemImage: "desktopcomputer").font(.caption) }
+                if opponent.virtualPlayer == true { Label(L10n.text("Бот"), systemImage: "desktopcomputer").font(.caption) }
             }.padding(12).background(RushTheme.teal.opacity(0.06), in: RoundedRectangle(cornerRadius: 18))
         }
     }
 }
 
 struct DuelOutcomeView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     @ObservedObject var workout: Workout
     @State private var opponentReview = false
@@ -48,50 +53,51 @@ struct DuelOutcomeView: View {
     private var settled: Bool { workout.settled || !workout.mode.isDuel }
     private var outcome: String {
         if let result = workout.result {
-            if result.winner == "Draw" { return "Ничья!" }
-            guard let winner = result.winner else { return "Дуэль завершена" }
-            return winner == state.profile?.username ? "Победа!" : "В следующий раз получится"
+            if result.winner == "Draw" { return L10n.text("Ничья!") }
+            guard let winner = result.winner else { return L10n.text("Дуэль завершена") }
+            return winner == state.profile?.username ? L10n.text("Победа!") : L10n.text("В следующий раз получится")
         }
         if let history = workout.historyResult {
             let ownFirst = history.player1.userId == state.profile?.id
             let own = ownFirst ? history.player1Score : history.player2Score
             let other = ownFirst ? history.player2Score : history.player1Score
-            if own == other { return "Ничья!" }
-            return own > other ? "Победа!" : "В следующий раз получится"
+            if own == other { return L10n.text("Ничья!") }
+            return own > other ? L10n.text("Победа!") : L10n.text("В следующий раз получится")
         }
         if let opponent = workout.offlineOpponent {
             return OfflineDuelRules.outcome(yourScore: workout.engine.correctCount,
                 yourTime: DuelPreparation.elapsed(since: workout.started, now: workout.finishedAt ?? Date()), opponent: opponent)
         }
-        return "Твои ответы приняты"
+        return L10n.text("Твои ответы приняты")
     }
 
     var body: some View {
+        let _ = interfaceLanguage
         VStack(spacing: 24) {
             hero
             if settled { score }
             else { waiting }
             if let result = workout.result { rewards(result) }
             if let boost = workout.rewardBoost {
-                Label("Дополнительно: +\(boost.goldAwarded) золота · +\(boost.experienceAwarded) опыта", systemImage: "sparkles")
+                Label(L10n.text("Дополнительно: +\(boost.goldAwarded) золота · +\(boost.experienceAwarded) опыта"), systemImage: "sparkles")
             }
             if workout.mode.isDuel && workout.historyResult != nil && workout.result == nil {
-                Text("Счёт восстановлен из истории. Баланс обновлён с сервера; точная разбивка наград для этой дуэли недоступна.")
+                Text(L10n.text("Счёт восстановлен из истории. Баланс обновлён с сервера; точная разбивка наград для этой дуэли недоступна."))
                     .font(.footnote).foregroundStyle(.secondary)
             }
             if workout.offlineOpponent != nil {
-                Label("Офлайн-тренировка", systemImage: "wifi.slash").font(.headline)
-                Text("Результат сохранён на устройстве. Золото, опыт и рейтинг за офлайн-игру не начисляются.")
+                Label(L10n.text("Офлайн-тренировка"), systemImage: "wifi.slash").font(.headline)
+                Text(L10n.text("Результат сохранён на устройстве. Золото, опыт и рейтинг за офлайн-игру не начисляются."))
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
-            if workout.submitting { ProgressView("Отправляем ответы…") }
+            if workout.submitting { ProgressView(L10n.text("Отправляем ответы…")) }
             if let error = workout.submissionError {
                 Text(error).font(.footnote).foregroundStyle(RushTheme.accent)
-                Button("Повторить отправку") { Task { await state.submitWorkout(workout) } }
+                Button(L10n.text("Повторить отправку")) { Task { await state.submitWorkout(workout) } }
                     .buttonStyle(SoftButtonStyle()).disabled(workout.submitting)
             }
             if settled { review }
-            Button(settled ? "Вернуться в дуэли" : "На главный экран — результат сохранится в истории") {
+            Button(settled ? L10n.text("Вернуться в дуэли") : L10n.text("На главный экран — результат сохранится в истории")) {
                 state.perform { try await state.closeWorkout(); state.selectedTab = 2 }
             }.buttonStyle(RushButtonStyle()).disabled(state.busy || workout.submitting || (!settled && !workout.submitted))
         }
@@ -101,8 +107,8 @@ struct DuelOutcomeView: View {
     private var hero: some View {
         VStack(spacing: 18) {
             JewelIcon(symbol: settled ? "trophy.fill" : "checkmark.seal.fill", color: RushTheme.gold, size: 110)
-            Text(settled ? outcome : "Ты финишировал!").font(.system(.largeTitle, design: .rounded, weight: .heavy)).multilineTextAlignment(.center)
-            Text(workout.opponent(ownID: state.profile?.id)?.virtualPlayer == true ? "ТРЕНИРОВКА С БОТОМ" : workout.duelContext?.friendChallenge == true ? "ДУЭЛЬ С ДРУГОМ" : workout.offlineOpponent != nil ? "ПРАКТИКА БЕЗ ИНТЕРНЕТА" : "РЕЗУЛЬТАТ ДУЭЛИ")
+            Text(settled ? outcome : L10n.text("Ты финишировал!")).font(.system(.largeTitle, design: .rounded, weight: .heavy)).multilineTextAlignment(.center)
+            Text(workout.opponent(ownID: state.profile?.id)?.virtualPlayer == true ? L10n.text("ТРЕНИРОВКА С БОТОМ") : workout.duelContext?.friendChallenge == true ? L10n.text("ДУЭЛЬ С ДРУГОМ") : workout.offlineOpponent != nil ? L10n.text("ПРАКТИКА БЕЗ ИНТЕРНЕТА") : L10n.text("РЕЗУЛЬТАТ ДУЭЛИ"))
                 .font(.caption.bold()).tracking(2).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity).padding(.vertical, 12)
     }
@@ -116,9 +122,9 @@ struct DuelOutcomeView: View {
         let opponent = workout.opponent(ownID: state.profile?.id)
         return RushCard {
             HStack(alignment: .center, spacing: 12) {
-                player(name: "Ты", avatar: state.profile?.avatarUrl)
+                player(name: L10n.text("Ты"), avatar: state.profile?.avatarUrl)
                 Text("\(leftScore) : \(rightScore)").font(.system(size: 40, weight: .heavy, design: .rounded)).monospacedDigit().minimumScaleFactor(0.6)
-                player(name: opponent?.username ?? workout.offlineOpponent?.name ?? "Соперник", avatar: opponent?.avatarUrl)
+                player(name: opponent?.username ?? workout.offlineOpponent?.name ?? L10n.text("Соперник"), avatar: opponent?.avatarUrl)
             }.frame(maxWidth: .infinity)
         }
     }
@@ -132,11 +138,11 @@ struct DuelOutcomeView: View {
         RushCard {
             VStack(spacing: 18) {
                 ProgressView()
-                Text("Соперник ещё играет").font(.title3.bold())
+                Text(L10n.text("Соперник ещё играет")).font(.title3.bold())
                 DuelOpponentStatus(workout: workout)
-                Text("Мы автоматически получим результат и начисленные сервером награды. Можно пока открыть чат.")
+                Text(L10n.text("Мы автоматически получим результат и начисленные сервером награды. Можно пока открыть чат."))
                     .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                Button("Проверить результат") {
+                Button(L10n.text("Проверить результат")) {
                     retrying = true
                     Task {
                         defer { retrying = false }
@@ -152,16 +158,16 @@ struct DuelOutcomeView: View {
         VStack(spacing: 16) {
             RushCard {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text("Твои награды").font(.title2.bold())
+                    Text(L10n.text("Твои награды")).font(.title2.bold())
                     HStack(spacing: 12) {
-                        reward("Золото", value: "+\(result.goldAwarded)", symbol: "star.circle.fill", color: RushTheme.gold)
-                        reward("Опыт", value: "+\(result.experienceAwarded)", symbol: "sparkles", color: RushTheme.teal)
-                        reward("Рейтинг", value: "\(result.ratingDelta >= 0 ? "+" : "")\(result.ratingDelta)", symbol: "trophy.fill", color: .purple)
+                        reward(L10n.text("Золото"), value: "+\(result.goldAwarded)", symbol: "star.circle.fill", color: RushTheme.gold)
+                        reward(L10n.text("Опыт"), value: "+\(result.experienceAwarded)", symbol: "sparkles", color: RushTheme.teal)
+                        reward(L10n.text("Рейтинг"), value: "\(result.ratingDelta >= 0 ? "+" : "")\(result.ratingDelta)", symbol: "trophy.fill", color: .purple)
                     }
-                    if result.rewardMultiplierApplied == true { Label("Усилитель наград применён", systemImage: "bolt.fill").foregroundStyle(RushTheme.gold).font(.subheadline.bold()) }
-                    if let streak = result.duelStreakDays, streak > 0 { Label("Серия дуэлей: \(streak)", systemImage: "flame.fill").font(.subheadline) }
+                    if result.rewardMultiplierApplied == true { Label(L10n.text("Усилитель наград применён"), systemImage: "bolt.fill").foregroundStyle(RushTheme.gold).font(.subheadline.bold()) }
+                    if let streak = result.duelStreakDays, streak > 0 { Label(L10n.text("Серия дуэлей: \(streak)"), systemImage: "flame.fill").font(.subheadline) }
                     if workout.duelContext?.friendChallenge == true {
-                        Text("Нерейтинговая игра не расходует искры и не меняет рейтинг. Опыт и серия учитываются сервером.").font(.footnote).foregroundStyle(.secondary)
+                        Text(L10n.text("Нерейтинговая игра не расходует искры и не меняет рейтинг. Опыт и серия учитываются сервером.")).font(.footnote).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -170,9 +176,9 @@ struct DuelOutcomeView: View {
                     HStack(spacing: 18) {
                         LeagueBadge(id: result.leagueId)
                         VStack(alignment: .leading, spacing: 7) {
-                            Text("Новая лига!").font(.title2.bold())
+                            Text(L10n.text("Новая лига!")).font(.title2.bold())
                             Text(state.economy?.league.name ?? result.leagueId).font(.headline)
-                            Text("Бонус: +\(result.leagueBonusGold ?? 0) золота — включён в награду").font(.caption).foregroundStyle(.secondary)
+                            Text(L10n.text("Бонус: +\(result.leagueBonusGold ?? 0) золота — включён в награду")).font(.caption).foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -180,15 +186,15 @@ struct DuelOutcomeView: View {
             if result.levelPromoted == true || result.newLevel > (result.previousLevel ?? result.newLevel) {
                 RushCard {
                     VStack(alignment: .leading, spacing: 10) {
-                        Label("Новый уровень: \(result.newLevel)", systemImage: "star.fill").font(.title2.bold()).foregroundStyle(RushTheme.teal)
-                        Text("Бонус: +\(result.levelBonusGold ?? 0) золота — включён в награду").font(.subheadline)
+                        Label(L10n.text("Новый уровень: \(result.newLevel)"), systemImage: "star.fill").font(.title2.bold()).foregroundStyle(RushTheme.teal)
+                        Text(L10n.text("Бонус: +\(result.levelBonusGold ?? 0) золота — включён в награду")).font(.subheadline)
                         if let old = result.previousMaxRushCharges, let new = result.newMaxRushCharges, new > old {
-                            Label("Запас искр вырос: \(old) → \(new)", systemImage: "bolt.fill").font(.headline)
+                            Label(L10n.text("Запас искр вырос: \(old) → \(new)"), systemImage: "bolt.fill").font(.headline)
                         }
                     }
                 }
             }
-            Button("Как начисляются награды?", systemImage: "info.circle") { showEconomy = true }.font(.footnote)
+            Button(L10n.text("Как начисляются награды?"), systemImage: "info.circle") { showEconomy = true }.font(.footnote)
         }
     }
 
@@ -202,9 +208,9 @@ struct DuelOutcomeView: View {
 
     private var review: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Разбор ответов").font(.title2.bold())
+            Text(L10n.text("Разбор ответов")).font(.title2.bold())
             if workout.historyResult?.opponentAnswers?.isEmpty == false {
-                Picker("Чьи ответы", selection: $opponentReview) { Text("Твои").tag(false); Text("Соперника").tag(true) }.pickerStyle(.segmented)
+                Picker(L10n.text("Чьи ответы"), selection: $opponentReview) { Text(L10n.text("Твои")).tag(false); Text(L10n.text("Соперника")).tag(true) }.pickerStyle(.segmented)
             }
             if let items = opponentReview ? workout.historyResult?.opponentAnswers : workout.historyResult?.yourAnswers, !items.isEmpty {
                 ForEach(items) { item in
@@ -231,11 +237,11 @@ struct DuelOutcomeView: View {
     private func answerRow(number: Int, question: String, answer: String, correctAnswer: String, correct: Bool) -> some View {
         RushCard {
             VStack(alignment: .leading, spacing: 10) {
-                Label("Вопрос \(number)", systemImage: correct ? "checkmark.circle.fill" : "xmark.circle.fill")
+                Label(L10n.text("Вопрос \(number)"), systemImage: correct ? "checkmark.circle.fill" : "xmark.circle.fill")
                     .font(.caption.bold()).foregroundStyle(correct ? RushTheme.teal : RushTheme.accent)
                 Text(question).font(.headline)
-                Text("Ответ: \(answer.isEmpty ? "Не отвечено" : answer)").font(.subheadline)
-                if !correct { Text("Верно: \(correctAnswer)").font(.subheadline.bold()).foregroundStyle(RushTheme.teal) }
+                Text(L10n.text("Ответ: \(answer.isEmpty ? L10n.text("Не отвечено") : answer)")).font(.subheadline)
+                if !correct { Text(L10n.text("Верно: \(correctAnswer)")).font(.subheadline.bold()).foregroundStyle(RushTheme.teal) }
             }
         }
     }

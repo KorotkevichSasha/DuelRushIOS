@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct CommercePreviewView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     @State private var ledger = CommercePreview()
     @State private var selected: CommercePreview.Product?
@@ -8,32 +9,33 @@ struct CommercePreviewView: View {
     private var key: String { "duelrush.previewCommerce.\(state.profile?.id ?? "guest")" }
 
     var body: some View {
+        let _ = interfaceLanguage
         ScrollView {
             VStack(spacing: 22) {
-                Label("ДЕМО · БЕЗ СПИСАНИЙ", systemImage: "testtube.2").font(.caption.bold()).foregroundStyle(.purple)
-                Text("Попробуй магазин").font(.system(.largeTitle, design: .rounded, weight: .heavy))
-                Text("Это отдельный тестовый баланс. Настоящие деньги, золото аккаунта и прогресс на Android не меняются.")
+                Label(L10n.text("ДЕМО · БЕЗ СПИСАНИЙ"), systemImage: "testtube.2").font(.caption.bold()).foregroundStyle(.purple)
+                Text(L10n.text("Попробуй магазин")).font(.system(.largeTitle, design: .rounded, weight: .heavy))
+                Text(L10n.text("Это отдельный тестовый баланс. Настоящие деньги, золото аккаунта и прогресс на Android не меняются."))
                     .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 RushCard {
                     HStack {
-                        Label("\(ledger.gold) демо-золота", systemImage: "star.circle.fill").font(.headline).foregroundStyle(RushTheme.gold)
+                        Label(L10n.text("\(ledger.gold) демо-золота"), systemImage: "star.circle.fill").font(.headline).foregroundStyle(RushTheme.gold)
                         Spacer()
-                        Text(ledger.subscribed() ? "Plus активен" : "Без подписки").font(.caption.bold())
+                        Text(ledger.subscribed() ? L10n.text("Plus активен") : L10n.text("Без подписки")).font(.caption.bold())
                     }
                 }
                 subscription
                 ForEach(CommercePreview.Product.allCases.filter { $0 != .monthly }) { product in
                     Button { selected = product } label: {
-                        FeatureTile(title: product.title, detail: "Тестовая покупка · без оплаты", symbol: "star.circle.fill", color: RushTheme.gold)
+                        FeatureTile(title: product.title, detail: L10n.text("Тестовая покупка · без оплаты"), symbol: "star.circle.fill", color: RushTheme.gold)
                     }.buttonStyle(.plain)
                 }
                 RushCard {
                     VStack(alignment: .leading, spacing: 16) {
-                        Text("Проверь открытие реакций").font(.title3.bold())
+                        Text(L10n.text("Проверь открытие реакций")).font(.title3.bold())
                         HStack(spacing: 12) {
                             ForEach(Array(ChatRules.premiumReactions.enumerated()), id: \.offset) { index, emoji in
                                 Button {
-                                    message = ledger.unlockReaction(index) ? "Реакция открыта в демо-магазине." : "Недостаточно демо-золота."
+                                    message = ledger.unlockReaction(index) ? L10n.text("Реакция открыта в демо-магазине.") : L10n.text("Недостаточно демо-золота.")
                                     save()
                                 } label: {
                                     VStack(spacing: 10) {
@@ -47,16 +49,16 @@ struct CommercePreviewView: View {
                     }
                 }
                 if let message { Text(message).font(.footnote).foregroundStyle(RushTheme.teal) }
-                Button("Восстановить демо-покупки") { load(); message = "Тестовые покупки восстановлены с этого устройства." }.buttonStyle(SoftButtonStyle())
-                Button("Сбросить тестовый баланс", role: .destructive) { ledger = CommercePreview(); save(); message = "Демо сброшено." }
+                Button(L10n.text("Восстановить демо-покупки")) { load(); message = L10n.text("Тестовые покупки восстановлены с этого устройства.") }.buttonStyle(SoftButtonStyle())
+                Button(L10n.text("Сбросить тестовый баланс"), role: .destructive) { ledger = CommercePreview(); save(); message = L10n.text("Демо сброшено.") }
             }.padding(24).frame(maxWidth: 700).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle("Тестовый магазин").navigationBarTitleDisplayMode(.inline)
+        }.background(RushTheme.background).navigationTitle(L10n.text("Тестовый магазин")).navigationBarTitleDisplayMode(.inline)
             .onAppear { load() }
-            .confirmationDialog(selected.map { "\($0.title): выполнить тестовую покупку?" } ?? "Тестовая покупка", isPresented: Binding(
+            .confirmationDialog(selected.map { L10n.text("\($0.title): выполнить тестовую покупку?") } ?? L10n.text("Тестовая покупка"), isPresented: Binding(
                 get: { selected != nil }, set: { if !$0 { selected = nil } }), titleVisibility: .visible) {
                 if let product = selected {
-                    Button("Подтвердить — без списания денег") {
-                        ledger.purchase(product); selected = nil; save(); message = "Демо-покупка завершена."
+                    Button(L10n.text("Подтвердить — без списания денег")) {
+                        ledger.purchase(product); selected = nil; save(); message = L10n.text("Демо-покупка завершена.")
                     }
                 }
             }
@@ -66,14 +68,14 @@ struct CommercePreviewView: View {
         RushCard {
             VStack(alignment: .leading, spacing: 18) {
                 Label("DuelRush Plus", systemImage: "crown.fill").font(.title.bold()).foregroundStyle(RushTheme.gold)
-                Text("Безлимитные искры и игра без рекламы").font(.headline)
-                Text("Месячная подписка. В реальном магазине цену и оплату покажет Apple. Здесь проверяется только сценарий покупки.")
+                Text(L10n.text("Безлимитные искры и игра без рекламы")).font(.headline)
+                Text(L10n.text("Месячная подписка. В реальном магазине цену и оплату покажет Apple. Здесь проверяется только сценарий покупки."))
                     .font(.footnote).foregroundStyle(.secondary)
                 if let date = ledger.subscriptionUntil, ledger.subscribed() {
-                    Text("Демо активно до \(date.formatted(date: .abbreviated, time: .omitted))").font(.subheadline.bold())
-                    Button("Проверить окончание подписки") { ledger.expireSubscription(); save() }.buttonStyle(SoftButtonStyle())
+                    Text(L10n.text("Демо активно до \(date.formatted(date: .abbreviated, time: .omitted))")).font(.subheadline.bold())
+                    Button(L10n.text("Проверить окончание подписки")) { ledger.expireSubscription(); save() }.buttonStyle(SoftButtonStyle())
                 } else {
-                    Button("Попробовать подписку — демо") { selected = .monthly }.buttonStyle(RushButtonStyle())
+                    Button(L10n.text("Попробовать подписку — демо")) { selected = .monthly }.buttonStyle(RushButtonStyle())
                 }
             }
         }
@@ -85,19 +87,21 @@ struct CommercePreviewView: View {
 }
 
 struct EconomyGuideView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @Environment(\.dismiss) private var dismiss
     var body: some View {
+        let _ = interfaceLanguage
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                Text("Каждая дуэль — шаг вперёд").font(.system(.title, design: .rounded, weight: .heavy))
-                guide("Рейтинговые дуэли", text: "Одна дуэль расходует одну искру. Золото за победу / ничью / поражение: лёгкая — 12 / 7 / 4; средняя — 18 / 10 / 6; сложная — 25 / 14 / 8.", symbol: "trophy.fill")
-                guide("Уровень и запас энергии", text: "Базовый опыт за победу / ничью / поражение — 30 / 20 / 10. Повышение уровня приносит 25 золота. Вместе с уровнем растёт запас искр. Фактические награды подтверждает сервер.", symbol: "sparkles")
-                guide("Вызовы друзьям", text: "Искры не расходуются, рейтинг не меняется. Серия и опыт учитываются. Офлайн-дуэль сохраняется только на устройстве и не приносит серверные награды.", symbol: "person.2.fill")
-                guide("Поддерживай серию", text: "Защита на 7 дней стоит 240 золота; восстановление доступной серии — 120. Усилитель за 180 золота действует на 3 рейтинговые дуэли. Бонусы лиги и уровня входят в общую награду, а не прибавляются второй раз.", symbol: "flame.fill")
-                guide("Больше способов учиться", text: "Ежедневный подарок — 15 золота и до одной искры. Награды также доступны за уроки, совет дня, аудирование и достижения. Доступность и дневные ограничения определяет сервер.", symbol: "gift.fill")
+                Text(L10n.text("Каждая дуэль — шаг вперёд")).font(.system(.title, design: .rounded, weight: .heavy))
+                guide(L10n.text("Рейтинговые дуэли"), text: L10n.text("Одна дуэль расходует одну искру. Золото за победу / ничью / поражение: лёгкая — 12 / 7 / 4; средняя — 18 / 10 / 6; сложная — 25 / 14 / 8."), symbol: "trophy.fill")
+                guide(L10n.text("Уровень и запас энергии"), text: L10n.text("Базовый опыт за победу / ничью / поражение — 30 / 20 / 10. Повышение уровня приносит 25 золота. Вместе с уровнем растёт запас искр. Фактические награды подтверждает сервер."), symbol: "sparkles")
+                guide(L10n.text("Вызовы друзьям"), text: L10n.text("Искры не расходуются, рейтинг не меняется. Серия и опыт учитываются. Офлайн-дуэль сохраняется только на устройстве и не приносит серверные награды."), symbol: "person.2.fill")
+                guide(L10n.text("Поддерживай серию"), text: L10n.text("Защита на 7 дней стоит 240 золота; восстановление доступной серии — 120. Усилитель за 180 золота действует на 3 рейтинговые дуэли. Бонусы лиги и уровня входят в общую награду, а не прибавляются второй раз."), symbol: "flame.fill")
+                guide(L10n.text("Больше способов учиться"), text: L10n.text("Ежедневный подарок — 15 золота и до одной искры. Награды также доступны за уроки, совет дня, аудирование и достижения. Доступность и дневные ограничения определяет сервер."), symbol: "gift.fill")
             }.padding(24).frame(maxWidth: 700).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle("Экономика DuelRush").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Готово") { dismiss() } } }
+        }.background(RushTheme.background).navigationTitle(L10n.text("Экономика DuelRush")).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button(L10n.text("Готово")) { dismiss() } } }
     }
     private func guide(_ title: String, text: String, symbol: String) -> some View {
         RushCard {

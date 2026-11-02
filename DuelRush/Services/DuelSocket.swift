@@ -30,7 +30,7 @@ final class DuelSocket {
             do { try await Task.sleep(for: .seconds(15)) } catch { return }
             guard let self, self.generation == currentGeneration, !self.connected else { return }
             self.disconnect()
-            self.onFailure?("Не удалось подключиться к дуэлям. Попробуйте снова.")
+            self.onFailure?(L10n.text("Не удалось подключиться к дуэлям. Попробуйте снова."))
         }
         receiver = Task { [weak self] in
             guard let self else { return }
@@ -50,7 +50,7 @@ final class DuelSocket {
             } catch {
                 if !Task.isCancelled && self.generation == currentGeneration {
                     self.disconnect()
-                    self.onFailure?("Связь с дуэлью потеряна. Результат можно проверить в истории.")
+                    self.onFailure?(L10n.text("Связь с дуэлью потеряна. Результат можно проверить в истории."))
                 }
             }
         }
@@ -75,7 +75,7 @@ final class DuelSocket {
                 onConnected?()
             } else if frame.command == "ERROR" {
                 disconnect()
-                onFailure?("Сервер отклонил подключение. Попробуйте войти заново.")
+                onFailure?(L10n.text("Сервер отклонил подключение. Попробуйте войти заново."))
                 return
             } else if frame.command == "MESSAGE" {
                 let data = Data(frame.body.utf8)
@@ -86,7 +86,7 @@ final class DuelSocket {
                 case "duel-challenge": onChallenge?(try decoder.decode(Challenge.self, from: data))
                 case "matchmaking-failed":
                     let value = try decoder.decode([String: String].self, from: data)
-                    onFailure?(value["reason"] ?? "Соперник пока не найден.")
+                    onFailure?(value["reason"] ?? L10n.text("Соперник пока не найден."))
                 default: break
                 }
             }

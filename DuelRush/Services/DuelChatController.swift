@@ -13,6 +13,7 @@ final class DuelChatController: ObservableObject {
     private var ownID = ""
     private var duelID = ""
     private var local = false
+    private var botReply: Task<Void, Never>?
     private var lastReadID: Int64 = 0
     private var visible = false
     private var readKey: String { "duelrush.chat.read.\(ownID).\(duelID)" }
@@ -77,6 +78,17 @@ final class DuelChatController: ObservableObject {
             messages.sort { $0.id < $1.id }
             nextSendAt = Date().addingTimeInterval(2)
             updateUnread()
+            if local {
+                botReply?.cancel()
+                botReply = Task { [weak self] in
+                    do { try await Task.sleep(for: .milliseconds(1400)) } catch { return }
+                    guard let self, self.generation == currentGeneration, !Task.isCancelled else { return }
+                    self.messages.append(DuelChatMessage(id: (self.messages.map(\.id).max() ?? 0) + 1,
+                        senderId: "local-training-bot", text: reaction && ChatRules.freeReactions.contains(text) ? text : "👍",
+                        reaction: true, createdAt: ISO8601DateFormatter().string(from: Date())))
+                    self.updateUnread()
+                }
+            }
             return true
         } catch {
             if generation == currentGeneration { self.error = error.localizedDescription }
@@ -86,7 +98,7 @@ final class DuelChatController: ObservableObject {
 
     func report(_ message: DuelChatMessage, api: APIClient) async {
         guard !local, message.senderId != ownID else { return }
-        do { try await api.empty("duels/\(duelID)/chat/\(message.id)/report"); error = "Жалоба отправлена модератору." }
+        do { try await api.empty("duels/\(duelID)/chat/\(message.id)/report"); error = L10n.text("Жалоба отправлена модератору.") }
         catch { self.error = error.localizedDescription }
     }
 
@@ -99,6 +111,7 @@ final class DuelChatController: ObservableObject {
     }
 
     func stop() {
+        botReply?.cancel(); botReply = nil
         generation = UUID(); poll?.cancel(); poll = nil
     }
 }

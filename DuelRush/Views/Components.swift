@@ -9,9 +9,11 @@ enum RushTheme {
 }
 
 struct RushCard<Content: View>: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     let content: Content
     init(@ViewBuilder content: () -> Content) { self.content = content() }
     var body: some View {
+        let _ = interfaceLanguage
         content.frame(maxWidth: .infinity, alignment: .leading)
             .padding(20).background(RushTheme.card, in: RoundedRectangle(cornerRadius: 26))
             .overlay(RoundedRectangle(cornerRadius: 26).strokeBorder(.primary.opacity(0.045)))
@@ -32,11 +34,13 @@ struct RushButtonStyle: ButtonStyle {
 }
 
 struct HeroCard: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     let eyebrow: String
     let title: String
     let detail: String
     let image: String
     var body: some View {
+        let _ = interfaceLanguage
         VStack(spacing: 12) {
             Image(image).resizable().scaledToFit().frame(height: 150)
                 .shadow(color: RushTheme.gold.opacity(0.18), radius: 24).accessibilityHidden(true)
@@ -50,24 +54,26 @@ struct HeroCard: View {
 }
 
 struct BalanceBar: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     var body: some View {
+        let _ = interfaceLanguage
         if let economy = state.economy {
             RushCard {
                 HStack(spacing: 8) {
-                    balance(economy.unlimitedEnergy ? "∞" : "\(economy.rushCharges)/\(economy.maxRushCharges)", name: "Искры", symbol: "bolt.fill", color: RushTheme.teal)
-                    balance("\(economy.duelStreakDays ?? 0)", name: "Серия", symbol: "flame.fill", color: RushTheme.accent)
-                    balance("\(economy.gold)", name: "Золото", symbol: "star.circle.fill", color: RushTheme.gold)
+                    balance(economy.unlimitedEnergy ? "∞" : "\(economy.rushCharges)/\(economy.maxRushCharges)", name: L10n.text("Искры"), symbol: "bolt.fill", color: RushTheme.teal)
+                    balance("\(economy.duelStreakDays ?? 0)", name: L10n.text("Серия"), symbol: "flame.fill", color: RushTheme.accent)
+                    balance("\(economy.gold)", name: L10n.text("Золото"), symbol: "star.circle.fill", color: RushTheme.gold)
                 }
                 if let date = economy.nextRushChargeAt, let next = parseDate(date), !economy.unlimitedEnergy {
                     HStack {
-                        Text("Следующая искра через")
+                        Text(L10n.text("Следующая искра через"))
                         Text(next, style: .relative)
                     }.font(.caption).foregroundStyle(.secondary)
                 }
             }
         } else {
-            Button("Обновить профиль") { state.perform { try await state.loadProfile() } }
+            Button(L10n.text("Обновить профиль")) { state.perform { try await state.loadProfile() } }
                 .disabled(state.busy)
         }
     }
@@ -78,13 +84,15 @@ struct BalanceBar: View {
                 Text(value).font(.system(.headline, design: .rounded)).foregroundStyle(.primary)
                 Text(name).font(.caption2).foregroundStyle(.secondary)
             }.frame(maxWidth: .infinity).padding(.vertical, 4).contentShape(Rectangle())
-        }.buttonStyle(.plain).accessibilityLabel("\(name): \(value). Открыть магазин")
+        }.buttonStyle(.plain).accessibilityLabel(L10n.text("\(name): \(value). Открыть магазин"))
     }
 }
 
 struct DifficultyPicker: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @Binding var difficulty: String
     var body: some View {
+        let _ = interfaceLanguage
         HStack(spacing: 10) {
             choice("EASY", symbol: "leaf.fill", color: RushTheme.teal)
             choice("MEDIUM", symbol: "flame.fill", color: .orange)
@@ -106,41 +114,47 @@ struct DifficultyPicker: View {
 }
 
 struct EmptyMessage: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     let title: String
     let symbol: String
     let detail: String
     var body: some View {
+        let _ = interfaceLanguage
         ContentUnavailableView(title, systemImage: symbol, description: Text(detail))
     }
 }
 
 struct RewardView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     let notice: RewardNotice
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body: some View {
+        let _ = interfaceLanguage
         VStack(spacing: 24) {
             Image(systemName: "sparkles").font(.system(size: 70)).foregroundStyle(RushTheme.gold)
                 .symbolEffect(.pulse, isActive: !reduceMotion)
             Text(notice.title).font(.largeTitle.bold()).multilineTextAlignment(.center)
             Text(notice.detail).font(.title3).multilineTextAlignment(.center)
-            Button("Отлично") { dismiss() }.buttonStyle(RushButtonStyle())
+            Button(L10n.text("Отлично")) { dismiss() }.buttonStyle(RushButtonStyle())
         }.padding(32).presentationDetents([.medium])
     }
 }
 
 struct ResumeWorkoutCard: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     var body: some View {
+        let _ = interfaceLanguage
         if let snapshot = state.savedWorkout {
             RushCard {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Незаконченное упражнение").font(.headline)
+                    Text(L10n.text("Незаконченное упражнение")).font(.headline)
                     Text(snapshot.title).foregroundStyle(.secondary)
                     HStack {
-                        Button("Продолжить") { state.resumeSavedWorkout() }
+                        Button(L10n.text("Продолжить")) { state.resumeSavedWorkout() }
                         Spacer()
-                        Button("Закрыть", role: .destructive) { state.perform { try await state.discardSavedWorkout() } }
+                        Button(L10n.text("Закрыть"), role: .destructive) { state.perform { try await state.discardSavedWorkout() } }
                     }.disabled(state.busy)
                 }
             }
@@ -149,7 +163,7 @@ struct ResumeWorkoutCard: View {
 }
 
 func difficultyLabel(_ value: String) -> String {
-    switch value { case "EASY": return "Легко"; case "HARD": return "Сложно"; default: return "Средне" }
+    switch value { case "EASY": return L10n.text("Легко"); case "HARD": return L10n.text("Сложно"); default: return L10n.text("Средне") }
 }
 
 func parseDate(_ value: String) -> Date? {

@@ -1,10 +1,12 @@
 import SwiftUI
 
 struct JewelIcon: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     let symbol: String
     var color: Color = RushTheme.accent
     var size: CGFloat = 56
     var body: some View {
+        let _ = interfaceLanguage
         Image(systemName: symbol).font(.system(size: size * 0.43, weight: .semibold))
             .foregroundStyle(.white).frame(width: size, height: size)
             .background(LinearGradient(colors: [color.opacity(0.7), color], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: size * 0.32))
@@ -14,11 +16,13 @@ struct JewelIcon: View {
 }
 
 struct FeatureTile: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     let title: String
     let detail: String
     let symbol: String
     var color: Color = RushTheme.teal
     var body: some View {
+        let _ = interfaceLanguage
         RushCard {
             HStack(spacing: 18) {
                 JewelIcon(symbol: symbol, color: color)
@@ -46,6 +50,7 @@ struct SoftButtonStyle: ButtonStyle {
 }
 
 struct RushField<Content: View>: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     let title: String
     let symbol: String
     let content: Content
@@ -53,6 +58,7 @@ struct RushField<Content: View>: View {
         self.title = title; self.symbol = symbol; self.content = content()
     }
     var body: some View {
+        let _ = interfaceLanguage
         VStack(alignment: .leading, spacing: 8) {
             Text(title).font(.caption.bold()).foregroundStyle(.secondary)
             HStack(spacing: 12) {
@@ -65,12 +71,14 @@ struct RushField<Content: View>: View {
 }
 
 struct LeagueBadge: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     let id: String
     var size: CGFloat = 64
     private var tier: Int { ["EMBER", "COPPER", "SILVER", "GOLD", "SAPPHIRE", "EMERALD", "RUBY", "OBSIDIAN", "DIAMOND", "LEGEND"].firstIndex(of: id.uppercased()) ?? 0 }
     private var color: Color { [.orange, Color(red: 0.73, green: 0.39, blue: 0.22), .gray, RushTheme.gold, .blue, RushTheme.teal, .red, .purple, .cyan, Color(red: 0.85, green: 0.54, blue: 0.12)][tier] }
     private var symbol: String { ["flame.fill", "shield.fill", "moon.fill", "star.fill", "hexagon.fill", "leaf.fill", "heart.fill", "sparkles", "diamond.fill", "crown.fill"][tier] }
     var body: some View {
+        let _ = interfaceLanguage
         ZStack {
             Circle().fill(color.opacity(0.08)).frame(width: size * 1.18, height: size * 1.18)
             BadgeShield().fill(LinearGradient(colors: [color.opacity(0.6), color, color.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -82,7 +90,7 @@ struct LeagueBadge: View {
                 Image(systemName: "laurel.trailing").font(.system(size: size * 0.5)).foregroundStyle(color).offset(x: size * 0.42)
             }
         }.frame(width: size, height: size).shadow(color: color.opacity(0.2), radius: 10, y: 5)
-            .accessibilityLabel("Значок лиги \(id)")
+            .accessibilityLabel(L10n.text("Значок лиги \(id)"))
     }
 }
 

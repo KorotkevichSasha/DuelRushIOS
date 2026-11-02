@@ -33,8 +33,7 @@ struct DuelRewardBoost: Decodable {
 
 enum DuelPreparation {
     static func seconds(for found: DuelFound) -> TimeInterval {
-        let opponent = found.duel.player1.userId == found.opponentId ? found.duel.player1 : found.duel.player2
-        return opponent.virtualPlayer == true ? 0 : 3
+        3
     }
     static func remaining(until date: Date?, now: Date = Date()) -> Int {
         guard let date else { return 0 }
@@ -42,6 +41,24 @@ enum DuelPreparation {
     }
     static func elapsed(since start: Date, now: Date, maximum: Int = 180_000) -> Int {
         max(0, min(maximum, Int(now.timeIntervalSince(start) * 1000)))
+    }
+}
+
+struct MatchmakingEstimate: Decodable {
+    let difficulty: String
+    let averageWaitSeconds: Int
+    let waitingPlayers: Int
+    let botFallbackSeconds: Int
+}
+
+enum MatchmakingTiming {
+    static func fallbackSeconds(_ value: Int?) -> Int {
+        guard let value, (5...120).contains(value) else { return 25 }
+        return value
+    }
+    // Leave two seconds before the queue's server timeout, which otherwise sends a failure.
+    static func fallbackDelay(_ value: Int?) -> TimeInterval {
+        TimeInterval(fallbackSeconds(value) - 2)
     }
 }
 

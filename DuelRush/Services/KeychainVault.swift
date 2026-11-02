@@ -3,7 +3,7 @@ import Security
 
 enum VaultError: LocalizedError {
     case status(OSStatus)
-    var errorDescription: String? { "Не удалось сохранить сеанс в защищённом хранилище." }
+    var errorDescription: String? { L10n.text("Не удалось сохранить сеанс в защищённом хранилище.") }
 }
 
 struct KeychainVault: TokenVault {

@@ -4,6 +4,7 @@ import CryptoKit
 import Security
 
 struct AppleLoginButton: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     @Environment(\.colorScheme) private var colorScheme
     @State private var rawNonce: String?
@@ -11,11 +12,12 @@ struct AppleLoginButton: View {
     @State private var authorizing = false
 
     var body: some View {
+        let _ = interfaceLanguage
         SignInWithAppleButton(.continue) { request in
             var bytes = [UInt8](repeating: 0, count: 32)
             guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else {
                 rawNonce = nil; requestState = nil
-                state.error = "Не удалось подготовить безопасный вход. Попробуйте ещё раз."
+                state.error = L10n.text("Не удалось подготовить безопасный вход. Попробуйте ещё раз.")
                 return
             }
             let nonce = bytes.map { String(format: "%02x", $0) }.joined()
@@ -32,7 +34,7 @@ struct AppleLoginButton: View {
                 guard let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
                       let nonce, let expectedState, credential.state == expectedState,
                       let data = credential.identityToken, let token = String(data: data, encoding: .utf8) else {
-                    state.error = "Apple не вернул данные для безопасного входа. Попробуйте ещё раз."
+                    state.error = L10n.text("Apple не вернул данные для безопасного входа. Попробуйте ещё раз.")
                     return
                 }
                 let name = credential.fullName.map { PersonNameComponentsFormatter().string(from: $0) } ?? ""
@@ -49,6 +51,6 @@ struct AppleLoginButton: View {
         .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
         .frame(height: 50).clipShape(RoundedRectangle(cornerRadius: 14))
         .disabled(state.busy || authorizing)
-        .accessibilityLabel("Продолжить с Apple")
+        .accessibilityLabel(L10n.text("Продолжить с Apple"))
     }
 }

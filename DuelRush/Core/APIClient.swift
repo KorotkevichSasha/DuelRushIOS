@@ -30,10 +30,10 @@ enum APIError: LocalizedError {
     case unauthorized, response(Int, String), invalidResponse, emptyQuestions
     var errorDescription: String? {
         switch self {
-        case .unauthorized: return "Сеанс завершён. Войдите снова."
+        case .unauthorized: return L10n.text("Сеанс завершён. Войдите снова.")
         case .response(_, let message): return message
-        case .invalidResponse: return "Сервер вернул неожиданный ответ. Попробуйте позже."
-        case .emptyQuestions: return "В этом упражнении пока нет заданий."
+        case .invalidResponse: return L10n.text("Сервер вернул неожиданный ответ. Попробуйте позже.")
+        case .emptyQuestions: return L10n.text("В этом упражнении пока нет заданий.")
         }
     }
 }
@@ -179,7 +179,7 @@ final class APIClient {
         }
         guard (200..<300).contains(http.statusCode) else {
             let json = (try? JSONSerialization.jsonObject(with: responseData)) as? [String: Any]
-            let message = json?["message"] as? String ?? "Запрос не выполнен (\(http.statusCode))."
+            let message = json?["message"] as? String ?? L10n.text("Запрос не выполнен (\(http.statusCode)).")
             throw APIError.response(http.statusCode, message)
         }
         return responseData

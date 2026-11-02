@@ -34,15 +34,16 @@ enum QuestionPresentation {
     static func prompt(_ question: Question) -> (text: String, hint: String?) {
         let raw = question.questionText
         guard let range = raw.range(of: "\\s*\\(подсказка:\\s*(.+)\\)\\s*$", options: [.regularExpression, .caseInsensitive]) else {
-            return (raw.trimmingCharacters(in: .whitespacesAndNewlines), nil)
+            return (L10n.content(raw.trimmingCharacters(in: .whitespacesAndNewlines), exercise: true), nil)
         }
         let suffix = String(raw[range]).trimmingCharacters(in: .whitespacesAndNewlines)
         let hint = suffix.replacingOccurrences(of: "^\\(подсказка:\\s*|\\)\\s*$", with: "", options: [.regularExpression, .caseInsensitive])
-        let normalized = " " + AnswerEvaluator.normalize(hint) + " "
+        let translatedHint = L10n.content(hint, exercise: true)
+        let normalized = " " + AnswerEvaluator.normalize(translatedHint) + " "
         let reveals = question.correctAnswers.contains {
             let answer = AnswerEvaluator.normalize($0)
             return !answer.isEmpty && normalized.contains(" " + answer + " ")
         }
-        return (String(raw[..<range.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines), reveals || hint.isEmpty ? nil : hint)
+        return (L10n.content(String(raw[..<range.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines), exercise: true), reveals || hint.isEmpty ? nil : translatedHint)
     }
 }

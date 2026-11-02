@@ -1,0 +1,516 @@
+0| / month| / ay| / mes| / mês
+1|+1 Rush spark|+1 Rush kıvılcımı|+1 chispa Rush|+1 faísca Rush
+2|+15 gold · up to +1 spark|+15 altın · en fazla +1 kıvılcım|+15 de oro · hasta +1 chispa|+15 de ouro · até +1 faísca
+3|+3 Rush sparks|+3 Rush kıvılcımı|+3 chispas Rush|+3 faíscas Rush
+4|+6 Rush sparks|+6 Rush kıvılcımı|+6 chispas Rush|+6 faíscas Rush
+5|+{0} gold|+{0} altın|+{0} de oro|+{0} de ouro
+6|+{0} gold · +{1} Rush sparks|+{0} altın · +{1} Rush kıvılcımı|+{0} de oro · +{1} chispas Rush|+{0} de ouro · +{1} faíscas Rush
+7|+{0} gold · {1}{2} rating · +{3} XP|+{0} altın · {1}{2} puan · +{3} XP|+{0} de oro · {1}{2} puntos · +{3} EXP|+{0} de ouro · {1}{2} pontos · +{3} EXP
+8|150 gold|150 altın|150 de oro|150 de ouro
+9|6 digits|6 hane|6 dígitos|6 dígitos
+10|Apple sign-in data unavailable. Try again.|Apple giriş bilgileri alınamadı. Tekrar dene.|No se recibieron los datos de Apple. Inténtalo de nuevo.|Não foi possível receber os dados da Apple. Tente novamente.
+11|DuelRush Plus and gold|DuelRush Plus ve altın|DuelRush Plus y oro|DuelRush Plus e ouro
+12|Google sign-in data unavailable.|Google giriş bilgileri alınamadı.|No se recibieron los datos de Google.|Não foi possível receber os dados do Google.
+13|Google sign-in is not configured for iOS yet. Sign in with email.|Google girişi henüz yapılandırılmadı. E-postayla giriş yap.|Google aún no está configurado para iOS. Usa tu correo.|O Google ainda não está configurado para iOS. Use seu e-mail.
+14|Plus active|Plus etkin|Plus activo|Plus ativo
+15|{0} / 10 min today|Bugün {0} / 10 dk|{0} / 10 min hoy|{0} / 10 min hoje
+16|{0} / {1} XP|{0} / {1} XP|{0} / {1} EXP|{0} / {1} EXP
+17|{0} / {1} XP to next level|Sonraki seviye için {0} / {1} XP|{0} / {1} EXP para el siguiente nivel|{0} / {1} EXP para o próximo nível
+18|{0} saved · {1} due for review|{0} kayıtlı · {1} tekrar zamanı|{0} guardadas · {1} para repasar|{0} salvas · {1} para revisar
+19|{0} demo gold|{0} demo altını|{0} de oro de prueba|{0} de ouro de teste
+20|{0} for {1} gold?|{1} altına {0}?|¿{0} por {1} de oro?|{0} por {1} de ouro?
+21|{0} challenges you|{0} seni düelloya davet ediyor|{0} te reta a un duelo|{0} desafia você
+22|{0} reviews|{0} tekrar|{0} repasos|{0} revisões
+23|{0} rating|{0} puan|{0} puntos|{0} pontos
+24|{0} s|{0} sn|{0} s|{0} s
+25|{0}, {1} rating. Open profile|{0}, {1} puan. Profili aç|{0}, {1} puntos. Abrir perfil|{0}, {1} pontos. Abrir perfil
+26|{0}, unlock for 150 gold|{0}, 150 altına aç|{0}, desbloquear por 150 de oro|{0}, desbloquear por 150 de ouro
+27|{0}: {1}. Open store|{0}: {1}. Mağazayı aç|{0}: {1}. Abrir tienda|{0}: {1}. Abrir loja
+28|{0}: make a test purchase?|{0}: deneme satın alımı yapılsın mı?|{0}: ¿hacer una compra de prueba?|{0}: fazer uma compra de teste?
+29|Avatar|Avatar|Avatar|Avatar
+30|Avatars|Avatarlar|Avatares|Avatares
+31|Account and appearance|Hesap ve görünüm|Cuenta y apariencia|Conta e aparência
+32|Your account and progress will be deleted from the server. Type DELETE to confirm.|Hesabın ve ilerlemen sunucudan silinecek. Onaylamak için SİL yaz.|Tu cuenta y progreso se borrarán del servidor. Escribe ELIMINAR para confirmar.|Sua conta e progresso serão excluídos do servidor. Digite EXCLUIR para confirmar.
+33|Account created. Request the email again.|Hesap oluşturuldu. E-postayı yeniden iste.|Cuenta creada. Vuelve a solicitar el correo.|Conta criada. Solicite o e-mail novamente.
+34|Account deleted, but local history could not be cleared.|Hesap silindi ancak yerel geçmiş temizlenemedi.|Cuenta eliminada, pero no se pudo borrar el historial local.|Conta excluída, mas não foi possível apagar o histórico local.
+35|English you'll want to practice|Pratik yapmak isteyeceğin İngilizce|Un inglés que querrás practicar|Um inglês que dá vontade de praticar
+36|English word|İngilizce kelime|Palabra en inglés|Palavra em inglês
+37|Win / draw / loss earns 30 / 20 / 10 base XP. Each level grants 25 gold and increases spark capacity. Final rewards are confirmed by the server.|Galibiyet / beraberlik / yenilgi 30 / 20 / 10 temel XP verir. Her seviye 25 altın kazandırır ve kıvılcım kapasitesini artırır. Son ödülleri sunucu onaylar.|Victoria / empate / derrota dan 30 / 20 / 10 EXP base. Cada nivel otorga 25 de oro y aumenta la capacidad de chispas. El servidor confirma las recompensas.|Vitória / empate / derrota rendem 30 / 20 / 10 EXP base. Cada nível concede 25 de ouro e aumenta a capacidade de faíscas. O servidor confirma as recompensas.
+38|Balance updated|Bakiye güncellendi|Saldo actualizado|Saldo atualizado
+39|Word bank|Kelime bankası|Banco de palabras|Banco de palavras
+40|No abuse, spam or personal data. Long-press a message to report it. You can block a player.|Hakaret, spam veya kişisel bilgi paylaşma. Bildirmek için mesaja basılı tut. Oyuncuyu engelleyebilirsin.|Sin insultos, spam ni datos personales. Mantén pulsado un mensaje para denunciarlo. Puedes bloquear al jugador.|Sem ofensas, spam ou dados pessoais. Segure uma mensagem para denunciá-la. Você pode bloquear o jogador.
+41|No subscription|Abonelik yok|Sin suscripción|Sem assinatura
+42|No spam · 2-second cooldown|Spam yok · 2 saniye bekleme|Sin spam · pausa de 2 segundos|Sem spam · pausa de 2 segundos
+43|Unlimited energy active|Sınırsız enerji etkin|Energía ilimitada activa|Energia ilimitada ativa
+44|Unlimited sparks and no ads|Sınırsız kıvılcım ve reklamsız oyun|Chispas ilimitadas y sin anuncios|Faíscas ilimitadas e sem anúncios
+45|Free looks, rare avatars and your own photo|Ücretsiz görünümler, nadir avatarlar ve kendi fotoğrafın|Diseños gratis, avatares especiales y tu foto|Visuais grátis, avatares raros e sua foto
+46|More sparks. More wins.|Daha çok kıvılcım. Daha çok zafer.|Más chispas. Más victorias.|Mais faíscas. Mais vitórias.
+47|More ways to learn|Öğrenmenin daha çok yolu|Más formas de aprender|Mais formas de aprender
+48|Bonus: +{0} gold · included in reward|Bonus: +{0} altın · ödüle dahil|Bono: +{0} de oro · incluido|Bônus: +{0} de ouro · incluído
+49|Bot|Bot|Bot|Bot
+50|Quick practice|Hızlı pratik|Práctica rápida|Prática rápida
+51|This duel has no questions.|Bu düelloda soru yok.|Este duelo no tiene preguntas.|Este duelo não tem perguntas.
+52|You'll get it next time|Bir dahaki sefere başaracaksın|La próxima lo conseguirás|Na próxima você consegue
+53|No questions in this exercise yet.|Bu alıştırmada henüz soru yok.|Aún no hay preguntas en este ejercicio.|Este exercício ainda não tem perguntas.
+54|Your opponent won this time|Bu sefer rakibin kazandı|Esta vez ganó tu rival|Desta vez seu rival venceu
+55|GREAT VALUE|AVANTAJLI PAKET|GRAN AHORRO|ÓTIMO VALOR
+56|Your answer: {0}|Yanıtın: {0}|Tu respuesta: {0}|Sua resposta: {0}
+57|Type DELETE|SİL yaz|Escribe ELIMINAR|Digite EXCLUIR
+58|Enter at least 2 characters|En az 2 karakter gir|Introduce al menos 2 caracteres|Digite pelo menos 2 caracteres
+59|Enter password|Şifreni gir|Introduce la contraseña|Digite a senha
+60|Enter the six-digit code from the email.|E-postadaki altı haneli kodu gir.|Introduce el código de seis dígitos del correo.|Digite o código de seis dígitos do e-mail.
+61|Correct|Doğru|Correcto|Correto
+62|Correct! Great work|Doğru! Harika iş|¡Correcto! Buen trabajo|Correto! Bom trabalho
+63|Correct: {0}|Doğrusu: {0}|Correcta: {0}|Correta: {0}
+64|Back to duels|Düellolara dön|Volver a duelos|Voltar aos duelos
+65|Back to sign in|Girişe dön|Volver al inicio de sesión|Voltar ao login
+66|Correct answers: {0} of {1}|Doğru yanıt: {0} / {1}|Respuestas correctas: {0} de {1}|Respostas corretas: {0} de {1}
+67|Let's get you back in|Seni oyuna döndürelim|Vuelve al juego|Vamos voltar ao jogo
+68|Version|Sürüm|Versión|Versão
+69|Better together|Birlikte daha güzel|Mejor en compañía|Melhor juntos
+70|Come back for your next reviews.|Sonraki tekrarlar için geri gel.|Vuelve para tus próximos repasos.|Volte para as próximas revisões.
+71|Sign in to DuelRush|DuelRush'a giriş yap|Entrar en DuelRush|Entrar no DuelRush
+72|Question {0}|Soru {0}|Pregunta {0}|Pergunta {0}
+73|Question {0} of {1}|Soru {0} / {1}|Pregunta {0} de {1}|Pergunta {0} de {1}
+74|Recovering your friend duel…|Arkadaş düellosu kurtarılıyor…|Recuperando el duelo con tu amigo…|Recuperando o duelo com seu amigo…
+75|Restoring your session…|Oturum geri yükleniyor…|Restaurando la sesión…|Restaurando a sessão…
+76|Restore demo purchases|Demo satın alımlarını geri yükle|Restaurar compras de prueba|Restaurar compras de teste
+77|Restore purchases|Satın alımları geri yükle|Restaurar compras|Restaurar compras
+78|Repair streak|Seriyi onar|Recuperar racha|Recuperar sequência
+79|Practice time is tracked on this device; completed lessons are shared with Android.|Pratik süresi bu cihazda tutulur; tamamlanan dersler Android ile ortaktır.|El tiempo de práctica se guarda en este dispositivo; las lecciones completadas se comparten con Android.|O tempo de prática fica neste dispositivo; as lições concluídas são compartilhadas com Android.
+80|All leagues|Tüm ligler|Todas las ligas|Todas as ligas
+81|All leagues and rewards|Tüm ligler ve ödüller|Todas las ligas y recompensas|Todas as ligas e recompensas
+82|All words|Tüm kelimeler|Todas las palabras|Todas as palavras
+83|All lessons complete! Review any topic.|Tüm dersler tamamlandı! İstediğin konuyu tekrarla.|¡Todas las lecciones completadas! Repasa cualquier tema.|Todas as lições concluídas! Revise qualquer tema.
+84|Recall the translation and tap here|Çeviriyi hatırla ve buraya dokun|Recuerda la traducción y toca aquí|Lembre a tradução e toque aqui
+85|Recall the translation, then flip the card.|Çeviriyi hatırla, sonra kartı çevir.|Recuerda la traducción y luego gira la tarjeta.|Lembre a tradução e vire o cartão.
+86|Paste an invitation link|Davet bağlantısını yapıştır|Pega un enlace de invitación|Cole um link de convite
+87|All correct|Hepsi doğru|Todo correcto|Tudo correto
+88|You {0} : {1} {2}|Sen {0} : {1} {2}|Tú {0} : {1} {2}|Você {0} : {1} {2}
+89|Choose a comfortable difficulty. Practice without pressure or rating loss.|Rahat bir zorluk seç. Baskı veya puan kaybı olmadan pratik yap.|Elige tu dificultad. Practica sin prisas ni pérdida de puntos.|Escolha sua dificuldade. Pratique sem pressa nem perda de pontos.
+90|Choose a topic and learn at your pace|Konu seç ve kendi hızında öğren|Elige un tema y aprende a tu ritmo|Escolha um tema e aprenda no seu ritmo
+91|Choose an image under 5 MB.|5 MB'den küçük bir görsel seç.|Elige una imagen de menos de 5 MB.|Escolha uma imagem menor que 5 MB.
+92|Selected, not checked yet|Seçildi, henüz kontrol edilmedi|Seleccionada, aún sin comprobar|Selecionada, ainda não verificada
+93|Choose|Seç|Elegir|Escolher
+94|Challenge sent to your friend|Arkadaşına davet gönderildi|Reto enviado a tu amigo|Desafio enviado ao amigo
+95|Challenge already ended|Davet zaten sona erdi|El reto ya terminó|O desafio já terminou
+96|Challenge to a duel|Düelloya davet et|Retar a un duelo|Desafiar para um duelo
+97|Friend challenges|Arkadaş davetleri|Retos a amigos|Desafios a amigos
+98|Duel challenges|Düello davetleri|Retos de duelo|Desafios de duelo
+99|Sign out|Çıkış yap|Salir|Sair
+100|Sign out of your account?|Hesaptan çıkılsın mı?|¿Cerrar sesión?|Sair da conta?
+101|Leaving counts as a loss|Çıkarsan yenilgi sayılır|Salir contará como derrota|Sair conta como derrota
+102|READY TO DUEL?|DÜELLOYA HAZIR MISIN?|¿LISTO PARA EL DUELO?|PRONTO PARA O DUELO?
+103|Where to earn XP|Nerede XP kazanılır|Dónde ganar EXP|Onde ganhar EXP
+104|Preparing your duel…|Düello hazırlanıyor…|Preparando el duelo…|Preparando o duelo…
+105|Done|Bitti|Listo|Pronto
+106|DEMO · NO CHARGES|DEMO · ÜCRET YOK|DEMO · SIN COBROS|DEMO · SEM COBRANÇA
+107|DUEL|DÜELLO|DUELO|DUELO
+108|FRIEND DUEL|ARKADAŞ DÜELLOSU|DUELO CON AMIGO|DUELO COM AMIGO
+109|Next|İleri|Siguiente|Próximo
+110|Two dedicated modes for daily practice.|Günlük pratik için iki ayrı mod.|Dos modos dedicados a la práctica diaria.|Dois modos dedicados à prática diária.
+111|Double rewards · 3 duels|Çift ödül · 3 düello|Recompensa doble · 3 duelos|Recompensa dupla · 3 duelos
+112|Word actions|Kelime işlemleri|Acciones de palabra|Ações da palavra
+113|Demo active until {0}|Demo {0} tarihine kadar etkin|Demo activa hasta {0}|Demo ativa até {0}
+114|Demo reset.|Demo sıfırlandı.|Demo reiniciada.|Demo redefinida.
+115|Demo purchase complete.|Demo satın alımı tamamlandı.|Compra de prueba completada.|Compra de teste concluída.
+116|Answer every question correctly to complete the lesson.|Dersi tamamlamak için tüm soruları doğru yanıtla.|Responde bien a todo para completar la lección.|Responda tudo corretamente para concluir a lição.
+117|Detailed review is unavailable for this duel.|Bu düellonun ayrıntılı incelemesi yok.|No hay revisión detallada para este duelo.|Não há revisão detalhada deste duelo.
+118|Duel starts in: {0} s|Düelloya: {0} sn|Duelo en: {0} s|Duelo em: {0} s
+119|Add|Ekle|Añadir|Adicionar
+120|Add {0} as a friend?|{0} arkadaş olarak eklensin mi?|¿Añadir a {0} como amigo?|Adicionar {0} como amigo?
+121|Add friend|Arkadaş ekle|Añadir amigo|Adicionar amigo
+122|Extra: +{0} gold · +{1} XP|Ek: +{0} altın · +{1} XP|Extra: +{0} de oro · +{1} EXP|Extra: +{0} de ouro · +{1} EXP
+123|Friend added!|Arkadaş eklendi!|¡Amigo añadido!|Amigo adicionado!
+124|Your friend can open the link on Android or paste it here on iPhone.|Arkadaşın bağlantıyı Android'de açabilir veya iPhone'da buraya yapıştırabilir.|Tu amigo puede abrir el enlace en Android o pegarlo aquí en iPhone.|Seu amigo pode abrir o link no Android ou colá-lo aqui no iPhone.
+125|Friends on any platform|Her platformda arkadaşlar|Amigos en cualquier plataforma|Amigos em qualquer plataforma
+126|Duel complete|Düello tamamlandı|Duelo terminado|Duelo concluído
+127|Duel complete. Chat is read-only.|Düello bitti. Sohbet salt okunur.|Duelo terminado. Chat de solo lectura.|Duelo concluído. Chat apenas para leitura.
+128|Online duel|Çevrimiçi düello|Duelo en línea|Duelo online
+129|Duel with {0}|{0} ile düello|Duelo con {0}|Duelo com {0}
+130|Daily gift: 15 gold and up to one spark. Lessons, daily tips, listening and achievements also give rewards. Availability and daily limits are set by the server.|Günlük hediye: 15 altın ve en fazla bir kıvılcım. Dersler, günlük ipuçları, dinleme ve başarımlar da ödül verir. Uygunluk ve günlük sınırları sunucu belirler.|Regalo diario: 15 de oro y hasta una chispa. También hay recompensas por lecciones, consejos, escucha y logros. El servidor determina la disponibilidad y los límites diarios.|Presente diário: 15 de ouro e até uma faísca. Lições, dicas, escuta e conquistas também dão recompensas. O servidor define a disponibilidade e os limites diários.
+131|If no players are available, a bot duel will start automatically.|Oyuncu yoksa otomatik olarak bot düellosu başlar.|Si no hay jugadores, comenzará un duelo con un bot.|Se não houver jogadores, um duelo com bot começará automaticamente.
+132|If the list doesn't appear, pull down to refresh.|Liste görünmezse yenilemek için aşağı çek.|Si no aparece la lista, desliza hacia abajo para actualizar.|Se a lista não aparecer, puxe para baixo para atualizar.
+133|Something to review|Tekrar zamanı|Hay algo que repasar|Há algo para revisar
+134|{0} points to the next place|Sonraki sıra için {0} puan|{0} puntos para el siguiente puesto|{0} pontos para a próxima posição
+135|{0} points to the next league|Sonraki lig için {0} puan|{0} puntos para la siguiente liga|{0} pontos para a próxima liga
+136|One more word in your collection|Koleksiyonuna bir kelime daha|Una palabra más en tu colección|Mais uma palavra na sua coleção
+137|Report sent|Bildirim gönderildi|Denuncia enviada|Denúncia enviada
+138|Report sent to a moderator.|Bildirim moderatöre gönderildi.|Denuncia enviada al moderador.|Denúncia enviada ao moderador.
+139|Waiting for {0}. Stay in the app.|{0} bekleniyor. Uygulamada kal.|Esperando a {0}. Quédate en la app.|Esperando por {0}. Fique no aplicativo.
+140|Block player?|Oyuncu engellensin mi?|¿Bloquear al jugador?|Bloquear jogador?
+141|Forgot|Unuttum|Olvidé|Esqueci
+142|Completed practice sessions will appear here.|Tamamlanan pratikler burada görünür.|Tus prácticas completadas aparecerán aquí.|Suas práticas concluídas aparecerão aqui.
+143|Completed exercises on this device|Bu cihazdaki tamamlanan alıştırmalar|Ejercicios completados en este dispositivo|Exercícios concluídos neste dispositivo
+144|Loading lessons|Dersler yükleniyor|Cargando lecciones|Carregando lições
+145|Load more|Daha fazla yükle|Cargar más|Carregar mais
+146|Upload your photo|Fotoğrafını yükle|Subir tu foto|Enviar sua foto
+147|Finished answering|Yanıtlamayı bitirdi|Terminó de responder|Terminou de responder
+148|Stop recording|Kaydı bitir|Detener grabación|Parar gravação
+149|Close exercise?|Alıştırma kapatılsın mı?|¿Cerrar ejercicio?|Fechar exercício?
+150|Spark capacity increased: {0} → {1}|Kıvılcım kapasitesi arttı: {0} → {1}|Capacidad de chispas: {0} → {1}|Capacidade de faíscas: {0} → {1}
+151|Energy capacity: {0} sparks|Enerji kapasitesi: {0} kıvılcım|Capacidad: {0} chispas|Capacidade: {0} faíscas
+152|Request failed ({0}).|İstek başarısız ({0}).|Error de solicitud ({0}).|Falha na solicitação ({0}).
+153|7-day protection costs 240 gold; repairing an eligible streak costs 120. A 180-gold boost lasts 3 ranked duels. League and level bonuses are included in total rewards, never added twice.|7 günlük koruma 240, uygun seriyi onarma 120 altındır. 180 altınlık güçlendirici 3 dereceli düello sürer. Lig ve seviye bonusları toplam ödüle dahildir, iki kez eklenmez.|La protección de 7 días cuesta 240 de oro; recuperar una racha disponible, 120. El potenciador de 180 dura 3 duelos clasificados. Los bonos de liga y nivel ya están incluidos en el total.|A proteção de 7 dias custa 240 de ouro; recuperar uma sequência disponível, 120. O bônus de 180 dura 3 duelos ranqueados. Os bônus de liga e nível já estão incluídos no total.
+154|Streak protection · 7 days|Seri koruması · 7 gün|Protección de racha · 7 días|Proteção de sequência · 7 dias
+155|Request sent|İstek gönderildi|Solicitud enviada|Solicitação enviada
+156|Sounds and reminders|Sesler ve hatırlatmalar|Sonidos y recordatorios|Sons e lembretes
+157|App sounds|Uygulama sesleri|Sonidos de la app|Sons do aplicativo
+158|Your match results and answer reviews will appear here.|Düello sonuçların ve yanıt incelemelerin burada görünür.|Aquí verás resultados y revisiones de tus respuestas.|Aqui você verá resultados e revisões das respostas.
+159|{0} league badge|{0} lig rozeti|Insignia de liga {0}|Emblema da liga {0}
+160|Gold and unlimited energy|Altın ve sınırsız enerji|Oro y energía ilimitada|Ouro e energia ilimitada
+161|Play together and challenge friends|Birlikte oyna ve arkadaşlarına meydan oku|Juega y reta a tus amigos|Jogue e desafie seus amigos
+162|Play|Oyna|Jugar|Jogar
+163|Player|Oyuncu|Jugador|Jogador
+164|Player blocked|Oyuncu engellendi|Jugador bloqueado|Jogador bloqueado
+165|This player can no longer message you. Your duel will continue.|Bu oyuncu artık sana yazamaz. Düellon devam eder.|Este jugador ya no podrá escribirte. El duelo continuará.|Este jogador não poderá mais escrever para você. O duelo continuará.
+166|In-game name|Oyun adı|Nombre en el juego|Nome no jogo
+167|Spaced repetition|Aralıklı tekrar|Repetición espaciada|Repetição espaçada
+168|No sparks spent or rating changes. XP and streak count. Offline duels are stored only on this device and give no server rewards.|Kıvılcım harcanmaz, puan değişmez. XP ve seri sayılır. Çevrimdışı düellolar yalnızca cihazda saklanır ve sunucu ödülü vermez.|No gasta chispas ni cambia puntos. Cuenta para EXP y racha. Los duelos sin conexión solo se guardan en el dispositivo y no dan recompensas del servidor.|Não gasta faíscas nem altera pontos. Conta para EXP e sequência. Duelos offline ficam só no dispositivo e não dão recompensas do servidor.
+169|History|Geçmiş|Historial|Histórico
+170|Finding an opponent…|Rakip aranıyor…|Buscando rival…|Buscando rival…
+171|Every duel is a step forward|Her düello bir adım ileri|Cada duelo es un paso adelante|Cada duelo é um passo adiante
+172|A step forward every day|Her gün bir adım ileri|Un paso adelante cada día|Um passo adiante a cada dia
+173|Each new level grants 25 gold. Level 5 raises capacity to 5 sparks, then one more every 5 levels, up to 10.|Her yeni seviye 25 altın verir. 5. seviyede kapasite 5 kıvılcım olur, ardından her 5 seviyede bir artarak en fazla 10 olur.|Cada nivel da 25 de oro. El nivel 5 aumenta la capacidad a 5 chispas; después suma una cada 5 niveles, hasta 10.|Cada nível dá 25 de ouro. No nível 5 a capacidade sobe para 5 faíscas; depois soma uma a cada 5 níveis, até 10.
+174|How to play|Nasıl oynanır|Cómo jugar|Como jogar
+175|Use device language|Cihaz dilini kullan|Idioma del dispositivo|Idioma do dispositivo
+176|How are rewards calculated?|Ödüller nasıl hesaplanır?|¿Cómo se calculan las recompensas?|Como são calculadas as recompensas?
+177|How the economy works|Ekonomi nasıl çalışır|Cómo funciona la economía|Como funciona a economia
+178|How well do you remember?|Ne kadar iyi hatırlıyorsun?|¿Qué tal lo recuerdas?|Como você lembra?
+179|Card {0} of {1}|Kart {0} / {1}|Tarjeta {0} de {1}|Cartão {0} de {1}
+180|Privacy|Gizlilik|Privacidad|Privacidade
+181|Buy avatar for {0} gold?|Avatar {0} altına alınsın mı?|¿Comprar avatar por {0} de oro?|Comprar avatar por {0} de ouro?
+182|Buy for {0} gold|{0} altına al|Comprar por {0} de oro|Comprar por {0} de ouro
+183|Top players|En iyi oyuncular|Mejores jugadores|Melhores jogadores
+184|One small step forward|İleriye küçük bir adım|Un pequeño paso adelante|Um pequeno passo adiante
+185|One small step every day|Her gün küçük bir adım|Un pequeño paso cada día|Um pequeno passo a cada dia
+186|Monthly subscription renews automatically. Manage or cancel it in Apple Account settings.|Aylık abonelik otomatik yenilenir. Apple Hesabı ayarlarından yönetebilir veya iptal edebilirsin.|La suscripción mensual se renueva automáticamente. Se gestiona y cancela en los ajustes de tu cuenta de Apple.|A assinatura mensal é renovada automaticamente. Gerencie ou cancele nos ajustes da sua Conta Apple.
+187|Monthly subscription. Apple will show real pricing and payment in the live store. This is only a demo purchase flow.|Aylık abonelik. Gerçek mağazada fiyat ve ödemeyi Apple gösterir. Bu yalnızca demo satın alma akışıdır.|Suscripción mensual. Apple mostrará el precio y pago reales en la tienda. Aquí solo se prueba el proceso.|Assinatura mensal. A Apple mostrará preço e pagamento reais na loja. Aqui você só testa o processo.
+188|Microphone unavailable.|Mikrofon kullanılamıyor.|Micrófono no disponible.|Microfone indisponível.
+189|Listen as many times as you need|İstediğin kadar dinle|Escucha las veces que necesites|Ouça quantas vezes precisar
+190|We'll fetch the result and rewards from the server automatically. You can open chat while waiting.|Sonucu ve ödülleri sunucudan otomatik alacağız. Beklerken sohbeti açabilirsin.|Recibiremos el resultado y las recompensas del servidor. Puedes abrir el chat mientras esperas.|Receberemos o resultado e as recompensas do servidor. Você pode abrir o chat enquanto espera.
+191|Go home · result will stay in history|Ana sayfaya dön · sonuç geçmişte kalır|Ir al inicio · el resultado quedará en el historial|Ir ao início · resultado ficará no histórico
+192|All done for today!|Bugünlük bu kadar!|¡Por hoy terminaste!|Por hoje é só!
+193|Reward · {0} gold|Ödül · {0} altın|Recompensa · {0} de oro|Recompensa · {0} de ouro
+194|Reward claimed|Ödül alındı|Recompensa recibida|Recompensa recebida
+195|Duel and learning rewards|Düello ve öğrenme ödülleri|Recompensas por duelos y aprendizaje|Recompensas por duelos e aprendizado
+196|Rewards, XP, streak and energy capacity|Ödüller, XP, seri ve enerji kapasitesi|Recompensas, EXP, racha y energía|Recompensas, EXP, sequência e energia
+197|Tap below when you're ready to continue.|Devam etmeye hazır olduğunda aşağıya dokun.|Toca abajo cuando quieras continuar.|Toque abaixo quando quiser continuar.
+198|Tap your avatar to edit|Düzenlemek için avatarına dokun|Toca tu avatar para editar|Toque no avatar para editar
+199|Tap to add at the end. Drag into the sentence to choose a position.|Sona eklemek için dokun. Konum seçmek için cümleye sürükle.|Toca para añadir al final. Arrastra a la frase para elegir la posición.|Toque para adicionar ao fim. Arraste até a frase para escolher a posição.
+200|Find a friend by nickname and send a request.|Takma adla arkadaşını bul ve istek gönder.|Busca a un amigo por su nombre y envía una solicitud.|Encontre um amigo pelo nome e envie uma solicitação.
+201|Find a friend|Arkadaş bul|Buscar amigo|Buscar amigo
+202|Find a player|Oyuncu bul|Buscar jugador|Buscar jogador
+203|Contact us|Bize yaz|Escríbenos|Fale conosco
+204|Type your answer here…|Yanıtını buraya yaz…|Escribe tu respuesta…|Digite sua resposta…
+205|Type the phrase or use the microphone|Cümleyi yaz veya mikrofonu kullan|Escribe la frase o usa el micrófono|Digite a frase ou use o microfone
+206|Practice reminder at 22:00|22:00'de pratik hatırlatması|Recordatorio de práctica a las 22:00|Lembrete de prática às 22:00
+207|For example, knowledge|Örneğin, knowledge|Por ejemplo, knowledge|Por exemplo, knowledge
+208|For example, knowledge|Örneğin, bilgi|Por ejemplo, conocimiento|Por exemplo, conhecimento
+209|Start|Başla|Empezar|Começar
+210|Start practice|Pratiğe başla|Empezar práctica|Começar prática
+211|Not selected|Seçilmedi|Sin seleccionar|Não selecionado
+212|At least 8 characters, a Latin letter and a number|En az 8 karakter, bir Latin harfi ve bir sayı|Al menos 8 caracteres, una letra latina y un número|Pelo menos 8 caracteres, uma letra latina e um número
+213|Google callback is not configured. Sign in with email.|Google dönüşü yapılandırılmadı. E-postayla giriş yap.|El retorno de Google no está configurado. Usa tu correo.|O retorno do Google não está configurado. Use seu e-mail.
+214|Not answered|Yanıtlanmadı|Sin responder|Sem resposta
+215|Action failed|İşlem başarısız|No se pudo completar la acción|Não foi possível concluir a ação
+216|Could not open Google sign-in. Try again.|Google girişi açılamadı. Tekrar dene.|No se pudo abrir Google. Inténtalo de nuevo.|Não foi possível abrir o Google. Tente novamente.
+217|Could not open the selected image.|Seçilen görsel açılamadı.|No se pudo abrir la imagen.|Não foi possível abrir a imagem.
+218|The server does not support cancelling this challenge. It expires in two minutes.|Sunucu bu daveti iptal etmeyi desteklemiyor. İki dakika sonra sona erer.|El servidor no permite cancelar este reto. Caduca en dos minutos.|O servidor não permite cancelar este desafio. Ele expira em dois minutos.
+219|Could not prepare secure sign-in. Try again.|Güvenli giriş hazırlanamadı. Tekrar dene.|No se pudo preparar el inicio seguro. Inténtalo de nuevo.|Não foi possível preparar o login seguro. Tente novamente.
+220|Could not connect to duels.|Düellolara bağlanılamadı.|No se pudo conectar a los duelos.|Não foi possível conectar aos duelos.
+221|Could not connect to duels. Try again.|Düellolara bağlanılamadı. Tekrar dene.|No se pudo conectar a los duelos. Inténtalo de nuevo.|Não foi possível conectar aos duelos. Tente novamente.
+222|Could not verify the Apple purchase.|Apple satın alımı doğrulanamadı.|No se pudo verificar la compra de Apple.|Não foi possível verificar a compra da Apple.
+223|Could not save your session securely.|Oturum güvenli olarak kaydedilemedi.|No se pudo guardar la sesión de forma segura.|Não foi possível salvar a sessão com segurança.
+224|Could not save the exercise on this device.|Alıştırma cihaza kaydedilemedi.|No se pudo guardar el ejercicio en este dispositivo.|Não foi possível salvar o exercício neste dispositivo.
+225|Incorrect answer|Yanlış yanıt|Respuesta incorrecta|Resposta incorreta
+226|Not enough demo gold.|Yeterli demo altını yok.|No hay suficiente oro de prueba.|Ouro de teste insuficiente.
+227|An unfinished duel counts as a loss.|Bitmemiş düello yenilgi sayılır.|Un duelo sin terminar contará como derrota.|Um duelo não concluído conta como derrota.
+228|Unfinished exercise|Bitmemiş alıştırma|Ejercicio sin terminar|Exercício não concluído
+229|Unranked play spends no sparks and does not affect rating. XP and streak are tracked by the server.|Derecesiz oyun kıvılcım harcamaz ve puanı etkilemez. XP ve seriyi sunucu takip eder.|Jugar sin clasificación no gasta chispas ni afecta puntos. El servidor registra EXP y racha.|Jogar sem classificação não gasta faíscas nem altera pontos. O servidor registra EXP e sequência.
+230|A few minutes of English brings you closer to victory.|Birkaç dakika İngilizce seni zafere yaklaştırır.|Unos minutos de inglés te acercan a la victoria.|Alguns minutos de inglês aproximam você da vitória.
+231|A few minutes to build confidence|Güven kazanmak için birkaç dakika|Unos minutos para ganar confianza|Alguns minutos para ganhar confiança
+232|Player nickname|Oyuncu adı|Nombre del jugador|Nome do jogador
+233|Nickname of at least 5 characters|En az 5 karakterlik takma ad|Nombre de al menos 5 caracteres|Nome de pelo menos 5 caracteres
+234|Draw!|Berabere!|¡Empate!|Empate!
+235|New friend request|Yeni arkadaşlık isteği|Nueva solicitud de amistad|Nova solicitação de amizade
+236|New league!|Yeni lig!|¡Nueva liga!|Nova liga!
+237|New word|Yeni kelime|Nueva palabra|Nova palavra
+238|New level: {0}|Yeni seviye: {0}|Nuevo nivel: {0}|Novo nível: {0}
+239|Refresh profile|Profili yenile|Actualizar perfil|Atualizar perfil
+240|Refreshing profile…|Profil yenileniyor…|Actualizando perfil…|Atualizando perfil…
+241|Each duel costs one spark. Gold for win / draw / loss: easy 12 / 7 / 4; medium 18 / 10 / 6; hard 25 / 14 / 8.|Her düello bir kıvılcım harcar. Galibiyet / beraberlik / yenilgi altını: kolay 12 / 7 / 4; orta 18 / 10 / 6; zor 25 / 14 / 8.|Cada duelo cuesta una chispa. Oro por victoria / empate / derrota: fácil 12 / 7 / 4; medio 18 / 10 / 6; difícil 25 / 14 / 8.|Cada duelo custa uma faísca. Ouro por vitória / empate / derrota: fácil 12 / 7 / 4; médio 18 / 10 / 6; difícil 25 / 14 / 8.
+242|Waiting for a reply until {0}|{0} saatine kadar yanıt bekleniyor|Esperando respuesta hasta {0}|Esperando resposta até {0}
+243|Estimated wait: {0} s|Tahmini bekleme: {0} sn|Espera estimada: {0} s|Espera estimada: {0} s
+244|Awaiting reply|Yanıt bekleniyor|Esperando respuesta|Esperando resposta
+245|Online practice with a bot|Botla çevrimiçi pratik|Práctica en línea con bot|Prática online com bot
+246|Describe the violation.|İhlali açıkla.|Describe la infracción.|Descreva a infração.
+247|Experience|Deneyim|Experiencia|Experiência
+248|XP, bonuses and spark capacity growth|XP, bonuslar ve kıvılcım kapasitesi artışı|EXP, bonos y capacidad de chispas|EXP, bônus e capacidade de faíscas
+249|XP, streak and results on the shared server|Ortak sunucuda XP, seri ve sonuç|EXP, racha y resultado en el servidor común|EXP, sequência e resultado no servidor comum
+250|Stay on this screen. Your duel starts when an opponent is found.|Bu ekranda kal. Rakip bulunduğunda düello başlar.|Quédate aquí. El duelo comienza cuando se encuentre rival.|Fique nesta tela. O duelo começa quando um rival for encontrado.
+251|One step left · enter the code from your email.|Son bir adım · e-postadaki kodu gir.|Solo falta introducir el código del correo.|Só falta digitar o código do e-mail.
+252|Stay|Kal|Quedarme|Ficar
+253|From {0} rating|{0} puandan itibaren|Desde {0} puntos|A partir de {0} pontos
+254|From first spark to legend|İlk kıvılcımdan efsaneye|De la primera chispa a leyenda|Da primeira faísca à lenda
+255|Answer: {0}|Yanıt: {0}|Respuesta: {0}|Resposta: {0}
+256|Answered: {0} of {1}|Yanıtlanan: {0} / {1}|Respondidas: {0} de {1}|Respondidas: {0} de {1}
+257|Answers sent. Waiting for your opponent's result.|Yanıtlar gönderildi. Rakibin sonucu bekleniyor.|Respuestas enviadas. Esperando el resultado del rival.|Respostas enviadas. Esperando o resultado do rival.
+258|Answer questions, earn XP and unlock leagues. You have three seconds to prepare before each online duel.|Soruları yanıtla, XP kazan ve ligleri aç. Her çevrimiçi düellodan önce üç saniye hazırlan.|Responde, gana EXP y desbloquea ligas. Tienes tres segundos para prepararte antes de cada duelo en línea.|Responda, ganhe EXP e desbloqueie ligas. Você tem três segundos para se preparar antes de cada duelo online.
+259|Unlock with gold · use in iOS and Android duels.|Altınla aç · iOS ve Android düellolarında kullan.|Desbloquea con oro y úsalo en duelos de iOS y Android.|Desbloqueie com ouro e use nos duelos de iOS e Android.
+260|Unlocked|Açıldı|Desbloqueado|Desbloqueado
+261|Open listening practice|Dinleme pratiğini aç|Abrir práctica de escucha|Abrir prática de escuta
+262|Unlock for 5000 gold|5000 altına aç|Desbloquear por 5000 de oro|Desbloquear por 5000 de ouro
+263|Unlock your own photo for 5000 gold?|Kendi fotoğrafın 5000 altına açılsın mı?|¿Desbloquear tu foto por 5000 de oro?|Desbloquear sua foto por 5000 de ouro?
+264|Unlock reaction for {0} gold?|Tepki {0} altına açılsın mı?|¿Desbloquear reacción por {0} de oro?|Desbloquear reação por {0} de ouro?
+265|Open duel chat|Düello sohbetini aç|Abrir chat del duelo|Abrir chat do duelo
+266|Great|Harika|Genial|Ótimo
+267|Great! {0}% match|Harika! %{0} eşleşme|¡Genial! {0}% de coincidencia|Ótimo! {0}% de correspondência
+268|Cancel friend challenge|Arkadaş davetini iptal et|Cancelar reto al amigo|Cancelar desafio ao amigo
+269|Send|Gönder|Enviar|Enviar
+270|Resend email|E-postayı yeniden gönder|Reenviar correo|Reenviar e-mail
+271|Send message|Mesaj gönder|Enviar mensaje|Enviar mensagem
+272|Sending answers…|Yanıtlar gönderiliyor…|Enviando respuestas…|Enviando respostas…
+273|Offline duel|Çevrimdışı düello|Duelo sin conexión|Duelo offline
+274|Offline duels are saved on this device. No rating or gold is awarded.|Çevrimdışı düellolar cihazda saklanır. Puan veya altın verilmez.|Los duelos sin conexión se guardan en el dispositivo. No dan puntos ni oro.|Duelos offline ficam no dispositivo. Não dão pontos nem ouro.
+275|Offline practice|Çevrimdışı pratik|Práctica sin conexión|Prática offline
+276|Appearance|Görünüm|Apariencia|Aparência
+277|TRANSLATION|ÇEVİRİ|TRADUCCIÓN|TRADUÇÃO
+278|OFFLINE PRACTICE|ÇEVRİMDIŞI PRATİK|PRÁCTICA SIN CONEXIÓN|PRÁTICA OFFLINE
+279|TEST YOURSELF|KENDİNİ DENE|PONTE A PRUEBA|TESTE SEU CONHECIMENTO
+280|Your first duel awaits|İlk düellon seni bekliyor|Tu primer duelo te espera|Seu primeiro duelo espera você
+281|First promotion: +{0} gold|İlk yükselme: +{0} altın|Primer ascenso: +{0} de oro|Primeira promoção: +{0} de ouro
+282|Drag to reorder. Tap to remove.|Sıralamak için sürükle. Kaldırmak için dokun.|Arrastra para reordenar. Toca para quitar.|Arraste para reordenar. Toque para remover.
+283|Drag a word into position. Tap to append; tap a word in the sentence to remove it.|Kelimeyi yerine sürükle. Dokunarak sona ekle; cümledeki kelimeye dokunarak kaldır.|Arrastra una palabra a su posición. Toca para añadir al final; toca una palabra de la frase para quitarla.|Arraste a palavra para a posição. Toque para adicionar ao fim; toque em uma palavra da frase para remover.
+284|Drag words here|Kelimeleri buraya sürükle|Arrastra palabras aquí|Arraste palavras aqui
+285|Email sent.|E-posta gönderildi.|Correo enviado.|E-mail enviado.
+286|Email not sent yet. Try again later.|E-posta henüz gönderilmedi. Daha sonra dene.|El correo aún no se envió. Inténtalo más tarde.|O e-mail ainda não foi enviado. Tente mais tarde.
+287|Bot won|Bot kazandı|Ganó el bot|O bot venceu
+288|Reviews sync with Android. Your answer grade sets the next review date.|Tekrarlar Android ile eşitlenir. Yanıt değerlendirmen sonraki tekrar tarihini belirler.|Los repasos se sincronizan con Android. Tu valoración determina la próxima fecha.|As revisões sincronizam com Android. Sua avaliação determina a próxima data.
+289|Words reviewed: {0}|Tekrarlanan kelime: {0}|Palabras repasadas: {0}|Palavras revisadas: {0}
+290|Review · {0}|Tekrar · {0}|Repasar · {0}|Revisar · {0}
+291|Review cards · {0}|Kartları tekrarla · {0}|Repasar tarjetas · {0}|Revisar cartões · {0}
+292|Retry sending|Yeniden gönder|Reintentar envío|Tentar enviar novamente
+293|Retry mistake|Hatayı tekrarla|Reintentar error|Repetir erro
+294|Retry saving|Yeniden kaydet|Reintentar guardado|Tentar salvar novamente
+295|Retry only mistakes|Yalnızca hataları tekrarla|Repetir solo errores|Repetir apenas erros
+296|Gift already claimed|Hediye zaten alındı|Regalo ya recibido|Presente já recebido
+297|Today's gift already claimed|Bugünün hediyesi zaten alındı|Regalo de hoy ya recibido|Presente de hoje já recebido
+298|Keep your streak|Serini sürdür|Mantén tu racha|Mantenha sua sequência
+299|Support|Destek|Ayuda|Suporte
+300|Share invitation|Daveti paylaş|Compartir invitación|Compartilhar convite
+301|Share an invitation or accept a friend's link|Davet paylaş veya arkadaşının bağlantısını kabul et|Comparte una invitación o acepta el enlace de un amigo|Compartilhe um convite ou aceite o link de um amigo
+302|Hint · {0}|İpucu · {0}|Pista · {0}|Dica · {0}
+303|Confirm · no charge|Onayla · ücret yok|Confirmar · sin cobro|Confirmar · sem cobrança
+304|Confirmation|Onay|Confirmación|Confirmação
+305|Report player|Oyuncuyu bildir|Denunciar jugador|Denunciar jogador
+306|Wish your opponent luck 👋|Rakibine şans dile 👋|Deséale suerte a tu rival 👋|Deseje sorte ao rival 👋
+307|No correct answers yet|Henüz doğru yanıt yok|Aún no hay respuestas correctas|Ainda sem respostas corretas
+308|Not quite · remember the answer|Henüz değil · yanıtı hatırla|Aún no · recuerda la respuesta|Ainda não · lembre a resposta
+309|Show password|Şifreyi göster|Mostrar contraseña|Mostrar senha
+310|Show translation|Çeviriyi göster|Mostrar traducción|Mostrar tradução
+311|Purchase|Satın alma|Compra|Compra
+312|Purchase pending Apple approval. Your reward arrives after approval.|Satın alma Apple onayını bekliyor. Ödül onaydan sonra gelir.|Compra pendiente de aprobación de Apple. La recompensa llegará al aprobarse.|Compra aguardando aprovação da Apple. A recompensa chegará após aprovação.
+313|Purchase confirmed, balance updated.|Satın alma onaylandı, bakiye güncellendi.|Compra confirmada, saldo actualizado.|Compra confirmada, saldo atualizado.
+314|Apple purchases are not available yet.|Apple satın alımları henüz kullanılamıyor.|Las compras de Apple aún no están disponibles.|As compras da Apple ainda não estão disponíveis.
+315|Purchases checked. Active subscriptions restored.|Satın alımlar kontrol edildi. Etkin abonelikler geri yüklendi.|Compras verificadas. Suscripciones activas restauradas.|Compras verificadas. Assinaturas ativas restauradas.
+316|A useful habit and a daily reward|Faydalı alışkanlık ve günlük ödül|Un buen hábito y recompensa diaria|Um bom hábito e recompensa diária
+317|A rewarding habit|Ödüllü bir alışkanlık|Un hábito con recompensa|Um hábito com recompensa
+318|Privacy policy|Gizlilik politikası|Política de privacidad|Política de privacidade
+319|Get an email code and choose a new password.|E-posta kodunu al ve yeni bir şifre seç.|Recibe un código por correo y elige una contraseña nueva.|Receba um código por e-mail e escolha uma nova senha.
+320|Claim {0} gold|{0} altın al|Recibir {0} de oro|Receber {0} de ouro
+321|Get recovery code|Kurtarma kodu al|Obtener código de recuperación|Obter código de recuperação
+322|Remembered|Hatırladım|Lo recuerdo|Lembrei
+323|Got it, continue|Anladım, devam et|Entendido, continuar|Entendi, continuar
+324|Refill energy, collect gifts and boost rewards.|Enerjini doldur, hediyeler topla ve ödülleri artır.|Recarga energía, recoge regalos y mejora recompensas.|Recarregue energia, colete presentes e aumente recompensas.
+325|Try subscription · demo|Aboneliği dene · demo|Probar suscripción · demo|Testar assinatura · demo
+326|Try again|Tekrar dene|Intentar de nuevo|Tentar novamente
+327|Try a different search.|Farklı bir arama dene.|Prueba otra búsqueda.|Tente outra busca.
+328|Try the store|Mağazayı dene|Prueba la tienda|Teste a loja
+329|Try demo purchases · no charges|Demo satın alımlarını dene · ücret yok|Prueba compras demo · sin cobros|Teste compras demo · sem cobrança
+330|Try again. {0}% match|Tekrar dene. %{0} eşleşme|Inténtalo de nuevo. {0}% de coincidencia|Tente novamente. {0}% de correspondência
+331|View result|Sonucu gör|Ver resultado|Ver resultado
+332|See the path to Legend|Legend yolunu gör|Mira el camino a Legend|Veja o caminho até Legend
+333|Pull down to load rankings.|Sıralamayı yüklemek için aşağı çek.|Desliza hacia abajo para cargar la clasificación.|Puxe para baixo para carregar a classificação.
+334|Almost there|Neredeyse oldu|Casi lo tienes|Quase lá
+335|Economy rules|Ekonomi kuralları|Reglas de la economía|Regras da economia
+336|Practice|Pratik|Práctica|Prática
+337|Practice on this device|Bu cihazdaki pratik|Práctica en este dispositivo|Prática neste dispositivo
+338|Offers unavailable for now.|Teklifler şu an kullanılamıyor.|Ofertas no disponibles por ahora.|Ofertas indisponíveis no momento.
+339|Feature preview|Özellik önizlemesi|Vista previa de funciones|Prévia de recursos
+340|Invite a friend|Arkadaşını davet et|Invitar a un amigo|Convidar amigo
+341|Invites you to play · {0}|Seni oyuna davet ediyor · {0}|Te invita a jugar · {0}|Convida você para jogar · {0}
+342|Invite friends on iOS and Android, chat during duels and collect rewards. An account keeps your progress shared.|iOS ve Android arkadaşlarını davet et, düelloda sohbet et ve ödül topla. Ortak ilerleme için hesap gerekir.|Invita amigos de iOS y Android, chatea en duelos y recoge recompensas. Una cuenta comparte tu progreso.|Convide amigos de iOS e Android, converse nos duelos e colete recompensas. Uma conta compartilha seu progresso.
+343|Invitation accepted, declined or expired. Cancelling an invitation does not end a duel that has already started.|Davet kabul edildi, reddedildi veya süresi doldu. Daveti iptal etmek başlamış düelloyu bitirmez.|Invitación aceptada, rechazada o caducada. Cancelarla no termina un duelo ya iniciado.|Convite aceito, recusado ou expirado. Cancelar o convite não encerra um duelo já iniciado.
+344|Invitations and your shared friends list work across iOS and Android.|Davetler ve ortak arkadaş listesi iOS ve Android arasında çalışır.|Las invitaciones y los amigos se comparten entre iOS y Android.|Convites e amigos são compartilhados entre iOS e Android.
+345|Get ready! The timer starts after the countdown.|Hazırlan! Süre geri sayımdan sonra başlar.|¡Prepárate! El tiempo empieza tras la cuenta atrás.|Prepare-se! O tempo começa após a contagem.
+346|Reason (up to 80 characters)|Neden (en fazla 80 karakter)|Motivo (hasta 80 caracteres)|Motivo (até 80 caracteres)
+347|Check|Kontrol et|Comprobar|Verificar
+348|Test subscription expiry|Abonelik bitişini dene|Probar fin de suscripción|Testar fim da assinatura
+349|Check invitation|Daveti kontrol et|Comprobar invitación|Verificar convite
+350|Check result|Sonucu kontrol et|Comprobar resultado|Verificar resultado
+351|Check now|Şimdi kontrol et|Comprobar ahora|Verificar agora
+352|Test reaction unlocks|Tepki açmayı dene|Prueba desbloquear reacciones|Teste desbloquear reações
+353|Check your email|E-postanı kontrol et|Revisa tu correo|Confira seu e-mail
+354|Verifying purchase…|Satın alma doğrulanıyor…|Verificando compra…|Verificando compra…
+355|Checking whether the invitation was accepted to recover after a lost connection.|Bağlantı kesildiyse kurtarmak için davetin kabul edilip edilmediği kontrol ediliyor.|Comprobamos si se aceptó la invitación para recuperar una conexión perdida.|Verificamos se o convite foi aceito para recuperar uma conexão perdida.
+356|Continue learning|Öğrenmeye devam et|Seguir aprendiendo|Continuar aprendendo
+357|Continue with Apple|Apple ile devam et|Continuar con Apple|Continuar com Apple
+358|Speak|Söyle|Pronunciar|Pronunciar
+359|Say the word|Kelimeyi söyle|Pronunciar palabra|Pronunciar palavra
+360|Completed|Tamamlandı|Completado|Concluído
+361|Completed {0} of {1} lessons|{0} / {1} ders tamamlandı|Completadas {0} de {1} lecciones|Concluídas {0} de {1} lições
+362|Listen and type the phrase|Dinle ve cümleyi yaz|Escucha y escribe la frase|Ouça e escreva a frase
+363|Listen to the phrase, then say it or type what you heard.|Cümleyi dinle, sonra söyle veya duyduğunu yaz.|Escucha la frase y luego pronúnciala o escribe lo que oíste.|Ouça a frase, depois pronuncie ou escreva o que ouviu.
+364|Listen to the phrase|Cümleyi dinle|Escuchar la frase|Ouvir a frase
+365|Profile not loaded yet. Refresh and try again.|Profil henüz yüklenmedi. Yenile ve tekrar dene.|El perfil aún no se cargó. Actualiza e inténtalo de nuevo.|O perfil ainda não carregou. Atualize e tente novamente.
+366|Profile updated|Profil güncellendi|Perfil actualizado|Perfil atualizado
+367|Explore topics, listen and save words. A few minutes every day builds confidence.|Konuları öğren, dinle ve kelime kaydet. Her gün birkaç dakika güven kazandırır.|Explora temas, escucha y guarda palabras. Unos minutos diarios te dan confianza.|Explore temas, ouça e salve palavras. Alguns minutos por dia dão confiança.
+368|Read · claim reward|Okudum · ödülü al|Leído · recibir recompensa|Lido · receber recompensa
+369|DUEL RESULT|DÜELLO SONUCU|RESULTADO DEL DUELO|RESULTADO DO DUELO
+370|Review|İnceleme|Revisión|Revisão
+371|Match reviews|Düello incelemeleri|Revisión de partidas|Revisão de partidas
+372|Answer review|Yanıt incelemesi|Revisión de respuestas|Revisão de respostas
+373|Allow DuelRush notifications in iPhone settings.|iPhone ayarlarından DuelRush bildirimlerine izin ver.|Permite las notificaciones de DuelRush en los ajustes del iPhone.|Permita as notificações do DuelRush nos ajustes do iPhone.
+374|Allow microphone and speech recognition in iPhone settings.|iPhone ayarlarından mikrofon ve konuşma tanımaya izin ver.|Permite el micrófono y reconocimiento de voz en los ajustes del iPhone.|Permita o microfone e reconhecimento de fala nos ajustes do iPhone.
+375|Before|Önce|Antes|Antes
+376|English speech recognition is unavailable. You can type your answer.|İngilizce konuşma tanıma kullanılamıyor. Yanıtını yazabilirsin.|El reconocimiento de inglés no está disponible. Puedes escribir tu respuesta.|O reconhecimento de inglês está indisponível. Você pode digitar sua resposta.
+377|Grow with friends|Arkadaşlarınla geliş|Crece con amigos|Cresça com amigos
+378|Chat reactions|Sohbet tepkileri|Reacciones del chat|Reações do chat
+379|Reaction {0}|Tepki {0}|Reacción {0}|Reação {0}
+380|Reaction unlocked in the demo store.|Tepki demo mağazasında açıldı.|Reacción desbloqueada en la tienda demo.|Reação desbloqueada na loja demo.
+381|Sign up|Kaydol|Registro|Cadastro
+382|Result|Sonuç|Resultado|Resultado
+383|Result recovered from the server|Sonuç sunucudan kurtarıldı|Resultado recuperado del servidor|Resultado recuperado do servidor
+384|Result and answers|Sonuç ve yanıtlar|Resultado y respuestas|Resultado e respostas
+385|Result confirmed by the server|Sonuç sunucu tarafından onaylandı|Resultado confirmado por el servidor|Resultado confirmado pelo servidor
+386|Result saved on this device. Offline play gives no gold, XP or rating.|Sonuç cihazda saklandı. Çevrimdışı oyun altın, XP veya puan vermez.|Resultado guardado en el dispositivo. Sin conexión no se gana oro, EXP ni puntos.|Resultado salvo no dispositivo. Offline não rende ouro, EXP nem pontos.
+387|Results and answer reviews|Sonuçlar ve yanıt incelemeleri|Resultados y revisión de respuestas|Resultados e revisão de respostas
+388|Ranked duel · 1 spark|Dereceli düello · 1 kıvılcım|Duelo clasificado · 1 chispa|Duelo ranqueado · 1 faísca
+389|Ranked duels|Dereceli düellolar|Duelos clasificados|Duelos ranqueados
+390|Welcome back!|Tekrar hoş geldin!|¡Te damos la bienvenida!|Boas-vindas de volta!
+391|With difficulty|Zorlandım|Con dificultad|Com dificuldade
+392|Reset password|Şifreyi sıfırla|Restablecer contraseña|Redefinir senha
+393|Reset|Sıfırla|Restablecer|Redefinir
+394|Reset demo balance|Demo bakiyesini sıfırla|Restablecer saldo de prueba|Redefinir saldo de teste
+395|Light|Açık|Claro|Claro
+396|Custom avatar · 5000 gold|Özel avatar · 5000 altın|Avatar propio · 5000 de oro|Avatar próprio · 5000 de ouro
+397|Duel connection lost. Check your result in history.|Düello bağlantısı kesildi. Sonucunu geçmişten kontrol et.|Conexión perdida. Consulta el resultado en el historial.|Conexão perdida. Confira o resultado no histórico.
+398|Session expired. Please sign in again.|Oturum sona erdi. Yeniden giriş yap.|Sesión caducada. Inicia sesión de nuevo.|Sessão expirada. Entre novamente.
+399|Unexpected server response. Try again later.|Beklenmeyen sunucu yanıtı. Daha sonra dene.|Respuesta inesperada del servidor. Inténtalo más tarde.|Resposta inesperada do servidor. Tente mais tarde.
+400|The server has not confirmed delivery. Your purchase will be checked again.|Sunucu teslimatı onaylamadı. Satın alımın tekrar kontrol edilecek.|El servidor no confirmó la entrega. Se volverá a comprobar la compra.|O servidor não confirmou a entrega. A compra será verificada novamente.
+401|Server rejected the connection. Please sign in again.|Sunucu bağlantıyı reddetti. Yeniden giriş yap.|El servidor rechazó la conexión. Inicia sesión de nuevo.|O servidor recusou a conexão. Entre novamente.
+402|Streak|Seri|Racha|Sequência
+403|Duel streak: {0}|Düello serisi: {0}|Racha de duelos: {0}|Sequência de duelos: {0}
+404|Streak protected until {0}|Seri {0} tarihine kadar korunuyor|Racha protegida hasta {0}|Sequência protegida até {0}
+405|Practice streak: {0}|Pratik serisi: {0}|Racha de práctica: {0}|Sequência de prática: {0}
+406|Speed|Hız|Velocidad|Velocidade
+407|Hide password|Şifreyi gizle|Ocultar contraseña|Ocultar senha
+408|Next spark in|Sonraki kıvılcım|Próxima chispa en|Próxima faísca em
+409|Next phrase|Sonraki cümle|Siguiente frase|Próxima frase
+410|Words that stay with you|Seninle kalan kelimeler|Palabras que se quedan contigo|Palavras que ficam com você
+411|Vocabulary and spaced repetition|Sözlük ve aralıklı tekrar|Vocabulario y repetición espaciada|Vocabulário e repetição espaçada
+412|Word or translation|Kelime veya çeviri|Palabra o traducción|Palavra ou tradução
+413|Word not found|Kelime bulunamadı|Palabra no encontrada|Palavra não encontrada
+414|Hard|Zor|Difícil|Difícil
+415|Friend duel difficulty|Arkadaş düellosu zorluğu|Dificultad del duelo con amigo|Dificuldade do duelo com amigo
+416|Listen and remember|Dinle ve hatırla|Escucha y recuerda|Ouça e lembre
+417|Listen and repeat|Dinle ve tekrarla|Escucha y repite|Ouça e repita
+418|Finish your current exercise, search or friend challenge first.|Önce mevcut alıştırmayı, aramayı veya arkadaş davetini bitir.|Termina primero el ejercicio, búsqueda o reto actual.|Termine primeiro o exercício, busca ou desafio atual.
+419|Daily tip|Günün ipucu|Consejo del día|Dica do dia
+420|Today's tip already read|Bugünün ipucu zaten okundu|Consejo de hoy ya leído|Dica de hoje já lida
+421|Create an account and grow with every duel.|Hesap oluştur ve her düelloda geliş.|Crea una cuenta y mejora con cada duelo.|Crie uma conta e evolua a cada duelo.
+422|Create my link|Bağlantımı oluştur|Crear mi enlace|Criar meu link
+423|Message|Mesaj|Mensaje|Mensagem
+424|Opponent playing|Rakip oynuyor|Rival jugando|Rival jogando
+425|Opponent ready|Rakip hazır|Rival listo|Rival pronto
+426|Your opponent is still playing|Rakibin hâlâ oynuyor|Tu rival sigue jugando|Seu rival ainda está jogando
+427|No opponent found yet.|Henüz rakip bulunamadı.|Aún no se encontró rival.|Nenhum rival encontrado ainda.
+428|Opponent's|Rakibin|Del rival|Do rival
+429|Keep your streak 🔥|Serini koru 🔥|Mantén tu racha 🔥|Mantenha sua sequência 🔥
+430|Save|Kaydet|Guardar|Salvar
+431|Save password|Şifreyi kaydet|Guardar contraseña|Salvar senha
+432|Save word|Kelimeyi kaydet|Guardar palabra|Salvar palavra
+433|Saving avatar…|Avatar kaydediliyor…|Guardando avatar…|Salvando avatar…
+434|Saving review…|Tekrar kaydediliyor…|Guardando repaso…|Salvando revisão…
+435|Saving result…|Sonuç kaydediliyor…|Guardando resultado…|Salvando resultado…
+436|Save new words and we'll show you when to review.|Yeni kelimeleri kaydet, ne zaman tekrarlayacağını gösterelim.|Guarda palabras y te mostraremos cuándo repasarlas.|Salve palavras e mostraremos quando revisar.
+437|Thank you. Your report was sent to a moderator.|Teşekkürler. Bildirimin moderatöre gönderildi.|Gracias. Tu denuncia se envió al moderador.|Obrigado. Sua denúncia foi enviada ao moderador.
+438|Test your English in online duels. Earn XP and unlock new leagues.|İngilizceni çevrimiçi düellolarda dene. XP kazan ve yeni ligler aç.|Pon a prueba tu inglés en duelos. Gana EXP y desbloquea ligas.|Teste seu inglês nos duelos online. Ganhe EXP e desbloqueie ligas.
+439|Medium|Orta|Medio|Médio
+440|Score recovered from history. Balance refreshed from the server; exact rewards for this duel are unavailable.|Skor geçmişten kurtarıldı. Bakiye sunucudan yenilendi; bu düellonun ayrıntılı ödülleri yok.|Puntuación recuperada del historial. Saldo actualizado; no hay desglose de recompensas para este duelo.|Placar recuperado do histórico. Saldo atualizado; não há detalhes de recompensas para este duelo.
+441|YOUR LEAGUE|SENİN LİGİN|TU LIGA|SUA LIGA
+442|BOT PRACTICE|BOTLA PRATİK|PRÁCTICA CON BOT|PRÁTICA COM BOT
+443|The duel timer keeps running while chat is open.|Sohbet açıkken düello süresi işlemeye devam eder.|El tiempo del duelo sigue corriendo con el chat abierto.|O tempo do duelo continua com o chat aberto.
+444|Haptic feedback|Dokunsal geri bildirim|Respuesta háptica|Resposta tátil
+445|Yours|Senin|Tus respuestas|Suas respostas
+446|Your friends|Arkadaşların|Tus amigos|Seus amigos
+447|Your rewards|Ödüllerin|Tus recompensas|Suas recompensas
+448|Your answers|Yanıtların|Tus respuestas|Suas respostas
+449|Your answers were accepted|Yanıtların kabul edildi|Tus respuestas fueron aceptadas|Suas respostas foram aceitas
+450|Your wins deserve rewards|Zaferlerin ödülü hak ediyor|Tus victorias merecen premios|Suas vitórias merecem prêmios
+451|Your English|İngilizcen|Tu inglés|Seu inglês
+452|Your English. Your friends. Your wins.|İngilizcen. Arkadaşların. Zaferlerin.|Tu inglés. Tus amigos. Tus victorias.|Seu inglês. Seus amigos. Suas vitórias.
+453|Your answer|Yanıtın|Tu respuesta|Sua resposta
+454|Your learning path|Öğrenme yolun|Tu ruta de aprendizaje|Seu caminho de aprendizado
+455|Your vocabulary|Sözlüğün|Tu vocabulario|Seu vocabulário
+456|Your level|Seviyen|Tu nivel|Seu nível
+457|Your move. Your victory.|Senin hamlen. Senin zaferin.|Tu turno. Tu victoria.|Sua vez. Sua vitória.
+458|Your winning history|Zafer geçmişin|Tu historial de victorias|Seu histórico de vitórias
+459|Your league|Ligin|Tu liga|Sua liga
+460|Your practice|Pratiğin|Tu práctica|Sua prática
+461|Your first word|İlk kelimen|Tu primera palabra|Sua primeira palavra
+462|Your sentence|Cümlen|Tu frase|Sua frase
+463|Already invited?|Zaten davet edildin mi?|¿Ya te invitaron?|Já recebeu um convite?
+464|The current question will not count.|Mevcut soru sayılmayacak.|La pregunta actual no contará.|A pergunta atual não será contada.
+465|Topics and lessons|Konular ve dersler|Temas y lecciones|Temas e lições
+466|Test purchase|Deneme satın alımı|Compra de prueba|Compra de teste
+467|Test purchase · no payment|Deneme satın alımı · ödeme yok|Compra de prueba · sin pago|Compra de teste · sem pagamento
+468|Test purchases restored from this device.|Deneme satın alımları bu cihazdan geri yüklendi.|Compras de prueba restauradas desde este dispositivo.|Compras de teste restauradas deste dispositivo.
+469|Test store|Deneme mağazası|Tienda de prueba|Loja de teste
+470|Test store · no payment|Deneme mağazası · ödeme yok|Tienda de prueba sin pago|Loja de teste sem pagamento
+471|Practice complete|Pratik tamamlandı|Práctica completada|Prática concluída
+472|Practice with a virtual opponent offline|Çevrimdışı sanal rakiple pratik yap|Practica sin conexión con un rival virtual|Pratique offline com um rival virtual
+473|You|Sen|Tú|Você
+474|You're #{0}|Sıran #{0}|Tu puesto: #{0}|Sua posição: #{0}
+475|You're in the top league!|En yüksek ligdesin!|¡Estás en la liga más alta!|Você está na liga mais alta!
+476|You sent a friend request|Arkadaşlık isteği gönderdin|Enviaste una solicitud de amistad|Você enviou uma solicitação de amizade
+477|You finished!|Bitirdin!|¡Terminaste!|Você terminou!
+478|Dark|Koyu|Oscuro|Escuro
+479|DELETE|SİL|ELIMINAR|EXCLUIR
+480|Remove|Kaldır|Quitar|Remover
+481|Deleting your DuelRush account does not cancel your Apple subscription. Cancel it separately if you no longer need it.|DuelRush hesabını silmek Apple aboneliğini iptal etmez. Gerek yoksa ayrıca iptal et.|Eliminar DuelRush no cancela la suscripción de Apple. Cancélala por separado si ya no la necesitas.|Excluir DuelRush não cancela a assinatura da Apple. Cancele separadamente se não precisar mais.
+482|This deletes your shared DuelRush account, including Android progress. It cannot be restored.|Bu işlem Android ilerlemesi dahil ortak DuelRush hesabını siler. Geri alınamaz.|Se eliminará tu cuenta compartida, incluido el progreso en Android. No se puede recuperar.|Sua conta compartilhada será excluída, incluindo o progresso no Android. Não pode ser recuperada.
+483|Delete account permanently?|Hesap kalıcı olarak silinsin mi?|¿Eliminar cuenta para siempre?|Excluir conta permanentemente?
+484|Delete permanently|Kalıcı olarak sil|Eliminar para siempre|Excluir permanentemente
+485|Delete word|Kelimeyi sil|Eliminar palabra|Excluir palavra
+486|Already friends|Zaten arkadaşsınız|Ya son amigos|Já são amigos
+487|Already in sentence|Zaten cümlede|Ya está en la frase|Já está na frase
+488|Manage Apple subscription|Apple aboneliğini yönet|Gestionar suscripción de Apple|Gerenciar assinatura da Apple
+489|Level {0}|Seviye {0}|Nivel {0}|Nível {0}
+490|Level {0} · {1}|Seviye {0} · {1}|Nivel {0} · {1}|Nível {0} · {1}
+491|Level and energy capacity|Seviye ve enerji kapasitesi|Nivel y capacidad de energía|Nível e capacidade de energia
+492|Level and energy|Seviye ve enerji|Nivel y energía|Nível e energia
+493|Lesson already completed|Ders zaten tamamlandı|Lección ya completada|Lição já concluída
+494|Lessons, practice and smart reviews.|Dersler, pratik ve akıllı tekrar.|Lecciones, práctica y repaso inteligente.|Lições, prática e revisão inteligente.
+495|Boosts|Güçlendirmeler|Potenciadores|Bônus
+496|Boosted duels remaining: {0}|Kalan güçlendirilmiş düello: {0}|Duelos potenciados restantes: {0}|Duelos com bônus restantes: {0}
+497|Reward boost applied|Ödül güçlendirici uygulandı|Potenciador aplicado|Bônus de recompensa aplicado
+498|Terms|Koşullar|Condiciones|Termos
+499|A good game starts with respect|İyi oyun saygıyla başlar|Un buen juego empieza con respeto|Um bom jogo começa com respeito
+500|Want to be friends|Arkadaş olmak isteyenler|Quieren ser amigos|Querem ser amigos
+501|Duel chat|Düello sohbeti|Chat del duelo|Chat do duelo
+502|Chat with this player is unavailable.|Bu oyuncuyla sohbet kullanılamıyor.|Chat con este jugador no disponible.|Chat com este jogador indisponível.
+503|Chat, {0} new messages|Sohbet, {0} yeni mesaj|Chat, {0} mensajes nuevos|Chat, {0} novas mensagens
+504|What to improve|Geliştirilecekler|Qué mejorar|O que melhorar
+505|What did you hear?|Ne duydun?|¿Qué escuchaste?|O que você ouviu?
+506|Whose answers|Kimin yanıtları|De quién son las respuestas|De quem são as respostas
+507|Step {0} of {1}|Adım {0} / {1}|Paso {0} de {1}|Passo {0} de {1}
+508|DuelRush economy|DuelRush ekonomisi|Economía de DuelRush|Economia do DuelRush
+509|Email saved|E-posta kaydedildi|Correo guardado|E-mail salvo
+510|Only ranked duels spend energy. Learning and friend challenges are free.|Yalnızca dereceli düellolar enerji harcar. Öğrenme ve arkadaş davetleri ücretsizdir.|Solo los duelos clasificados gastan energía. Aprender y retar amigos es gratis.|Só duelos ranqueados gastam energia. Aprender e desafiar amigos é grátis.
+511|This purchase belongs to another DuelRush account. Sign in to that account to restore it.|Bu satın alım başka bir DuelRush hesabına ait. Geri yüklemek için o hesaba giriş yap.|Esta compra pertenece a otra cuenta de DuelRush. Entra en ella para restaurarla.|Esta compra pertence a outra conta DuelRush. Entre nela para restaurar.
+512|Virtual opponent. Messages stay on this device; bot reactions are generated automatically.|Sanal rakip. Mesajlar cihazda kalır; bot tepkileri otomatik oluşturulur.|Rival virtual. Los mensajes quedan en el dispositivo; las reacciones del bot son automáticas.|Rival virtual. Mensagens ficam no dispositivo; reações do bot são automáticas.
+513|This is a separate test balance. Real money, account gold and Android progress are unchanged.|Bu ayrı bir deneme bakiyesidir. Gerçek para, hesap altını ve Android ilerlemesi değişmez.|Este saldo es de prueba. No cambia tu dinero real, oro ni progreso en Android.|Este saldo é de teste. Não altera dinheiro real, ouro nem progresso no Android.
+514|You're learning English. You can change the interface language at any time.|İngilizce öğreniyorsun. Arayüz dilini istediğin zaman değiştirebilirsin.|Estás aprendiendo inglés. Puedes cambiar el idioma de la interfaz cuando quieras.|Você está aprendendo inglês. Pode mudar o idioma da interface a qualquer momento.
+515|of {0}|/ {0}|de {0}|de {0}

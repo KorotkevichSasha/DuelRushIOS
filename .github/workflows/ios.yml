@@ -1,0 +1,25 @@
+name: iOS verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Resource and translation checks
+        run: |
+          python3 scripts/verify-resources.py
+          python3 scripts/verify-localization.py
+      - name: Core tests and unsigned iOS builds
+        run: bash scripts/verify-macos.sh

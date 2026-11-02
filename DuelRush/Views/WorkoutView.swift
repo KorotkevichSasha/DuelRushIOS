@@ -2,6 +2,7 @@ import Combine
 import SwiftUI
 
 struct WorkoutView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     @ObservedObject var workout: Workout
     @Environment(\.scenePhase) private var scenePhase
@@ -15,6 +16,7 @@ struct WorkoutView: View {
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
+        let _ = interfaceLanguage
         NavigationStack {
             workoutPage
         }.interactiveDismissDisabled()
@@ -81,7 +83,7 @@ struct WorkoutView: View {
                 let questionIndex = workout.engine.index
                 ProgressView(value: Double(workout.engine.index), total: Double(workout.engine.questions.count)).tint(RushTheme.accent)
                 HStack {
-                    Text("Вопрос \(workout.engine.index + 1) из \(workout.engine.questions.count)")
+                    Text(L10n.text("Вопрос \(workout.engine.index + 1) из \(workout.engine.questions.count)"))
                     Spacer()
                     if let deadline = workout.deadline {
                         Text(deadline, style: .timer).monospacedDigit().foregroundStyle(.orange)
@@ -90,7 +92,7 @@ struct WorkoutView: View {
                 if workout.mode.isDuel { DuelOpponentStatus(workout: workout) }
                 RushCard {
                     VStack(alignment: .leading, spacing: 24) {
-                        Text(question.type == "AUDIO_RECOGNITION" ? "Прослушайте и напишите фразу" : QuestionPresentation.prompt(question).text).font(.title2.bold())
+                        Text(question.type == "AUDIO_RECOGNITION" ? L10n.text("Прослушайте и напишите фразу") : QuestionPresentation.prompt(question).text).font(.title2.bold())
                         WorkoutAnswerInput(question: question, answer: Binding(
                             get: { answer },
                             set: { value in
@@ -114,7 +116,7 @@ struct WorkoutView: View {
     }
     .background(RushTheme.background).navigationTitle(workout.title).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarLeading) {
-            Button("Закрыть") { requestClose() }.disabled(workout.submitting || state.busy)
+            Button(L10n.text("Закрыть")) { requestClose() }.disabled(workout.submitting || state.busy)
         }
             if workout.mode.isCompetitive {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -122,22 +124,25 @@ struct WorkoutView: View {
                 }
             }
         }
-        .alert(workout.mode.isDuel && !workout.submitted && workout.result == nil ? "Выход засчитается как поражение" : "Закрыть упражнение?", isPresented: $confirmExit) {
-            Button("Остаться", role: .cancel) {}
-            Button("Выйти", role: .destructive) { state.perform { try await state.closeWorkout() } }
+        .alert(workout.mode.isDuel && !workout.submitted && workout.result == nil ? L10n.text("Выход засчитается как поражение") : L10n.text("Закрыть упражнение?"), isPresented: $confirmExit) {
+            Button(L10n.text("Остаться"), role: .cancel) {}
+            Button(L10n.text("Выйти"), role: .destructive) { state.perform { try await state.closeWorkout() } }
         } message: {
-            Text(workout.mode.isDuel && !workout.submitted && workout.result == nil ? "Незавершённая дуэль будет проиграна." : "Текущий вопрос не будет засчитан.")
+            Text(workout.mode.isDuel && !workout.submitted && workout.result == nil ? L10n.text("Незавершённая дуэль будет проиграна.") : L10n.text("Текущий вопрос не будет засчитан."))
         }
     }
 
     private var preparation: some View {
         VStack(spacing: 28) {
-            Text("ГОТОВЫ К ДУЭЛИ?").font(.caption.bold()).tracking(3).foregroundStyle(RushTheme.teal)
+            Text(L10n.text("ГОТОВЫ К ДУЭЛИ?")).font(.caption.bold()).tracking(3).foregroundStyle(RushTheme.teal)
             Text("\(countdown)").font(.system(size: 110, weight: .heavy, design: .rounded))
                 .foregroundStyle(RushTheme.accent).contentTransition(.numericText())
                 .frame(width: 190, height: 190).background(RushTheme.accent.opacity(0.08), in: Circle())
-            Text(workout.opponent(ownID: state.profile?.id)?.username ?? "Соперник готов").font(.title2.bold())
-            Text("Приготовься! Таймер начнётся после отсчёта.").foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Text(workout.opponent(ownID: state.profile?.id)?.username ?? L10n.text("Соперник готов")).font(.title2.bold())
+            if workout.opponent(ownID: state.profile?.id)?.virtualPlayer == true {
+                Label(L10n.text("Бот"), systemImage: "desktopcomputer").foregroundStyle(RushTheme.teal)
+            }
+            Text(L10n.text("Приготовься! Таймер начнётся после отсчёта.")).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }.frame(maxWidth: .infinity).padding(.vertical, 50)
     }
 
@@ -153,13 +158,13 @@ struct WorkoutView: View {
     private func answerFeedback(_ question: Question) -> some View {
         let correct = workout.engine.lastCorrect
         return VStack(alignment: .leading, spacing: 10) {
-            Label(correct ? "Верно! Отличная работа" : "Пока неверно — запомни ответ",
+            Label(correct ? L10n.text("Верно! Отличная работа") : L10n.text("Пока неверно — запомни ответ"),
                   systemImage: correct ? "checkmark.circle.fill" : "xmark.circle.fill")
                 .font(.headline)
             if !correct {
                 Text(question.correctAnswers.first ?? "").font(.title3.bold())
             }
-            Text("Нажми кнопку ниже, когда будешь готов продолжить.")
+            Text(L10n.text("Нажми кнопку ниже, когда будешь готов продолжить."))
                 .font(.footnote).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity, alignment: .leading).padding(16)
             .foregroundStyle(correct ? Color.green : Color.red)
@@ -172,42 +177,42 @@ struct WorkoutView: View {
         VStack(spacing: 22) {
             practiceSummary
             if let result = workout.result {
-                Text(result.winner == "Draw" ? "Ничья" : result.winner == state.profile?.username ? "Победа!" : "В этот раз победил соперник").font(.title2.bold())
+                Text(result.winner == "Draw" ? L10n.text("Ничья") : result.winner == state.profile?.username ? L10n.text("Победа!") : L10n.text("В этот раз победил соперник")).font(.title2.bold())
                 Text("\(result.player1Score) : \(result.player2Score)").font(.title)
-                Text("+\(result.goldAwarded) золота · \(result.ratingDelta >= 0 ? "+" : "")\(result.ratingDelta) рейтинга · +\(result.experienceAwarded) опыта")
+                Text(L10n.text("+\(result.goldAwarded) золота · \(result.ratingDelta >= 0 ? "+" : "")\(result.ratingDelta) рейтинга · +\(result.experienceAwarded) опыта"))
                     .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
             if let historical = workout.historyResult, workout.result == nil {
                 Text("\(historical.player1.username) \(historical.player1Score) : \(historical.player2Score) \(historical.player2.username)").font(.title3.bold())
-                Text("Результат подтверждён сервером").font(.caption).foregroundStyle(.secondary)
+                Text(L10n.text("Результат подтверждён сервером")).font(.caption).foregroundStyle(.secondary)
             }
             if let opponent = workout.offlineOpponent {
                 let elapsed = max(0, Int((workout.finishedAt ?? Date()).timeIntervalSince(workout.started) * 1000))
                 Text(OfflineDuelRules.outcome(yourScore: workout.engine.correctCount, yourTime: elapsed, opponent: opponent)).font(.title2.bold())
-                Text("Вы \(workout.engine.correctCount) : \(opponent.score) \(opponent.name)").font(.title3)
-                Text("Офлайн-дуэль сохраняется на устройстве. Рейтинг и золото не начисляются.").font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                Text(L10n.text("Вы \(workout.engine.correctCount) : \(opponent.score) \(opponent.name)")).font(.title3)
+                Text(L10n.text("Офлайн-дуэль сохраняется на устройстве. Рейтинг и золото не начисляются.")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
-            if workout.submitting { ProgressView("Сохраняем результат…") }
+            if workout.submitting { ProgressView(L10n.text("Сохраняем результат…")) }
             if let error = workout.submissionError {
                 Text(error).foregroundStyle(RushTheme.accent).multilineTextAlignment(.center)
-                Button("Повторить сохранение") { Task { await state.submitWorkout(workout) } }.buttonStyle(RushButtonStyle())
+                Button(L10n.text("Повторить сохранение")) { Task { await state.submitWorkout(workout) } }.buttonStyle(RushButtonStyle())
             }
             if !missedAnswers.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Что поправить")
+                    Text(L10n.text("Что поправить"))
                         .font(.system(.title3, design: .rounded, weight: .bold))
                     ForEach(missedAnswers) { item in missedCard(item) }
                 }
             }
             if !lessonMisses.isEmpty {
-                Button(lessonMisses.count == 1 ? "Повторить ошибку" : "Повторить только ошибки") { retryMissed() }
+                Button(lessonMisses.count == 1 ? L10n.text("Повторить ошибку") : L10n.text("Повторить только ошибки")) { retryMissed() }
                     .buttonStyle(RushButtonStyle())
                     .disabled(workout.submitting || state.busy)
             }
             if lessonMisses.isEmpty {
-                Button("Готово") { requestClose() }.buttonStyle(RushButtonStyle()).disabled(workout.submitting || state.busy)
+                Button(L10n.text("Готово")) { requestClose() }.buttonStyle(RushButtonStyle()).disabled(workout.submitting || state.busy)
             } else {
-                Button { requestClose() } label: { Text("Готово").frame(maxWidth: .infinity) }
+                Button { requestClose() } label: { Text(L10n.text("Готово")).frame(maxWidth: .infinity) }
                     .buttonStyle(SoftButtonStyle()).disabled(workout.submitting || state.busy)
             }
         }
@@ -215,7 +220,7 @@ struct WorkoutView: View {
 
     @ViewBuilder private var checkButtonBar: some View {
         if workout.engine.current != nil, !workout.engine.finished, countdown == 0 {
-            Button(workout.engine.checked ? (workout.engine.index + 1 == workout.engine.questions.count ? "Посмотреть результат" : "Следующий вопрос") : "Проверить ответ") {
+            Button(workout.engine.checked ? (workout.engine.index + 1 == workout.engine.questions.count ? L10n.text("Посмотреть результат") : L10n.text("Следующий вопрос")) : L10n.text("Проверить ответ")) {
                 handleCheck()
             }
             .buttonStyle(RushButtonStyle())
@@ -283,12 +288,12 @@ struct WorkoutView: View {
                     .rotationEffect(.degrees(-90))
                 VStack(spacing: 2) {
                     Text("\(correct)").font(.system(size: 40, weight: .heavy, design: .rounded)).monospacedDigit()
-                    Text("из \(total)").font(.caption.bold()).foregroundStyle(.secondary)
+                    Text(L10n.text("из \(total)")).font(.caption.bold()).foregroundStyle(.secondary)
                 }
             }
             .frame(width: 148, height: 148)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Верных ответов: \(correct) из \(total)")
+            .accessibilityLabel(L10n.text("Верных ответов: \(correct) из \(total)"))
             Text(title).font(.system(.title, design: .rounded, weight: .heavy)).multilineTextAlignment(.center)
             if let reward = workout.reward {
                 Text(reward)
@@ -335,14 +340,14 @@ struct WorkoutView: View {
                     .font(.system(.body, design: .rounded, weight: .semibold))
                     .fixedSize(horizontal: false, vertical: true)
                 if let hint = item.hint, !hint.isEmpty {
-                    Text("Подсказка · \(hint)")
+                    Text(L10n.text("Подсказка · \(hint)"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 VStack(spacing: 8) {
-                    answerLine("Ваш ответ", item.submitted.isEmpty ? "—" : item.submitted, RushTheme.accent)
-                    answerLine("Верно", item.correct.isEmpty ? "—" : item.correct, RushTheme.teal)
+                    answerLine(L10n.text("Ваш ответ"), item.submitted.isEmpty ? "—" : item.submitted, RushTheme.accent)
+                    answerLine(L10n.text("Верно"), item.correct.isEmpty ? "—" : item.correct, RushTheme.teal)
                 }
             }
         }
@@ -367,10 +372,10 @@ struct WorkoutView: View {
     }
 
     private func summaryTitle(correct: Int, total: Int, perfect: Bool) -> String {
-        if perfect { return "Всё верно" }
-        if correct == 0 { return "Пока без верных ответов" }
-        if total > 0, correct * 5 >= total * 4 { return "Почти получилось" }
-        return "Есть что повторить"
+        if perfect { return L10n.text("Всё верно") }
+        if correct == 0 { return L10n.text("Пока без верных ответов") }
+        if total > 0, correct * 5 >= total * 4 { return L10n.text("Почти получилось") }
+        return L10n.text("Есть что повторить")
     }
 
     private func requestClose() {

@@ -1,23 +1,29 @@
 import SwiftUI
 
 struct ArenaView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     @State private var difficulty = "MEDIUM"
     @State private var stats: DuelStats?
     var body: some View {
+        let _ = interfaceLanguage
         ScrollView {
             VStack(spacing: 20) {
                 ResumeWorkoutCard()
-                HeroCard(eyebrow: "Дуэль онлайн", title: "Твой ход. Твоя победа.", detail: "Сразись в английском с реальным соперником. Получай опыт и открывай новые лиги.", image: "arena")
+                HeroCard(eyebrow: L10n.text("Дуэль онлайн"), title: L10n.text("Твой ход. Твоя победа."), detail: L10n.text("Сразись в английском с реальным соперником. Получай опыт и открывай новые лиги."), image: "arena")
                 BalanceBar()
                 DifficultyPicker(difficulty: $difficulty).disabled(state.searching)
+                Label(L10n.text("Ожидание: примерно \(MatchmakingTiming.fallbackSeconds(state.matchmakingEstimates[difficulty]?.botFallbackSeconds)) с"), systemImage: "clock")
+                    .font(.subheadline.bold()).foregroundStyle(.secondary)
+                Text(L10n.text("Если игроков нет, автоматически начнётся дуэль с ботом."))
+                    .font(.caption).foregroundStyle(.secondary)
                 if state.acceptingFriendChallenge != nil {
                     RushCard {
                         VStack(alignment: .leading, spacing: 12) {
-                            ProgressView("Восстанавливаем дуэль с другом…")
-                            Text("Проверяем, принято ли приглашение. Это защищает от потери дуэли при обрыве связи.")
+                            ProgressView(L10n.text("Восстанавливаем дуэль с другом…"))
+                            Text(L10n.text("Проверяем, принято ли приглашение. Это защищает от потери дуэли при обрыве связи."))
                                 .font(.footnote).foregroundStyle(.secondary)
-                            Button("Проверить сейчас") { Task { await state.refreshSocial() } }.buttonStyle(SoftButtonStyle())
+                            Button(L10n.text("Проверить сейчас")) { Task { await state.refreshSocial() } }.buttonStyle(SoftButtonStyle())
                         }
                     }
                 }
@@ -26,15 +32,15 @@ struct ArenaView: View {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack {
                                 JewelIcon(symbol: "paperplane.fill", color: RushTheme.teal, size: 40)
-                                Text("Вызов другу отправлен").font(.headline)
+                                Text(L10n.text("Вызов другу отправлен")).font(.headline)
                                 Spacer()
                                 Button { state.perform { try await state.cancelFriendChallenge() } } label: {
                                     Image(systemName: "xmark").font(.headline).padding(12)
                                 }.buttonStyle(SoftButtonStyle(color: RushTheme.accent)).disabled(state.busy)
-                                    .accessibilityLabel("Отменить вызов другу")
+                                    .accessibilityLabel(L10n.text("Отменить вызов другу"))
                             }
                             if let expiry = parseDate(challenge.expiresAt) {
-                                Text("Ожидаем ответ до \(expiry.formatted(date: .omitted, time: .shortened))").font(.footnote).foregroundStyle(.secondary)
+                                Text(L10n.text("Ожидаем ответ до \(expiry.formatted(date: .omitted, time: .shortened))")).font(.footnote).foregroundStyle(.secondary)
                             }
                         }
                     }
@@ -42,9 +48,15 @@ struct ArenaView: View {
                 if state.searching {
                     RushCard {
                         VStack(spacing: 16) {
-                            ProgressView("Ищем соперника…")
-                            Text("Оставайтесь на этом экране. Как только соперник найдётся, начнётся дуэль.").font(.footnote).foregroundStyle(.secondary)
-                            Button("Отменить поиск") { state.cancelSearch() }.buttonStyle(SoftButtonStyle())
+                            ProgressView(state.startingFallback ? L10n.text("Готовим дуэль…") : L10n.text("Ищем соперника…"))
+                            TimelineView(.periodic(from: .now, by: 0.2)) { context in
+                                if let deadline = state.searchDeadline {
+                                    Text(L10n.text("До дуэли: \(DuelPreparation.remaining(until: deadline, now: context.date)) с"))
+                                        .font(.system(.title, design: .rounded, weight: .bold)).monospacedDigit()
+                                }
+                            }
+                            Text(L10n.text("Оставайтесь на этом экране. Как только соперник найдётся, начнётся дуэль.")).font(.footnote).foregroundStyle(.secondary)
+                            Button(L10n.text("Отменить поиск")) { state.cancelSearch() }.buttonStyle(SoftButtonStyle()).disabled(state.startingFallback)
                         }.frame(maxWidth: .infinity)
                     }
                 } else {
@@ -54,8 +66,8 @@ struct ArenaView: View {
                         HStack(spacing: 16) {
                             JewelIcon(symbol: "bolt.shield.fill", color: .orange, size: 48)
                             VStack(alignment: .leading, spacing: 5) {
-                                Text("Найти соперника").font(.headline)
-                                Text("Рейтинговая дуэль · 1 искра").font(.caption)
+                                Text(L10n.text("Найти соперника")).font(.headline)
+                                Text(L10n.text("Рейтинговая дуэль · 1 искра")).font(.caption)
                             }
                             Spacer()
                             Image(systemName: "arrow.right")
@@ -63,32 +75,33 @@ struct ArenaView: View {
                     }.buttonStyle(RushButtonStyle())
                         .disabled(state.busy || state.hasActiveInvitation || state.savedWorkout != nil || (state.economy?.rushCharges == 0 && state.economy?.unlimitedEnergy != true))
                     Button { state.perform { try await state.startPractice(difficulty: difficulty, offline: true) } } label: {
-                        FeatureTile(title: "Офлайн-дуэль", detail: "Тренируйся с виртуальным соперником без интернета", symbol: "wifi.slash", color: .purple)
+                        FeatureTile(title: L10n.text("Офлайн-дуэль"), detail: L10n.text("Тренируйся с виртуальным соперником без интернета"), symbol: "wifi.slash", color: .purple)
                     }.buttonStyle(.plain).disabled(state.busy)
                     Button { state.perform { try await state.startComputerDuel(difficulty: difficulty) } } label: {
-                        FeatureTile(title: "Онлайн-тренировка с ботом", detail: "Опыт, серия и результат на общем сервере", symbol: "desktopcomputer", color: RushTheme.teal)
+                        FeatureTile(title: L10n.text("Онлайн-тренировка с ботом"), detail: L10n.text("Опыт, серия и результат на общем сервере"), symbol: "desktopcomputer", color: RushTheme.teal)
                     }.buttonStyle(.plain).disabled(state.busy || state.hasActiveInvitation || state.savedWorkout != nil)
                 }
                 if let stats {
                     RushCard {
                         HStack {
-                            stat("Дуэлей", value: "\(stats.total)")
+                            stat(L10n.text("Дуэлей"), value: "\(stats.total)")
                             Spacer()
-                            stat("Побед", value: "\(stats.wins)")
+                            stat(L10n.text("Побед"), value: "\(stats.wins)")
                             Spacer()
-                            stat("Винрейт", value: "\(stats.winRate)%")
+                            stat(L10n.text("Винрейт"), value: "\(stats.winRate)%")
                         }
                     }
                 }
                 HStack(alignment: .top, spacing: 12) {
-                    arenaLink("Друзья", detail: "Вызови на дуэль", symbol: "person.2.fill", color: RushTheme.teal) { FriendsView() }
-                    arenaLink("История", detail: "Разбор игр", symbol: "clock.arrow.circlepath", color: .purple) { HistoryView() }
+                    arenaLink(L10n.text("Друзья"), detail: L10n.text("Вызови на дуэль"), symbol: "person.2.fill", color: RushTheme.teal) { FriendsView() }
+                    arenaLink(L10n.text("История"), detail: L10n.text("Разбор игр"), symbol: "clock.arrow.circlepath", color: .purple) { HistoryView() }
                 }
                 NavigationLink { LocalHistoryView() } label: {
-                    FeatureTile(title: "Твоя практика", detail: "Завершённые упражнения на устройстве", symbol: "checkmark.seal.fill", color: RushTheme.gold)
+                    FeatureTile(title: L10n.text("Твоя практика"), detail: L10n.text("Завершённые упражнения на устройстве"), symbol: "checkmark.seal.fill", color: RushTheme.gold)
                 }.buttonStyle(.plain)
             }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle("Дуэли")
+        }.background(RushTheme.background).navigationTitle(L10n.text("Дуэли"))
+            .task(id: difficulty) { await state.loadMatchmakingEstimate(difficulty: difficulty) }
             .task { await load() }.refreshable { await load() }
     }
     private func arenaLink<Destination: View>(_ title: String, detail: String, symbol: String, color: Color, @ViewBuilder destination: () -> Destination) -> some View {
@@ -113,26 +126,28 @@ struct ArenaView: View {
 }
 
 struct LocalHistoryView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     var body: some View {
+        let _ = interfaceLanguage
         List {
             ForEach(state.localHistory) { result in
                 NavigationLink {
                     List {
-                        Section("Результат") {
+                        Section(L10n.text("Результат")) {
                             Text("\(result.correctCount) / \(result.questionCount)")
                             if let opponent = result.opponent {
                                 Text(OfflineDuelRules.outcome(yourScore: result.correctCount, yourTime: result.timeSpent, opponent: opponent))
                                 Text("\(opponent.name): \(opponent.score)")
                             }
                         }
-                        Section("Разбор") {
+                        Section(L10n.text("Разбор")) {
                             ForEach(Array(result.questions.enumerated()), id: \.offset) { index, question in
                                 let submitted = result.answers.indices.contains(index) ? result.answers[index].submittedAnswer : ""
                                 VStack(alignment: .leading, spacing: 8) {
-                                    Text(question.questionText).font(.headline)
-                                    Text("Ваш ответ: \(submitted.isEmpty ? "—" : submitted)")
-                                    Text("Верно: \(question.correctAnswers.first ?? "")").foregroundStyle(.secondary)
+                                    Text(L10n.content(question.questionText, exercise: true)).font(.headline)
+                                    Text(L10n.text("Ваш ответ: \(submitted.isEmpty ? "—" : submitted)"))
+                                    Text(L10n.text("Верно: \(question.correctAnswers.first ?? "")")).foregroundStyle(.secondary)
                                 }.padding(.vertical, 6)
                             }
                         }
@@ -145,15 +160,17 @@ struct LocalHistoryView: View {
                     }
                 }
             }
-            if state.localHistory.isEmpty { Text("Завершённые тренировки появятся здесь.").foregroundStyle(.secondary) }
-        }.navigationTitle("Практика на устройстве")
+            if state.localHistory.isEmpty { Text(L10n.text("Завершённые тренировки появятся здесь.")).foregroundStyle(.secondary) }
+        }.navigationTitle(L10n.text("Практика на устройстве"))
             .task { do { try state.loadJournal() } catch { state.error = error.localizedDescription } }
     }
 }
 
 struct HistoryView: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     var body: some View {
+        let _ = interfaceLanguage
         ScrollView {
             LazyVStack(spacing: 18) {
                 ForEach(state.history) { duel in
@@ -164,22 +181,22 @@ struct HistoryView: View {
                                     historyPlayer(duel.player1)
                                     VStack(spacing: 6) {
                                         Text("\(duel.player1Score) : \(duel.player2Score)").font(.system(.title, design: .rounded, weight: .heavy)).foregroundStyle(.primary)
-                                        Text("ДУЭЛЬ").font(.caption2.bold()).tracking(2).foregroundStyle(RushTheme.teal)
+                                        Text(L10n.text("ДУЭЛЬ")).font(.caption2.bold()).tracking(2).foregroundStyle(RushTheme.teal)
                                     }
                                     historyPlayer(duel.player2)
                                 }
                                 HStack {
-                                    Label("Результат и ответы", systemImage: "checklist")
+                                    Label(L10n.text("Результат и ответы"), systemImage: "checklist")
                                     Spacer(); Image(systemName: "arrow.right")
                                 }.font(.caption.bold()).foregroundStyle(RushTheme.teal)
                             }
                         }
                     }.buttonStyle(.plain)
                 }
-                if state.historyHasMore { Button("Загрузить ещё") { state.perform { try await state.loadHistory(more: true) } }.buttonStyle(SoftButtonStyle()).disabled(state.busy) }
-                if state.history.isEmpty { EmptyMessage(title: "Первая дуэль впереди", symbol: "flag.checkered", detail: "Здесь будут результаты игр и разбор твоих ответов.") }
+                if state.historyHasMore { Button(L10n.text("Загрузить ещё")) { state.perform { try await state.loadHistory(more: true) } }.buttonStyle(SoftButtonStyle()).disabled(state.busy) }
+                if state.history.isEmpty { EmptyMessage(title: L10n.text("Первая дуэль впереди"), symbol: "flag.checkered", detail: L10n.text("Здесь будут результаты игр и разбор твоих ответов.")) }
             }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle("История дуэлей")
+        }.background(RushTheme.background).navigationTitle(L10n.text("История дуэлей"))
             .task { await load() }.refreshable { await load() }
     }
     private func historyPlayer(_ player: DuelPlayer) -> some View {
@@ -192,10 +209,12 @@ struct HistoryView: View {
 }
 
 struct DuelHistoryDetail: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     let duel: DuelHistory
     @State private var opponentReview = false
     private var answers: [DuelReview] { (opponentReview ? duel.opponentAnswers : duel.yourAnswers) ?? [] }
     var body: some View {
+        let _ = interfaceLanguage
         ScrollView {
             VStack(spacing: 18) {
                 RushCard {
@@ -205,28 +224,28 @@ struct DuelHistoryDetail: View {
                     }.frame(maxWidth: .infinity)
                 }
                 HStack {
-                    Label("\(duel.player1Time / 1000) с", systemImage: "timer")
+                    Label(L10n.text("\(duel.player1Time / 1000) с"), systemImage: "timer")
                     Spacer()
-                    Label("\(duel.player2Time / 1000) с", systemImage: "timer")
+                    Label(L10n.text("\(duel.player2Time / 1000) с"), systemImage: "timer")
                 }.font(.caption).foregroundStyle(.secondary)
-                Picker("Разбор ответов", selection: $opponentReview) {
-                    Text("Твои ответы").tag(false)
-                    Text("Соперник").tag(true)
+                Picker(L10n.text("Разбор ответов"), selection: $opponentReview) {
+                    Text(L10n.text("Твои ответы")).tag(false)
+                    Text(L10n.text("Соперник")).tag(true)
                 }.pickerStyle(.segmented)
                 ForEach(answers) { answer in
                     RushCard {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack(alignment: .top, spacing: 12) {
                                 JewelIcon(symbol: answer.correct ? "checkmark" : "xmark", color: answer.correct ? RushTheme.teal : RushTheme.accent, size: 36)
-                                Text(answer.questionText).font(.headline)
+                                Text(L10n.content(answer.questionText, exercise: true)).font(.headline)
                             }
-                            Text("Ответ: \(answer.submittedAnswer ?? "—")").font(.subheadline)
-                            if !answer.correct { Text("Верно: \(answer.correctAnswer ?? "—")").font(.subheadline.bold()).foregroundStyle(RushTheme.teal) }
+                            Text(L10n.text("Ответ: \(answer.submittedAnswer ?? "—")")).font(.subheadline)
+                            if !answer.correct { Text(L10n.text("Верно: \(answer.correctAnswer ?? "—")")).font(.subheadline.bold()).foregroundStyle(RushTheme.teal) }
                         }
                     }
                 }
-                if answers.isEmpty { Text("Для этой дуэли подробный разбор недоступен.").font(.subheadline).foregroundStyle(.secondary) }
+                if answers.isEmpty { Text(L10n.text("Для этой дуэли подробный разбор недоступен.")).font(.subheadline).foregroundStyle(.secondary) }
             }.padding(20).frame(maxWidth: 700).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle("Разбор дуэли").navigationBarTitleDisplayMode(.inline)
+        }.background(RushTheme.background).navigationTitle(L10n.text("Разбор дуэли")).navigationBarTitleDisplayMode(.inline)
     }
 }
