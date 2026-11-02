@@ -3,7 +3,17 @@ import GoogleSignInSwift
 
 struct AuthView: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
-    enum Mode: String, CaseIterable { case login = L10n.text("Вход"), register = L10n.text("Регистрация"), verify = L10n.text("Подтверждение"), reset = L10n.text("Сброс пароля") }
+    enum Mode: CaseIterable {
+        case login, register, verify, reset
+        var title: String {
+            switch self {
+            case .login: return L10n.text("Вход")
+            case .register: return L10n.text("Регистрация")
+            case .verify: return L10n.text("Подтверждение")
+            case .reset: return L10n.text("Сброс пароля")
+            }
+        }
+    }
     @EnvironmentObject private var state: AppState
     @State private var mode: Mode = .login
     @State private var email = ""
