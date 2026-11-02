@@ -126,7 +126,7 @@ struct WorkoutView: View {
         }.padding(24).frame(maxWidth: 700).frame(maxWidth: .infinity)
     }.background(RushTheme.background).navigationTitle(workout.title).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarLeading) {
-            Button("Закрыть") { confirmExit = true }.disabled(workout.submitting || state.busy)
+            Button("Закрыть") { requestClose() }.disabled(workout.submitting || state.busy)
         }
             if workout.mode.isCompetitive {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -134,8 +134,11 @@ struct WorkoutView: View {
                 }
             }
         }
-        .confirmationDialog(workout.mode.isDuel && !workout.submitted && workout.result == nil ? "Выход засчитается как поражение. Выйти?" : "Закрыть упражнение?", isPresented: $confirmExit, titleVisibility: .visible) {
+        .alert(workout.mode.isDuel && !workout.submitted && workout.result == nil ? "Выход засчитается как поражение" : "Закрыть упражнение?", isPresented: $confirmExit) {
+            Button("Остаться", role: .cancel) {}
             Button("Выйти", role: .destructive) { state.perform { try await state.closeWorkout() } }
+        } message: {
+            Text(workout.mode.isDuel && !workout.submitted && workout.result == nil ? "Незавершённая дуэль будет проиграна." : "Текущий вопрос не будет засчитан.")
         }
     }
 
@@ -178,16 +181,14 @@ struct WorkoutView: View {
     }
 
     private var results: some View {
-        VStack(spacing: 24) {
-            Image(systemName: workout.mode.isDuel ? "trophy.fill" : "checkmark.seal.fill").font(.system(size: 80)).foregroundStyle(RushTheme.gold)
-            if !workout.mode.isDuel {
-                Text("\(workout.engine.correctCount) / \(workout.engine.questions.count)").font(.system(size: 48, weight: .heavy, design: .rounded))
-            }
+        VStack(spacing: 22) {
+            practiceSummary
             if let result = workout.result {
                 Text(result.winner == "Draw" ? "Ничья" : result.winner == state.profile?.username ? "Победа!" : "В этот раз победил соперник").font(.title2.bold())
                 Text("\(result.player1Score) : \(result.player2Score)").font(.title)
                 Text("+\(result.goldAwarded) золота · \(result.ratingDelta >= 0 ? "+" : "")\(result.ratingDelta) рейтинга · +\(result.experienceAwarded) опыта")
-            } else if let reward = workout.reward { Text(reward).multilineTextAlignment(.center) }
+                    .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            }
             if let historical = workout.historyResult, workout.result == nil {
                 Text("\(historical.player1.username) \(historical.player1Score) : \(historical.player2Score) \(historical.player2.username)").font(.title3.bold())
                 Text("Результат подтверждён сервером").font(.caption).foregroundStyle(.secondary)
@@ -200,34 +201,130 @@ struct WorkoutView: View {
             }
             if workout.submitting { ProgressView("Сохраняем результат…") }
             if let error = workout.submissionError {
-                Text(error).foregroundStyle(.red)
+                Text(error).foregroundStyle(RushTheme.accent).multilineTextAlignment(.center)
                 Button("Повторить сохранение") { Task { await state.submitWorkout(workout) } }.buttonStyle(RushButtonStyle())
             }
-            if let review = workout.historyResult?.yourAnswers {
-                ForEach(review.filter { !$0.correct }) { item in
-                    RushCard {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text(item.questionText).font(.headline)
-                            Text("Ваш ответ: \(item.submittedAnswer ?? "—")").foregroundStyle(.secondary)
-                            Text("Верно: \(item.correctAnswer ?? "—")").foregroundStyle(.green)
-                        }
-                    }
-                }
-            } else if !workout.mode.isDuel || workout.result != nil || workout.historyResult != nil {
-                ForEach(Array(workout.engine.questions.enumerated()), id: \.offset) { index, question in
-                    let submitted = workout.engine.answers.indices.contains(index) ? workout.engine.answers[index].submittedAnswer : ""
-                    if !AnswerEvaluator.matches(question, answer: submitted) {
-                        RushCard {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text(question.questionText).font(.headline)
-                                Text("Ваш ответ: \(submitted.isEmpty ? "—" : submitted)").foregroundStyle(.secondary)
-                                Text("Верно: \(question.correctAnswers.first ?? "")").foregroundStyle(.green)
-                            }
-                        }
-                    }
+            if !missedAnswers.isEmpty {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Что поправить")
+                        .font(.system(.title3, design: .rounded, weight: .bold))
+                    ForEach(missedAnswers) { item in missedCard(item) }
                 }
             }
-            Button("Готово") { confirmExit = true }.buttonStyle(RushButtonStyle()).disabled(workout.submitting || state.busy)
+            Button("Готово") { requestClose() }.buttonStyle(RushButtonStyle()).disabled(workout.submitting || state.busy)
+        }
+    }
+
+    private var practiceSummary: some View {
+        let total = workout.engine.questions.count
+        let correct = workout.engine.correctCount
+        let perfect = total > 0 && correct == total
+        let progress = total == 0 ? 0 : Double(correct) / Double(total)
+        let title = summaryTitle(correct: correct, total: total, perfect: perfect)
+        return VStack(spacing: 16) {
+            ZStack {
+                Circle().stroke(.primary.opacity(0.08), lineWidth: 12)
+                Circle()
+                    .trim(from: 0, to: progress)
+                    .stroke(LinearGradient(colors: perfect ? [RushTheme.teal, RushTheme.teal.opacity(0.65)] : [RushTheme.accent, .orange], startPoint: .top, endPoint: .bottomTrailing), style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                VStack(spacing: 2) {
+                    Text("\(correct)").font(.system(size: 40, weight: .heavy, design: .rounded)).monospacedDigit()
+                    Text("из \(total)").font(.caption.bold()).foregroundStyle(.secondary)
+                }
+            }
+            .frame(width: 148, height: 148)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Верных ответов: \(correct) из \(total)")
+            Text(title).font(.system(.title, design: .rounded, weight: .heavy)).multilineTextAlignment(.center)
+            if let reward = workout.reward {
+                Text(reward)
+                    .font(reward.hasPrefix("+") ? .headline : .subheadline)
+                    .foregroundStyle(reward.hasPrefix("+") ? RushTheme.gold : .secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }.frame(maxWidth: .infinity).padding(.top, 4)
+    }
+
+    private struct MissedAnswer: Identifiable {
+        let id: String
+        let questionText: String
+        let hint: String?
+        let submitted: String
+        let correct: String
+    }
+
+    private var missedAnswers: [MissedAnswer] {
+        if let review = workout.historyResult?.yourAnswers {
+            return review.filter { !$0.correct }.map { item in
+                let prompt = presented(item.questionText, correct: item.correctAnswer ?? "")
+                return MissedAnswer(id: "\(item.questionNumber)", questionText: prompt.text, hint: prompt.hint, submitted: item.submittedAnswer ?? "", correct: item.correctAnswer ?? "")
+            }
+        }
+        guard !workout.mode.isDuel || workout.result != nil || workout.historyResult != nil else { return [] }
+        return workout.engine.questions.enumerated().compactMap { index, question in
+            let submitted = workout.engine.answers.indices.contains(index) ? workout.engine.answers[index].submittedAnswer : ""
+            guard !AnswerEvaluator.matches(question, answer: submitted) else { return nil }
+            let prompt = QuestionPresentation.prompt(question)
+            return MissedAnswer(id: question.id, questionText: prompt.text, hint: prompt.hint, submitted: submitted, correct: question.correctAnswers.first ?? "")
+        }
+    }
+
+    private func presented(_ text: String, correct: String) -> (text: String, hint: String?) {
+        QuestionPresentation.prompt(Question(id: "review", difficulty: "", type: "", questionText: text, options: [], correctAnswers: correct.isEmpty ? [] : [correct], audioUrl: nil))
+    }
+
+    private func missedCard(_ item: MissedAnswer) -> some View {
+        RushCard {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(blankStyled(item.questionText))
+                    .font(.system(.body, design: .rounded, weight: .semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                if let hint = item.hint, !hint.isEmpty {
+                    Text("Подсказка · \(hint)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                VStack(spacing: 8) {
+                    answerLine("Ваш ответ", item.submitted.isEmpty ? "—" : item.submitted, RushTheme.accent)
+                    answerLine("Верно", item.correct.isEmpty ? "—" : item.correct, RushTheme.teal)
+                }
+            }
+        }
+    }
+
+    private func blankStyled(_ text: String) -> AttributedString {
+        var styled = AttributedString(text)
+        if let range = styled.range(of: "___") {
+            styled[range].foregroundColor = RushTheme.accent
+        }
+        return styled
+    }
+
+    private func answerLine(_ title: String, _ value: String, _ color: Color) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(title).font(.caption.bold()).foregroundStyle(color).frame(width: 78, alignment: .leading)
+            Text(value).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .background(color.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func summaryTitle(correct: Int, total: Int, perfect: Bool) -> String {
+        if perfect { return "Всё верно" }
+        if correct == 0 { return "Пока без верных ответов" }
+        if total > 0, correct * 5 >= total * 4 { return "Почти получилось" }
+        return "Есть что повторить"
+    }
+
+    private func requestClose() {
+        if workout.engine.finished {
+            state.perform { try await state.closeWorkout() }
+        } else {
+            confirmExit = true
         }
     }
     private func resetInput() {
