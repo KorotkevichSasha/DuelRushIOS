@@ -11,6 +11,7 @@ struct WorkoutView: View {
     @State private var confirmExit = false
     @State private var showChat = false
     @State private var countdown = 0
+    @State private var attempt = 0
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -96,35 +97,22 @@ struct WorkoutView: View {
                                 guard state.workout?.id == workout.id, workout.engine.index == questionIndex, !workout.engine.checked, !workout.engine.finished else { return }
                                 answer = value
                             }), checked: workout.engine.checked, speech: speech)
-                            .id(workout.engine.index)
+                            .id("\(attempt)-\(questionIndex)")
                         if workout.engine.checked { answerFeedback(question) }
                     }
                 }
-                Button(workout.engine.checked ? (workout.engine.index + 1 == workout.engine.questions.count ? "Посмотреть результат" : "Следующий вопрос") : "Проверить ответ") {
-                    guard state.workout?.id == workout.id, workout.engine.index == questionIndex, !workout.engine.finished, !workout.preparing else { return }
-                    if let deadline = workout.deadline, Date() >= deadline { checkTime(); return }
-                    speech.stop()
-                    if workout.engine.checked {
-                        guard feedbackReady else { return }
-                        answer = ""; feedbackReady = false
-                        workout.engine.advance()
-                    } else {
-                        feedbackReady = false
-                        workout.engine.check(answer)
-                        InteractionFeedback.play(workout.engine.lastCorrect ? .correct : .incorrect)
-                    }
-                    state.persistWorkout(workout)
-                }.buttonStyle(RushButtonStyle())
-                    .disabled(workout.engine.checked ? !feedbackReady : answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .task(id: workout.engine.checked) {
-                        guard workout.engine.checked, !workout.engine.finished else { return }
-                        do { try await Task.sleep(for: .milliseconds(350)) } catch { return }
-                        guard workout.engine.index == questionIndex, workout.engine.checked, !workout.engine.finished else { return }
-                        feedbackReady = true
-                    }
             }
         }.padding(24).frame(maxWidth: 700).frame(maxWidth: .infinity)
-    }.background(RushTheme.background).navigationTitle(workout.title).navigationBarTitleDisplayMode(.inline)
+    }
+    .safeAreaInset(edge: .bottom, spacing: 0) { checkButtonBar }
+    .task(id: "\(workout.engine.index)-\(workout.engine.checked)") {
+        let questionIndex = workout.engine.index
+        guard workout.engine.checked, !workout.engine.finished else { return }
+        do { try await Task.sleep(for: .milliseconds(350)) } catch { return }
+        guard workout.engine.index == questionIndex, workout.engine.checked, !workout.engine.finished else { return }
+        feedbackReady = true
+    }
+    .background(RushTheme.background).navigationTitle(workout.title).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarLeading) {
             Button("Закрыть") { requestClose() }.disabled(workout.submitting || state.busy)
         }
@@ -211,8 +199,73 @@ struct WorkoutView: View {
                     ForEach(missedAnswers) { item in missedCard(item) }
                 }
             }
-            Button("Готово") { requestClose() }.buttonStyle(RushButtonStyle()).disabled(workout.submitting || state.busy)
+            if !lessonMisses.isEmpty {
+                Button(lessonMisses.count == 1 ? "Повторить ошибку" : "Повторить только ошибки") { retryMissed() }
+                    .buttonStyle(RushButtonStyle())
+                    .disabled(workout.submitting || state.busy)
+            }
+            if lessonMisses.isEmpty {
+                Button("Готово") { requestClose() }.buttonStyle(RushButtonStyle()).disabled(workout.submitting || state.busy)
+            } else {
+                Button { requestClose() } label: { Text("Готово").frame(maxWidth: .infinity) }
+                    .buttonStyle(SoftButtonStyle()).disabled(workout.submitting || state.busy)
+            }
         }
+    }
+
+    @ViewBuilder private var checkButtonBar: some View {
+        if workout.engine.current != nil, !workout.engine.finished, countdown == 0 {
+            Button(workout.engine.checked ? (workout.engine.index + 1 == workout.engine.questions.count ? "Посмотреть результат" : "Следующий вопрос") : "Проверить ответ") {
+                handleCheck()
+            }
+            .buttonStyle(RushButtonStyle())
+            .disabled(workout.engine.checked ? !feedbackReady : answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 8)
+            .frame(maxWidth: 700)
+            .frame(maxWidth: .infinity)
+            .background(RushTheme.background.ignoresSafeArea(edges: .bottom))
+        }
+    }
+
+    private func handleCheck() {
+        let questionIndex = workout.engine.index
+        guard state.workout?.id == workout.id, workout.engine.index == questionIndex, !workout.engine.finished, !workout.preparing else { return }
+        if let deadline = workout.deadline, Date() >= deadline { checkTime(); return }
+        speech.stop()
+        if workout.engine.checked {
+            guard feedbackReady else { return }
+            answer = ""; feedbackReady = false
+            workout.engine.advance()
+        } else {
+            feedbackReady = false
+            workout.engine.check(answer)
+            InteractionFeedback.play(workout.engine.lastCorrect ? .correct : .incorrect)
+        }
+        state.persistWorkout(workout)
+    }
+
+    private var lessonMisses: [Question] {
+        guard case .lesson = workout.mode, workout.engine.finished else { return [] }
+        return workout.engine.questions.enumerated().compactMap { index, question in
+            let submitted = workout.engine.answers.indices.contains(index) ? workout.engine.answers[index].submittedAnswer : ""
+            return AnswerEvaluator.matches(question, answer: submitted) ? nil : question
+        }
+    }
+
+    private func retryMissed() {
+        let questions = lessonMisses
+        guard !questions.isEmpty else { return }
+        speech.stop()
+        workout.engine = QuizEngine(questions: questions)
+        workout.submitted = false
+        workout.reward = nil
+        workout.submissionError = nil
+        workout.finishedAt = nil
+        answer = ""
+        feedbackReady = false
+        attempt += 1
+        state.persistWorkout(workout)
     }
 
     private var practiceSummary: some View {
