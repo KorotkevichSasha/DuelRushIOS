@@ -134,7 +134,7 @@ struct RewardView: View {
         VStack(spacing: 24) {
             Image(systemName: "sparkles").font(.system(size: 70)).foregroundStyle(RushTheme.gold)
                 .symbolEffect(.pulse, isActive: !reduceMotion)
-            Text(notice.title).font(.largeTitle.bold()).multilineTextAlignment(.center)
+            Text(L10n.content(notice.title)).font(.largeTitle.bold()).multilineTextAlignment(.center)
             Text(notice.detail).font(.title3).multilineTextAlignment(.center)
             Button(L10n.text("Отлично")) { dismiss() }.buttonStyle(RushButtonStyle())
         }.padding(32).presentationDetents([.medium])
@@ -150,7 +150,7 @@ struct ResumeWorkoutCard: View {
             RushCard {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(L10n.text("Незаконченное упражнение")).font(.headline)
-                    Text(snapshot.title).foregroundStyle(.secondary)
+                    Text(L10n.content(snapshot.title)).foregroundStyle(.secondary)
                     HStack {
                         Button(L10n.text("Продолжить")) { state.resumeSavedWorkout() }
                         Spacer()

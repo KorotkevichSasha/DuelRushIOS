@@ -114,7 +114,7 @@ struct WorkoutView: View {
         guard workout.engine.index == questionIndex, workout.engine.checked, !workout.engine.finished else { return }
         feedbackReady = true
     }
-    .background(RushTheme.background).navigationTitle(workout.title).navigationBarTitleDisplayMode(.inline)
+    .background(RushTheme.background).navigationTitle(L10n.content(workout.title)).navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarLeading) {
             Button(L10n.text("Закрыть")) { requestClose() }.disabled(workout.submitting || state.busy)
         }

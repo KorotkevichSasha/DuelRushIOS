@@ -177,7 +177,7 @@ struct DuelOutcomeView: View {
                         LeagueBadge(id: result.leagueId)
                         VStack(alignment: .leading, spacing: 7) {
                             Text(L10n.text("Новая лига!")).font(.title2.bold())
-                            Text(state.economy?.league.name ?? result.leagueId).font(.headline)
+                            Text(L10n.content(state.economy?.league.name ?? result.leagueId)).font(.headline)
                             Text(L10n.text("Бонус: +\(result.leagueBonusGold ?? 0) золота — включён в награду")).font(.caption).foregroundStyle(.secondary)
                         }
                     }

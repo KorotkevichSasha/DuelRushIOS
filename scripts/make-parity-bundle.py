@@ -18,9 +18,10 @@ if destination.exists():
 directories = {'DuelRush', 'DuelRush.xcodeproj', 'Tests', 'StoreMaterials'}
 documents = {'README.md', 'WHAT_CHANGED.md', 'PARITY_STATUS.md', 'VERIFICATION.md',
              'DEVICE_TEST_PLAN.md', 'APPLE_SIGN_IN.md', 'GOOGLE_SIGN_IN.md',
-             'ASSET_PROVENANCE.md', 'IOS_PRIVACY_NOTES.md', 'Package.swift', '.gitignore', '.gitattributes'}
+             'ASSET_PROVENANCE.md', 'IOS_PRIVACY_NOTES.md', 'UPDATES_2026-11-02.md', 'Package.swift', '.gitignore', '.gitattributes'}
 scripts = {'verify-macos.sh', 'verify-source.mjs', 'verify-resources.py',
-           'generate-xcode-project.mjs', 'api-contracts.json', 'make-parity-bundle.py'}
+           'generate-xcode-project.mjs', 'api-contracts.json', 'make-parity-bundle.py',
+           'verify-localization.py', 'prepare-localization.py', 'add-feature-files.mjs'}
 excluded = {'.git', '.build', 'build', '.gradle', '.tools', 'node_modules', 'xcuserdata', '__pycache__', '.DS_Store'}
 files = []
 for file in root.rglob('*'):

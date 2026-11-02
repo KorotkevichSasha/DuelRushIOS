@@ -151,10 +151,10 @@ struct LocalHistoryView: View {
                                 }.padding(.vertical, 6)
                             }
                         }
-                    }.navigationTitle(result.title)
+                    }.navigationTitle(L10n.content(result.title))
                 } label: {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(result.title).font(.headline)
+                        Text(L10n.content(result.title)).font(.headline)
                         Text("\(result.correctCount) / \(result.questionCount)").foregroundStyle(RushTheme.accent)
                         Text(result.date, style: .date).font(.caption).foregroundStyle(.secondary)
                     }

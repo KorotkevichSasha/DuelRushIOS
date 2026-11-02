@@ -77,7 +77,7 @@ struct PlayerProfileView: View {
                 AvatarImage(path: profile?.avatarUrl ?? user.avatarUrl, size: 120).padding(.top, 24)
                 Text(profile?.username ?? user.username).font(.system(.largeTitle, design: .rounded, weight: .heavy))
                 LeagueBadge(id: profile?.economy?.league.id ?? user.league?.id ?? "EMBER", size: 90)
-                Text(profile?.economy?.league.name ?? user.league?.name ?? "Ember").font(.title2.bold())
+                Text(L10n.content(profile?.economy?.league.name ?? user.league?.name ?? "Ember")).font(.title2.bold())
                 RushCard {
                     HStack {
                         metric(L10n.text("Рейтинг"), value: "\(profile?.points ?? user.points)")
