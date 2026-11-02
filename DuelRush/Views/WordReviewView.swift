@@ -5,12 +5,15 @@ struct WordReviewView: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
     @Environment(\.dismiss) private var dismiss
-    let words: [Word]
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var words: [Word]
     @State private var index = 0
     @State private var revealed = false
     @State private var saving = false
     @State private var failure: String?
     @StateObject private var speech = SpeechController()
+
+    init(words: [Word]) { _words = State(initialValue: words) }
 
     var body: some View {
         let _ = interfaceLanguage
@@ -50,10 +53,12 @@ struct WordReviewView: View {
                     }
                     if saving { ProgressView(L10n.text("Сохраняем повторение…")) }
                     if let failure { Text(failure).foregroundStyle(.red) }
+                    if let error = speech.error { Text(error).font(.footnote).foregroundStyle(.red) }
                 }.padding(24).frame(maxWidth: 650).frame(maxWidth: .infinity)
             }.background(RushTheme.background).navigationTitle(L10n.text("Интервальное повторение"))
                 .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L10n.text("Закрыть")) { dismiss() }.disabled(saving) } }
         }.interactiveDismissDisabled(saving).onDisappear { speech.stop() }
+            .onChange(of: scenePhase) { _, phase in if phase != .active { speech.stop() } }
     }
 
     private func review(_ word: Word, grade: WordReviewGrade) {

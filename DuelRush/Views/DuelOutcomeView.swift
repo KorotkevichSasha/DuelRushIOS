@@ -239,7 +239,7 @@ struct DuelOutcomeView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Label(L10n.text("Вопрос \(number)"), systemImage: correct ? "checkmark.circle.fill" : "xmark.circle.fill")
                     .font(.caption.bold()).foregroundStyle(correct ? RushTheme.teal : RushTheme.accent)
-                Text(question).font(.headline)
+                Text(L10n.content(question, exercise: true)).font(.headline)
                 Text(L10n.text("Ответ: \(answer.isEmpty ? L10n.text("Не отвечено") : answer)")).font(.subheadline)
                 if !correct { Text(L10n.text("Верно: \(correctAnswer)")).font(.subheadline.bold()).foregroundStyle(RushTheme.teal) }
             }

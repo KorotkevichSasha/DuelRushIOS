@@ -9,7 +9,7 @@ struct CommercePreview: Codable, Equatable {
         var gold: Int {
             switch self { case .gold100: return 100; case .gold550: return 550; case .gold1200: return 1200; case .monthly: return 0 }
         }
-        var title: String { self == .monthly ? "DuelRush Plus · месяц" : "\(gold) золота" }
+        var title: String { self == .monthly ? L10n.text("DuelRush Plus · месяц") : L10n.text("\(gold) золота") }
     }
     private(set) var gold = 300
     private(set) var reactionMask = 0
