@@ -3,6 +3,7 @@ import SwiftUI
 struct RankingView: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
+    @State private var scope = BoardScope.nearby
     var body: some View {
         let _ = interfaceLanguage
         ScrollView {
@@ -26,41 +27,121 @@ struct RankingView: View {
                         FeatureTile(title: L10n.text("Все лиги и награды"), detail: L10n.text("Посмотри путь до Legend"), symbol: "shield.lefthalf.filled", color: RushTheme.gold)
                     }.buttonStyle(.plain)
                     HStack {
-                        Text(L10n.text("Лучшие игроки")).font(.title2.bold())
+                        Text(scope.title).font(.title2.bold())
                         Spacer()
                         Text(L10n.text("Ты #\(board.currentUser.rank)")).font(.subheadline.bold()).foregroundStyle(RushTheme.teal)
                     }
                     if let points = board.currentUser.pointsToNextRank {
                         Text(L10n.text("Ещё \(points) очков до следующего места")).font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    LazyVStack(spacing: 12) {
-                        ForEach(board.top.content) { user in
-                            NavigationLink { PlayerProfileView(user: user) } label: {
-                                RushCard {
-                                    HStack(spacing: 12) {
-                                        Text("\(user.rank)").font(.system(.title3, design: .rounded, weight: .bold)).foregroundStyle(user.rank <= 3 ? RushTheme.gold : .secondary).frame(width: 26)
-                                        AvatarImage(path: user.avatarUrl, size: 44)
-                                        VStack(alignment: .leading, spacing: 5) {
-                                            Text(user.username).font(.headline).foregroundStyle(.primary).lineLimit(1)
-                                            Text(L10n.text("Уровень \(user.level ?? 1)")).font(.caption).foregroundStyle(.secondary)
-                                        }
-                                        Spacer(minLength: 0)
-                                        VStack(spacing: 5) {
-                                            LeagueBadge(id: user.league?.id ?? "EMBER", size: 32)
-                                            Text("\(user.points)").font(.caption.bold()).foregroundStyle(.primary)
-                                        }
-                                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-                                    }
-                                }
-                            }.buttonStyle(.plain).accessibilityLabel(L10n.text("\(user.username), \(user.points) рейтинга. Открыть профиль"))
-                        }
+                    Picker(L10n.text("Таблица"), selection: $scope) {
+                        ForEach(BoardScope.allCases) { item in Text(item.title).tag(item) }
+                    }.pickerStyle(.segmented)
+                    switch scope {
+                    case .nearby: nearby(board)
+                    case .top: top(board)
+                    case .friends: friends
                     }
                 } else { EmptyMessage(title: L10n.text("Рейтинг"), symbol: "trophy", detail: L10n.text("Потяните вниз, чтобы загрузить таблицу.")) }
             }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
         }.background(RushTheme.background).navigationTitle(L10n.text("Рейтинг"))
             .task { await load() }.refreshable { await load() }
     }
-    private func load() async { do { try await state.loadLeaderboard() } catch { state.error = error.localizedDescription } }
+    private func nearby(_ board: Leaderboard) -> some View {
+        VStack(spacing: 12) {
+            if state.nearbyPlayers.isEmpty {
+                RushCard {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(L10n.text("Ты #\(board.currentUser.rank)")).font(.headline)
+                        Text(L10n.text("Имена игроков на соседних местах сейчас недоступны."))
+                            .font(.footnote).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            } else {
+                ForEach(state.nearbyPlayers) { user in rankedRow(user, youID: board.currentUser.id) }
+            }
+        }
+    }
+    private func top(_ board: Leaderboard) -> some View {
+        LazyVStack(spacing: 12) {
+            ForEach(board.top.content) { user in rankedRow(user, youID: board.currentUser.id) }
+        }
+    }
+    private var friends: some View {
+        VStack(spacing: 12) {
+            if state.friends.isEmpty {
+                EmptyMessage(title: L10n.text("Рейтинг друзей"), symbol: "person.2.fill", detail: L10n.text("Добавь друга, чтобы сравнить места."))
+                NavigationLink { FriendsView() } label: {
+                    FeatureTile(title: L10n.text("Друзья"), detail: L10n.text("Найди игрока и отправь заявку"), symbol: "person.badge.plus", color: RushTheme.teal)
+                }.buttonStyle(.plain)
+            } else {
+                ForEach(friendPlaces) { place in
+                    RushCard {
+                        HStack(spacing: 12) {
+                            Text("\(place.place)").font(.system(.title3, design: .rounded, weight: .bold)).foregroundStyle(place.place <= 3 ? RushTheme.gold : .secondary).frame(width: 26)
+                            AvatarImage(path: place.avatarUrl, size: 44)
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(place.username).font(.headline).foregroundStyle(.primary).lineLimit(1)
+                                if place.isYou { Text(L10n.text("Ты")).font(.caption.bold()).foregroundStyle(RushTheme.teal) }
+                            }
+                            Spacer(minLength: 0)
+                            Text("\(place.points)").font(.caption.bold())
+                        }
+                    }
+                    .overlay(RoundedRectangle(cornerRadius: 26).strokeBorder(place.isYou ? RushTheme.teal : .clear, lineWidth: 2))
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(place.isYou ? L10n.text("Ты, место \(place.place), \(place.points) рейтинга") : L10n.text("\(place.username), место \(place.place), \(place.points) рейтинга"))
+                }
+            }
+        }
+    }
+    private var friendPlaces: [FriendPlace] {
+        guard let profile = state.profile else { return [] }
+        return LeaderboardWindow.friendPlaces(
+            youID: profile.id, youName: profile.username, youPoints: profile.points, youAvatar: profile.avatarUrl,
+            friends: state.friends.map { FriendSeed(id: $0.id, username: $0.username, points: $0.points, avatarUrl: $0.avatarUrl) })
+    }
+    private func rankedRow(_ user: RankedUser, youID: String) -> some View {
+        let mine = user.id == youID
+        return NavigationLink { PlayerProfileView(user: user) } label: {
+            RushCard {
+                HStack(spacing: 12) {
+                    Text("\(user.rank)").font(.system(.title3, design: .rounded, weight: .bold)).foregroundStyle(user.rank <= 3 ? RushTheme.gold : .secondary).frame(width: 26)
+                    AvatarImage(path: user.avatarUrl, size: 44)
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(user.username).font(.headline).foregroundStyle(.primary).lineLimit(1)
+                        Text(mine ? L10n.text("Ты") : L10n.text("Уровень \(user.level ?? 1)")).font(.caption).foregroundStyle(mine ? RushTheme.teal : .secondary)
+                    }
+                    Spacer(minLength: 0)
+                    VStack(spacing: 5) {
+                        LeagueBadge(id: user.league?.id ?? "EMBER", size: 32)
+                        Text("\(user.points)").font(.caption.bold()).foregroundStyle(.primary)
+                    }
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                }
+            }
+            .overlay(RoundedRectangle(cornerRadius: 26).strokeBorder(mine ? RushTheme.teal : .clear, lineWidth: 2))
+        }.buttonStyle(.plain).accessibilityLabel(mine ? L10n.text("Ты, место \(user.rank), \(user.points) рейтинга") : L10n.text("\(user.username), \(user.points) рейтинга. Открыть профиль"))
+    }
+    private func load() async {
+        do {
+            try await state.loadLeaderboard()
+            if state.friends.isEmpty { try? await state.loadFriends() }
+        } catch { state.error = error.localizedDescription }
+    }
+}
+
+private enum BoardScope: String, CaseIterable, Identifiable {
+    case nearby, top, friends
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .nearby: return L10n.text("Рядом")
+        case .top: return L10n.text("Топ")
+        case .friends: return L10n.text("Друзья")
+        }
+    }
 }
 
 struct PlayerProfileView: View {

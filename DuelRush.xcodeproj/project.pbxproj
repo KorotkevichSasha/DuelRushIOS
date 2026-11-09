@@ -28,6 +28,7 @@
 		52635F00DE9588AF6E68DA1D /* DuelRush/Core/PracticeJournal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43C8B81546485AFB37CBA373 /* DuelRush/Core/PracticeJournal.swift */; };
 		58902A2CE3E05EEC69DC535F /* DuelRush/Core/APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4295F295F681485FE512E846 /* DuelRush/Core/APIClient.swift */; };
 		5DE1BBE1988BEEF1F4986377 /* DuelRush/Core/SpeechSimilarity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274B2B85E0B0E6B57D5BF44C /* DuelRush/Core/SpeechSimilarity.swift */; };
+		E2B3C4D5E6F7081920A1B2C3 /* DuelRush/Core/LeaderboardWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F7081920A1B2 /* DuelRush/Core/LeaderboardWindow.swift */; };
 		626AD31F51B77C507A3F1E34 /* DuelRush/Resources/ui_correct.wav in Resources */ = {isa = PBXBuildFile; fileRef = AFBB5413BB738F4700F8D8A9 /* DuelRush/Resources/ui_correct.wav */; };
 		772A09750843419551347FA9 /* DuelRush/Core/Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0ED455069F93D7954D9BA109 /* DuelRush/Core/Models.swift */; };
 		7A29EF1FE69F4669F03609A9 /* DuelRush/Views/StoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3FBE30AA2FA772CD66CFA8 /* DuelRush/Views/StoreView.swift */; };
@@ -82,6 +83,7 @@
 		1BB967B50D72072AA04114E1 /* DuelRush/Views/ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/ProfileView.swift; sourceTree = "<group>"; };
 		2453684261E421B8E4C2C354 /* DuelRush/Views/WorkoutAnswerInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/WorkoutAnswerInput.swift; sourceTree = "<group>"; };
 		274B2B85E0B0E6B57D5BF44C /* DuelRush/Core/SpeechSimilarity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/SpeechSimilarity.swift; sourceTree = "<group>"; };
+		F1A2B3C4D5E6F7081920A1B2 /* DuelRush/Core/LeaderboardWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/LeaderboardWindow.swift; sourceTree = "<group>"; };
 		27D9B2C2E0F167D18251CC1C /* DuelRush/Views/OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Views/OnboardingView.swift; sourceTree = "<group>"; };
 		30A34A3979ACA1C2DBED3AE3 /* DuelRush/Resources/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = DuelRush/Resources/Info.plist; sourceTree = "<group>"; };
 		31D11F54B353A1CC6586273A /* DuelRush/Core/QuestionPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuelRush/Core/QuestionPresentation.swift; sourceTree = "<group>"; };
@@ -183,6 +185,7 @@
 				DE3A582126E6420195D4B3CA /* DuelRush/Core/QuizEngine.swift */,
 				E1E2F1D5D009ABC32005B888 /* DuelRush/Core/STOMPFrame.swift */,
 				274B2B85E0B0E6B57D5BF44C /* DuelRush/Core/SpeechSimilarity.swift */,
+				F1A2B3C4D5E6F7081920A1B2 /* DuelRush/Core/LeaderboardWindow.swift */,
 				BCDC55B3098D67FD4A6031B2 /* DuelRush/Core/TokenVault.swift */,
 				72DB91F59C366029FBF2636F /* DuelRush/Core/WorkoutMode.swift */,
 				42FF52C4D53F039B7D9E92DB /* DuelRush/Services/ApplePurchases.swift */,
@@ -341,6 +344,7 @@
 				101971D0F88D2540B8CC1631 /* DuelRush/Core/QuizEngine.swift in Sources */,
 				18820F8F5E29F3C658689275 /* DuelRush/Core/STOMPFrame.swift in Sources */,
 				5DE1BBE1988BEEF1F4986377 /* DuelRush/Core/SpeechSimilarity.swift in Sources */,
+				E2B3C4D5E6F7081920A1B2C3 /* DuelRush/Core/LeaderboardWindow.swift in Sources */,
 				FA92C7DE690D17C84943DE0F /* DuelRush/Core/TokenVault.swift in Sources */,
 				CDDCC85169312D2224798851 /* DuelRush/Core/WorkoutMode.swift in Sources */,
 				1EC0578C7EB5476118043951 /* DuelRush/Services/ApplePurchases.swift in Sources */,

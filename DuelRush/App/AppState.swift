@@ -90,6 +90,7 @@ final class AppState: ObservableObject {
     @Published var words: [Word] = []
     @Published var dueWords: [Word] = []
     @Published var leaderboard: Leaderboard?
+    @Published var nearbyPlayers: [RankedUser] = []
     @Published var friends: [Friend] = []
     @Published var incoming: [Relationship] = []
     @Published var outgoing: [Relationship] = []
@@ -193,6 +194,9 @@ final class AppState: ObservableObject {
         economy = value.economy
         if previousOwner != value.id { try loadJournal() }
         if economy == nil { economy = try await api.call("users/economy") }
+        if let list: [Achievement] = try? await api.call("achievements"), profile?.id == value.id {
+            achievements = list
+        }
         if AppConfig.applePurchasesEnabled, let accountID = UUID(uuidString: value.id) { purchases.start(accountID: accountID) }
     }
     func loadLessons() async throws { lessons = try await api.call("tests/all") }
@@ -201,7 +205,28 @@ final class AppState: ObservableObject {
         async let due: [Word] = api.call("words/due")
         (words, dueWords) = try await (all, due)
     }
-    func loadLeaderboard() async throws { leaderboard = try await api.call("leaderboard", query: ["size": "50"]) }
+    func loadLeaderboard() async throws {
+        let board: Leaderboard = try await api.call("leaderboard", query: ["size": "50"])
+        guard signedIn else { return }
+        leaderboard = board
+        let ordered = board.top.content.sorted { $0.rank < $1.rank }
+        let localIDs = LeaderboardWindow.aroundIDs(youID: board.currentUser.id, orderedIDs: ordered.map(\.id), radius: 2)
+        if localIDs.contains(board.currentUser.id) {
+            nearbyPlayers = localIDs.compactMap { id in ordered.first { $0.id == id } }
+            return
+        }
+        let size = 11
+        let page = LeaderboardWindow.page(for: board.currentUser.rank, size: size)
+        guard let window: Leaderboard = try? await api.call("leaderboard", query: ["page": "\(page)", "size": "\(size)"]),
+              LeaderboardWindow.covers(rank: board.currentUser.rank, playerRanks: window.top.content.map(\.rank)) else {
+            nearbyPlayers = []
+            return
+        }
+        var players = window.top.content
+        if !players.contains(where: { $0.id == board.currentUser.id }) { players.append(board.currentUser) }
+        let ids = LeaderboardWindow.aroundIDs(youID: board.currentUser.id, orderedIDs: players.sorted { $0.rank < $1.rank }.map(\.id), radius: 5)
+        nearbyPlayers = ids.compactMap { id in players.first { $0.id == id } }
+    }
     func loadAchievements() async throws { achievements = try await api.call("achievements") }
     func loadFriends() async throws {
         async let list: [Friend] = api.call("users/friends", query: ["size": "100"])
@@ -708,7 +733,7 @@ final class AppState: ObservableObject {
         profile = nil
         economy = nil
         lessons = []; words = []; dueWords = []; friends = []; incoming = []; outgoing = []
-        searchResults = []; challenges = []; achievements = []; history = []; leaderboard = nil
+        searchResults = []; challenges = []; achievements = []; history = []; leaderboard = nil; nearbyPlayers = []
         notice = nil
         savedWorkout = nil; localHistory = []
     }

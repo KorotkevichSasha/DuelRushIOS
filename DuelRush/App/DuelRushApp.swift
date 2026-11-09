@@ -82,7 +82,7 @@ struct MainTabs: View {
                 .tag(3)
             NavigationStack { ProfileView() }
                 .tabItem { Label(L10n.text("Профиль"), systemImage: "person.fill") }
-                .badge(state.incoming.count + state.challenges.count)
+                .badge(state.incoming.count + state.challenges.count + state.achievements.filter { $0.isAchieved && !$0.rewardClaimed }.count)
                 .tag(4)
         }
     }

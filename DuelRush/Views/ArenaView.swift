@@ -68,6 +68,7 @@ struct ArenaView: View {
                         symbol: "bolt.shield.fill", color: .orange,
                         disabled: state.busy || state.hasActiveInvitation || state.savedWorkout != nil || (state.economy?.rushCharges == 0 && state.economy?.unlimitedEnergy != true)
                     ) { rules.run { state.perform { try await state.startSearch(difficulty: difficulty) } } }
+                    sparkNote
                     duelMode(
                         title: L10n.text("Онлайн-тренировка с ботом"),
                         detail: L10n.text("Бот на общем сервере. Искра для старта не нужна. Опыт, серия и золото начисляет сервер."),
@@ -106,6 +107,26 @@ struct ArenaView: View {
             .chatRules(rules)
             .task(id: difficulty) { await state.loadMatchmakingEstimate(difficulty: difficulty) }
             .task { await load() }.refreshable { await load() }
+    }
+    @ViewBuilder private var sparkNote: some View {
+        if let economy = state.economy, !economy.unlimitedEnergy, economy.rushCharges == 0 {
+            RushCard {
+                VStack(alignment: .leading, spacing: 10) {
+                    Label(L10n.text("Для рейтинговой дуэли нужна 1 искра."), systemImage: "bolt.fill")
+                        .font(.subheadline.bold()).foregroundStyle(RushTheme.accent)
+                    if let date = economy.nextRushChargeAt, let next = parseDate(date), next > Date() {
+                        HStack(spacing: 4) {
+                            Text(L10n.text("Следующая искра через"))
+                            Text(next, style: .relative)
+                        }.font(.footnote).foregroundStyle(.secondary)
+                    }
+                    Text(L10n.text("Онлайн-бот и дуэль с другом доступны сразу, искра для них не нужна."))
+                        .font(.footnote).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button(L10n.text("Пополнить искры")) { state.selectedTab = 0 }.buttonStyle(SoftButtonStyle())
+                }
+            }
+        }
     }
     private func duelMode(title: String, detail: String, stakes: [(String, String)], symbol: String, color: Color, disabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {

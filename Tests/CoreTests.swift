@@ -92,6 +92,22 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(numerals.expected.allSatisfy(\.matched))
         XCTAssertTrue(SpeechSimilarity.alignment(expected: "Hello there", actual: "").expected.allSatisfy { !$0.matched })
     }
+    func testLeaderboardWindowCentersOnRankAndKeepsFriendsOrdered() {
+        XCTAssertEqual(LeaderboardWindow.page(for: 1, size: 11), 0)
+        XCTAssertEqual(LeaderboardWindow.page(for: 4000, size: 11), 363)
+        XCTAssertTrue(LeaderboardWindow.covers(rank: 4000, playerRanks: Array(3994...4004)))
+        XCTAssertFalse(LeaderboardWindow.covers(rank: 4000, playerRanks: [1, 2, 3]))
+        XCTAssertEqual(LeaderboardWindow.aroundIDs(youID: "me", orderedIDs: ["a", "b", "me", "c", "d"], radius: 1), ["b", "me", "c"])
+        XCTAssertTrue(LeaderboardWindow.aroundIDs(youID: "me", orderedIDs: ["a", "b"], radius: 2).isEmpty)
+        let places = LeaderboardWindow.friendPlaces(youID: "me", youName: "Me", youPoints: 100, youAvatar: nil, friends: [
+            FriendSeed(id: "a", username: "Ada", points: 150, avatarUrl: nil),
+            FriendSeed(id: "me", username: "Old", points: 1, avatarUrl: nil),
+            FriendSeed(id: "b", username: "Bea", points: 100, avatarUrl: nil)
+        ])
+        XCTAssertEqual(places.map(\.username), ["Ada", "Bea", "Me"])
+        XCTAssertEqual(places.map(\.place), [1, 2, 3])
+        XCTAssertEqual(places.last?.isYou, true)
+    }
     func testSTOMPHeaderEscapesAndUnicodeJSONRoundTrip() {
         let frame = STOMPFrame(command: "MESSAGE", headers: ["destination": "/user/queue/duel-found", "custom": "colon:line\nslash\\"], body: "{\"username\":\"Саша\"}")
         XCTAssertEqual(STOMPFrame.parse(frame.encoded)?.body, frame.body)

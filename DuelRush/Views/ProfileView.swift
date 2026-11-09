@@ -33,7 +33,12 @@ struct ProfileView: View {
                     }
                 }
                 NavigationLink { LevelProgressView() } label: { FeatureTile(title: L10n.text("Уровень и энергия"), detail: L10n.text("Опыт, бонусы и рост запаса искр"), symbol: "sparkles", color: RushTheme.gold) }.buttonStyle(.plain)
-                NavigationLink { AchievementsView() } label: { FeatureTile(title: L10n.text("Достижения"), detail: L10n.text("Твои победы заслуживают наград"), symbol: "medal.fill", color: RushTheme.gold) }.buttonStyle(.plain)
+                NavigationLink { AchievementsView() } label: {
+                    FeatureTile(
+                        title: claimableAchievements > 0 ? L10n.text("Можно забрать награду") : L10n.text("Достижения"),
+                        detail: claimableAchievements > 0 ? L10n.text("Наград можно забрать: \(claimableAchievements)") : L10n.text("Твои победы заслуживают наград"),
+                        symbol: "medal.fill", color: RushTheme.gold)
+                }.buttonStyle(.plain)
                 NavigationLink { FriendsView() } label: { FeatureTile(title: L10n.text("Друзья"), detail: L10n.text("Играй вместе и бросай вызовы"), symbol: "person.2.fill") }.buttonStyle(.plain)
                 NavigationLink { HistoryView() } label: { FeatureTile(title: L10n.text("История дуэлей"), detail: L10n.text("Результаты и разбор ответов"), symbol: "clock.arrow.circlepath", color: .purple) }.buttonStyle(.plain)
                 NavigationLink { SettingsView() } label: { FeatureTile(title: L10n.text("Настройки"), detail: L10n.text("Аккаунт и оформление"), symbol: "slider.horizontal.3", color: .gray) }.buttonStyle(.plain)
@@ -41,6 +46,7 @@ struct ProfileView: View {
         }.background(RushTheme.background).navigationTitle(L10n.text("Профиль"))
             .task { await load() }.refreshable { await load() }
     }
+    private var claimableAchievements: Int { state.achievements.filter { $0.isAchieved && !$0.rewardClaimed }.count }
     private func load() async { do { try await state.loadProfile() } catch { state.error = error.localizedDescription } }
 }
 
@@ -173,7 +179,7 @@ struct AchievementsView: View {
     @EnvironmentObject private var state: AppState
     var body: some View {
         let _ = interfaceLanguage
-        ScrollView { LazyVStack(spacing: 16) { ForEach(state.achievements) { achievement in
+        ScrollView { LazyVStack(spacing: 16) { ForEach(claimableFirst) { achievement in
             RushCard {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 14) {
@@ -194,6 +200,14 @@ struct AchievementsView: View {
             }
         } }.padding(20).frame(maxWidth: 700).frame(maxWidth: .infinity) }.background(RushTheme.background).navigationTitle(L10n.text("Достижения"))
             .task { await load() }.refreshable { await load() }
+    }
+    private var claimableFirst: [Achievement] {
+        state.achievements.sorted { lhs, rhs in
+            let leftReady = lhs.isAchieved && !lhs.rewardClaimed
+            let rightReady = rhs.isAchieved && !rhs.rewardClaimed
+            if leftReady != rightReady { return leftReady }
+            return false
+        }
     }
     private func load() async { do { try await state.loadAchievements() } catch { state.error = error.localizedDescription } }
 }
