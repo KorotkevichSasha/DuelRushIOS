@@ -24,6 +24,25 @@ public enum SpeechSimilarity {
         }
         return result.joined(separator: " ")
     }
+    public struct SpeechWord: Equatable, Identifiable {
+        public let id: Int
+        public let text: String
+        public let matched: Bool
+        public init(id: Int, text: String, matched: Bool) {
+            self.id = id
+            self.text = text
+            self.matched = matched
+        }
+    }
+
+    /// Words that line up stay marked as heard. A miss is a word the listener skipped, changed, or added.
+    public static func alignment(expected: String, actual: String) -> (expected: [SpeechWord], spoken: [SpeechWord]) {
+        let left = tokens(expected)
+        let right = tokens(actual)
+        let matched = lcsMask(left.normalized, right.normalized)
+        return (words(left.display, mask: matched.left), words(right.display, mask: matched.right))
+    }
+
     public static func percent(expected: String, actual: String) -> Int {
         let lhs = normalize(expected), rhs = normalize(actual)
         guard !lhs.isEmpty, !rhs.isEmpty else { return 0 }
@@ -41,5 +60,45 @@ public enum SpeechSimilarity {
         }
         let editScore = 1 - Double(previous[b.count]) / Double(max(a.count, b.count))
         return Int(min(1, max(0, wordScore * 0.45 + editScore * 0.55)) * 100)
+    }
+
+    private static func tokens(_ text: String) -> (display: [String], normalized: [String]) {
+        let display = text.split(whereSeparator: \.isWhitespace).map { token in
+            String(token).trimmingCharacters(in: CharacterSet.punctuationCharacters.subtracting(CharacterSet(charactersIn: "'’‘ʼ")))
+        }.filter { !$0.isEmpty }
+        let normalized = normalize(text).split(separator: " ").map(String.init)
+        guard display.count == normalized.count else { return (normalized, normalized) }
+        return (display, normalized)
+    }
+
+    private static func words(_ display: [String], mask: [Bool]) -> [SpeechWord] {
+        display.enumerated().map { SpeechWord(id: $0.offset, text: $0.element, matched: mask[$0.offset]) }
+    }
+
+    private static func lcsMask(_ left: [String], _ right: [String]) -> (left: [Bool], right: [Bool]) {
+        let rows = left.count, columns = right.count
+        guard rows > 0, columns > 0 else {
+            return (Array(repeating: false, count: rows), Array(repeating: false, count: columns))
+        }
+        var scores = Array(repeating: Array(repeating: 0, count: columns + 1), count: rows + 1)
+        for row in 1...rows {
+            for column in 1...columns {
+                if left[row - 1] == right[column - 1] { scores[row][column] = scores[row - 1][column - 1] + 1 }
+                else { scores[row][column] = max(scores[row - 1][column], scores[row][column - 1]) }
+            }
+        }
+        var leftMask = Array(repeating: false, count: rows)
+        var rightMask = Array(repeating: false, count: columns)
+        var row = rows, column = columns
+        while row > 0, column > 0 {
+            if left[row - 1] == right[column - 1] {
+                leftMask[row - 1] = true
+                rightMask[column - 1] = true
+                row -= 1
+                column -= 1
+            } else if scores[row - 1][column] >= scores[row][column - 1] { row -= 1 }
+            else { column -= 1 }
+        }
+        return (leftMask, rightMask)
     }
 }

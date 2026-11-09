@@ -141,6 +141,71 @@ struct RewardView: View {
     }
 }
 
+struct AnswerReviewCard: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
+    var number: Int?
+    let questionText: String
+    let submitted: String
+    let correctAnswer: String
+    let correct: Bool
+    private var trimmed: String { submitted.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var timedOut: Bool { !correct && trimmed.isEmpty }
+    private var prompt: (text: String, hint: String?) {
+        QuestionPresentation.prompt(Question(
+            id: "review", difficulty: "", type: "", questionText: questionText, options: [],
+            correctAnswers: correctAnswer.isEmpty ? [] : [correctAnswer], audioUrl: nil))
+    }
+    var body: some View {
+        let _ = interfaceLanguage
+        let shown = prompt
+        RushCard {
+            VStack(alignment: .leading, spacing: 14) {
+                Label(status, systemImage: timedOut ? "timer" : correct ? "checkmark.circle.fill" : "xmark.circle.fill")
+                    .font(.caption.bold())
+                    .foregroundStyle(timedOut ? .orange : correct ? RushTheme.teal : RushTheme.accent)
+                if let number {
+                    Text(L10n.text("Вопрос \(number)")).font(.caption).foregroundStyle(.secondary)
+                }
+                Text(blankStyled(shown.text))
+                    .font(.system(.body, design: .rounded, weight: .semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                if let hint = shown.hint, !hint.isEmpty {
+                    Text(L10n.text("Подсказка · \(hint)"))
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                answerLine(L10n.text("Ваш ответ"), timedOut ? L10n.text("Время вышло") : (trimmed.isEmpty ? "—" : trimmed), timedOut || !correct ? RushTheme.accent : RushTheme.teal)
+                if !correct {
+                    answerLine(L10n.text("Верно"), correctAnswer.isEmpty ? "—" : correctAnswer, RushTheme.teal)
+                }
+                if timedOut {
+                    Text(L10n.text("Ответ не отправлен: вопрос сгорел по таймеру."))
+                        .font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+    private var status: String {
+        if timedOut { return L10n.text("Время вышло") }
+        return correct ? L10n.text("Верно") : L10n.text("Ошибка")
+    }
+    private func blankStyled(_ text: String) -> AttributedString {
+        var styled = AttributedString(text)
+        if let range = styled.range(of: "___") { styled[range].foregroundColor = RushTheme.accent }
+        return styled
+    }
+    private func answerLine(_ title: String, _ value: String, _ color: Color) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(title).font(.caption.bold()).foregroundStyle(color).frame(width: 92, alignment: .leading)
+            Text(value).font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .background(color.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+    }
+}
+
 struct ResumeWorkoutCard: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState

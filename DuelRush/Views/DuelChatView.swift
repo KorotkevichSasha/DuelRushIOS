@@ -19,7 +19,7 @@ struct DuelChatView: View {
         let _ = interfaceLanguage
         NavigationStack {
             VStack(spacing: 0) {
-                if !acceptedRules { rules }
+                if !acceptedRules { ChatRulesContent { acceptedRules = true } }
                 else if chat.blocked {
                     ContentUnavailableView(L10n.text("Игрок заблокирован"), systemImage: "hand.raised.fill", description: Text(L10n.text("Чат с этим игроком недоступен.")))
                 } else { conversation }
@@ -58,16 +58,6 @@ struct DuelChatView: View {
         .onDisappear { chat.setVisible(false) }
         .onChange(of: acceptedRules) { _, value in chat.setVisible(value) }
         .presentationDetents([.large]).presentationDragIndicator(.visible)
-    }
-
-    private var rules: some View {
-        VStack(spacing: 22) {
-            JewelIcon(symbol: "bubble.left.and.bubble.right.fill", color: RushTheme.teal, size: 90)
-            Text(L10n.text("Хорошая игра начинается с уважения")).font(.title2.bold()).multilineTextAlignment(.center)
-            Text(L10n.text("Без оскорблений, спама и личных данных. Сообщение можно отправить модератору долгим нажатием. Игрока можно заблокировать."))
-                .foregroundStyle(.secondary).multilineTextAlignment(.center)
-            Button(L10n.text("Понятно, продолжить")) { acceptedRules = true }.buttonStyle(RushButtonStyle())
-        }.padding(28).frame(maxHeight: .infinity)
     }
 
     private var conversation: some View {
@@ -155,6 +145,64 @@ struct DuelChatView: View {
         Task {
             let sent = await chat.send(text, reaction: reaction, api: state.api)
             if sent, !reaction, draft == text { draft = "" }
+        }
+    }
+}
+
+@MainActor
+final class ChatRulesCoordinator: ObservableObject {
+    @Published var presented = false
+    private var pending: (() -> Void)?
+    private let key = "duelrush.chat.rules.v1"
+
+    func run(_ action: @escaping () -> Void) {
+        if UserDefaults.standard.bool(forKey: key) {
+            action()
+        } else {
+            pending = action
+            presented = true
+        }
+    }
+
+    func accept() {
+        UserDefaults.standard.set(true, forKey: key)
+        let action = pending
+        pending = nil
+        presented = false
+        action?()
+    }
+
+    func cancel() { pending = nil }
+}
+
+struct ChatRulesContent: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
+    let accept: () -> Void
+    var body: some View {
+        let _ = interfaceLanguage
+        VStack(spacing: 22) {
+            JewelIcon(symbol: "bubble.left.and.bubble.right.fill", color: RushTheme.teal, size: 90)
+            Text(L10n.text("Хорошая игра начинается с уважения")).font(.title2.bold()).multilineTextAlignment(.center)
+            Text(L10n.text("Без оскорблений, спама и личных данных. Сообщение можно отправить модератору долгим нажатием. Игрока можно заблокировать."))
+                .foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Button(L10n.text("Понятно, продолжить"), action: accept).buttonStyle(RushButtonStyle())
+        }.padding(28).frame(maxHeight: .infinity).background(RushTheme.background)
+    }
+}
+
+struct ChatRulesSheet: View {
+    let accept: () -> Void
+    var body: some View {
+        NavigationStack { ChatRulesContent(accept: accept) }
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
+    }
+}
+
+extension View {
+    func chatRules(_ rules: ChatRulesCoordinator) -> some View {
+        sheet(isPresented: Binding(get: { rules.presented }, set: { rules.presented = $0 }), onDismiss: { rules.cancel() }) {
+            ChatRulesSheet { rules.accept() }
         }
     }
 }

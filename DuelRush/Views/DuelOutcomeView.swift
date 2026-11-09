@@ -214,13 +214,13 @@ struct DuelOutcomeView: View {
             }
             if let items = opponentReview ? workout.historyResult?.opponentAnswers : workout.historyResult?.yourAnswers, !items.isEmpty {
                 ForEach(items) { item in
-                    answerRow(number: item.questionNumber, question: item.questionText, answer: item.submittedAnswer ?? "",
-                        correctAnswer: item.correctAnswer ?? "", correct: item.correct)
+                    AnswerReviewCard(number: item.questionNumber, questionText: item.questionText,
+                        submitted: item.submittedAnswer ?? "", correctAnswer: item.correctAnswer ?? "", correct: item.correct)
                 }
             } else {
                 ForEach(Array(workout.engine.questions.enumerated()), id: \.offset) { index, question in
                     let answer = workout.engine.answers.indices.contains(index) ? workout.engine.answers[index].submittedAnswer : ""
-                    answerRow(number: index + 1, question: question.questionText, answer: answer,
+                    AnswerReviewCard(number: index + 1, questionText: question.questionText, submitted: answer,
                         correctAnswer: question.correctAnswers.first ?? "", correct: AnswerEvaluator.matches(question, answer: answer))
                 }
             }
@@ -234,15 +234,4 @@ struct DuelOutcomeView: View {
         }
     }
 
-    private func answerRow(number: Int, question: String, answer: String, correctAnswer: String, correct: Bool) -> some View {
-        RushCard {
-            VStack(alignment: .leading, spacing: 10) {
-                Label(L10n.text("Вопрос \(number)"), systemImage: correct ? "checkmark.circle.fill" : "xmark.circle.fill")
-                    .font(.caption.bold()).foregroundStyle(correct ? RushTheme.teal : RushTheme.accent)
-                Text(L10n.content(question, exercise: true)).font(.headline)
-                Text(L10n.text("Ответ: \(answer.isEmpty ? L10n.text("Не отвечено") : answer)")).font(.subheadline)
-                if !correct { Text(L10n.text("Верно: \(correctAnswer)")).font(.subheadline.bold()).foregroundStyle(RushTheme.teal) }
-            }
-        }
-    }
 }

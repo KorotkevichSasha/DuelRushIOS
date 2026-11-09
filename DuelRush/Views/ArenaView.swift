@@ -3,6 +3,7 @@ import SwiftUI
 struct ArenaView: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
+    @StateObject private var rules = ChatRulesCoordinator()
     @State private var difficulty = "MEDIUM"
     @State private var stats: DuelStats?
     var body: some View {
@@ -55,31 +56,32 @@ struct ArenaView: View {
                                         .font(.system(.title, design: .rounded, weight: .bold)).monospacedDigit()
                                 }
                             }
-                            Text(L10n.text("Оставайтесь на этом экране. Как только соперник найдётся, начнётся дуэль.")).font(.footnote).foregroundStyle(.secondary)
+                            Text(L10n.text("Поиск продолжается, даже если свернуть приложение. Дуэль начнётся, когда вы вернётесь. Если игроков нет, после таймера стартует бот.")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                             Button(L10n.text("Отменить поиск")) { state.cancelSearch() }.buttonStyle(SoftButtonStyle()).disabled(state.startingFallback)
                         }.frame(maxWidth: .infinity)
                     }
                 } else {
-                    Button {
-                        state.perform { try await state.startSearch(difficulty: difficulty) }
-                    } label: {
-                        HStack(spacing: 16) {
-                            JewelIcon(symbol: "bolt.shield.fill", color: .orange, size: 48)
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text(L10n.text("Найти соперника")).font(.headline)
-                                Text(L10n.text("Рейтинговая дуэль · 1 искра")).font(.caption)
-                            }
-                            Spacer()
-                            Image(systemName: "arrow.right")
-                        }.padding(.horizontal, 8)
-                    }.buttonStyle(RushButtonStyle())
-                        .disabled(state.busy || state.hasActiveInvitation || state.savedWorkout != nil || (state.economy?.rushCharges == 0 && state.economy?.unlimitedEnergy != true))
-                    Button { state.perform { try await state.startPractice(difficulty: difficulty, offline: true) } } label: {
-                        FeatureTile(title: L10n.text("Офлайн-дуэль"), detail: L10n.text("Тренируйся с виртуальным соперником без интернета"), symbol: "wifi.slash", color: .purple)
-                    }.buttonStyle(.plain).disabled(state.busy)
-                    Button { state.perform { try await state.startComputerDuel(difficulty: difficulty) } } label: {
-                        FeatureTile(title: L10n.text("Онлайн-тренировка с ботом"), detail: L10n.text("Опыт, серия и результат на общем сервере"), symbol: "desktopcomputer", color: RushTheme.teal)
-                    }.buttonStyle(.plain).disabled(state.busy || state.hasActiveInvitation || state.savedWorkout != nil)
+                    duelMode(
+                        title: L10n.text("Найти соперника"),
+                        detail: L10n.text("Живой соперник. Если никого нет, после таймера играет бот на тех же условиях."),
+                        stakes: [( "bolt.fill", L10n.text("1 искра")), ("trophy.fill", L10n.text("Меняет рейтинг")), ("star.circle.fill", L10n.text("Золото и опыт"))],
+                        symbol: "bolt.shield.fill", color: .orange,
+                        disabled: state.busy || state.hasActiveInvitation || state.savedWorkout != nil || (state.economy?.rushCharges == 0 && state.economy?.unlimitedEnergy != true)
+                    ) { rules.run { state.perform { try await state.startSearch(difficulty: difficulty) } } }
+                    duelMode(
+                        title: L10n.text("Онлайн-тренировка с ботом"),
+                        detail: L10n.text("Бот на общем сервере. Искра для старта не нужна. Опыт, серия и золото начисляет сервер."),
+                        stakes: [("bolt.slash.fill", L10n.text("Без искры")), ("flame.fill", L10n.text("Серия и опыт")), ("star.circle.fill", L10n.text("Золото с сервера"))],
+                        symbol: "desktopcomputer", color: RushTheme.teal,
+                        disabled: state.busy || state.hasActiveInvitation || state.savedWorkout != nil
+                    ) { rules.run { state.perform { try await state.startComputerDuel(difficulty: difficulty) } } }
+                    duelMode(
+                        title: L10n.text("Офлайн-дуэль"),
+                        detail: L10n.text("Только на этом устройстве. Искра, рейтинг и золото не меняются."),
+                        stakes: [("wifi.slash", L10n.text("Без интернета")), ("bolt.slash.fill", L10n.text("Искра не списывается")), ("star.slash.fill", L10n.text("Без рейтинга и золота"))],
+                        symbol: "wifi.slash", color: .purple,
+                        disabled: state.busy
+                    ) { rules.run { state.perform { try await state.startPractice(difficulty: difficulty, offline: true) } } }
                 }
                 if let stats {
                     RushCard {
@@ -101,8 +103,41 @@ struct ArenaView: View {
                 }.buttonStyle(.plain)
             }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
         }.background(RushTheme.background).navigationTitle(L10n.text("Дуэли"))
+            .chatRules(rules)
             .task(id: difficulty) { await state.loadMatchmakingEstimate(difficulty: difficulty) }
             .task { await load() }.refreshable { await load() }
+    }
+    private func duelMode(title: String, detail: String, stakes: [(String, String)], symbol: String, color: Color, disabled: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            RushCard {
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(spacing: 14) {
+                        JewelIcon(symbol: symbol, color: color, size: 48)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(title).font(.headline).foregroundStyle(.primary)
+                            Text(detail).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "arrow.right").foregroundStyle(color)
+                    }
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) { stakeChips(stakes, color: color) }
+                        VStack(alignment: .leading, spacing: 8) { stakeChips(stakes, color: color) }
+                    }
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .disabled(disabled)
+        .accessibilityLabel("\(title). \(detail). \(stakes.map(\.1).joined(separator: ", "))")
+    }
+    private func stakeChips(_ stakes: [(String, String)], color: Color) -> some View {
+        ForEach(Array(stakes.enumerated()), id: \.offset) { _, stake in
+            Label(stake.1, systemImage: stake.0)
+                .font(.caption2.bold()).foregroundStyle(color)
+                .padding(.horizontal, 8).padding(.vertical, 6)
+                .background(color.opacity(0.10), in: Capsule())
+        }
     }
     private func arenaLink<Destination: View>(_ title: String, detail: String, symbol: String, color: Color, @ViewBuilder destination: () -> Destination) -> some View {
         NavigationLink(destination: destination()) {
@@ -133,25 +168,25 @@ struct LocalHistoryView: View {
         List {
             ForEach(state.localHistory) { result in
                 NavigationLink {
-                    List {
-                        Section(L10n.text("Результат")) {
-                            Text("\(result.correctCount) / \(result.questionCount)")
-                            if let opponent = result.opponent {
-                                Text(OfflineDuelRules.outcome(yourScore: result.correctCount, yourTime: result.timeSpent, opponent: opponent))
-                                Text("\(opponent.name): \(opponent.score)")
+                    ScrollView {
+                        VStack(spacing: 16) {
+                            RushCard {
+                                VStack(alignment: .leading, spacing: 8) {
+                                    Text(L10n.text("Результат")).font(.headline)
+                                    Text("\(result.correctCount) / \(result.questionCount)").font(.title2.bold()).foregroundStyle(RushTheme.accent)
+                                    if let opponent = result.opponent {
+                                        Text(OfflineDuelRules.outcome(yourScore: result.correctCount, yourTime: result.timeSpent, opponent: opponent))
+                                        Text("\(opponent.name): \(opponent.score)").foregroundStyle(.secondary)
+                                    }
+                                }
                             }
-                        }
-                        Section(L10n.text("Разбор")) {
                             ForEach(Array(result.questions.enumerated()), id: \.offset) { index, question in
                                 let submitted = result.answers.indices.contains(index) ? result.answers[index].submittedAnswer : ""
-                                VStack(alignment: .leading, spacing: 8) {
-                                    Text(L10n.content(question.questionText, exercise: true)).font(.headline)
-                                    Text(L10n.text("Ваш ответ: \(submitted.isEmpty ? "—" : submitted)"))
-                                    Text(L10n.text("Верно: \(question.correctAnswers.first ?? "")")).foregroundStyle(.secondary)
-                                }.padding(.vertical, 6)
+                                AnswerReviewCard(number: index + 1, questionText: question.questionText, submitted: submitted,
+                                    correctAnswer: question.correctAnswers.first ?? "", correct: AnswerEvaluator.matches(question, answer: submitted))
                             }
-                        }
-                    }.navigationTitle(L10n.content(result.title))
+                        }.padding(20).frame(maxWidth: 700).frame(maxWidth: .infinity)
+                    }.background(RushTheme.background).navigationTitle(L10n.content(result.title))
                 } label: {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(L10n.content(result.title)).font(.headline)
@@ -233,16 +268,8 @@ struct DuelHistoryDetail: View {
                     Text(L10n.text("Соперник")).tag(true)
                 }.pickerStyle(.segmented)
                 ForEach(answers) { answer in
-                    RushCard {
-                        VStack(alignment: .leading, spacing: 12) {
-                            HStack(alignment: .top, spacing: 12) {
-                                JewelIcon(symbol: answer.correct ? "checkmark" : "xmark", color: answer.correct ? RushTheme.teal : RushTheme.accent, size: 36)
-                                Text(L10n.content(answer.questionText, exercise: true)).font(.headline)
-                            }
-                            Text(L10n.text("Ответ: \(answer.submittedAnswer ?? "—")")).font(.subheadline)
-                            if !answer.correct { Text(L10n.text("Верно: \(answer.correctAnswer ?? "—")")).font(.subheadline.bold()).foregroundStyle(RushTheme.teal) }
-                        }
-                    }
+                    AnswerReviewCard(number: answer.questionNumber, questionText: answer.questionText,
+                        submitted: answer.submittedAnswer ?? "", correctAnswer: answer.correctAnswer ?? "", correct: answer.correct)
                 }
                 if answers.isEmpty { Text(L10n.text("Для этой дуэли подробный разбор недоступен.")).font(.subheadline).foregroundStyle(.secondary) }
             }.padding(20).frame(maxWidth: 700).frame(maxWidth: .infinity)

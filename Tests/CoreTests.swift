@@ -84,6 +84,13 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(SpeechSimilarity.percent(expected: "I have twenty one books", actual: "I have 21 books!"), 100)
         XCTAssertEqual(SpeechSimilarity.percent(expected: "Hello", actual: ""), 0)
         XCTAssertLessThan(SpeechSimilarity.percent(expected: "I like learning English", actual: "Bananas are yellow"), 60)
+        let aligned = SpeechSimilarity.alignment(expected: "I have a cat.", actual: "I have a dog")
+        XCTAssertEqual(aligned.expected.map(\.matched), [true, true, true, false])
+        XCTAssertEqual(aligned.spoken.map(\.matched), [true, true, true, false])
+        XCTAssertEqual(aligned.expected.last?.text, "cat")
+        let numerals = SpeechSimilarity.alignment(expected: "I have twenty-one books.", actual: "I have 21 books")
+        XCTAssertTrue(numerals.expected.allSatisfy(\.matched))
+        XCTAssertTrue(SpeechSimilarity.alignment(expected: "Hello there", actual: "").expected.allSatisfy { !$0.matched })
     }
     func testSTOMPHeaderEscapesAndUnicodeJSONRoundTrip() {
         let frame = STOMPFrame(command: "MESSAGE", headers: ["destination": "/user/queue/duel-found", "custom": "colon:line\nslash\\"], body: "{\"username\":\"Саша\"}")

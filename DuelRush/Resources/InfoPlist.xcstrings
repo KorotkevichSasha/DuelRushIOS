@@ -1,76 +1,100 @@
 {
-  "sourceLanguage": "ru",
-  "strings": {
-    "NSMicrophoneUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Микрофон нужен, чтобы произнести английскую фразу и проверить ответ в аудировании."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use the microphone to say an English phrase and check your listening answer."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İngilizce bir cümle söylemek ve dinleme yanıtını kontrol etmek için mikrofon kullanılır."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El micrófono permite pronunciar una frase en inglés y comprobar tu respuesta de escucha."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O microfone permite pronunciar uma frase em inglês e verificar sua resposta de escuta."
+  "sourceLanguage" : "ru",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "DuelRush"
           }
         }
       }
     },
-    "NSSpeechRecognitionUsageDescription": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сервис речи Apple преобразует ваш английский ответ в текст. Если локальное распознавание недоступно, аудио может обрабатываться серверами Apple. DuelRush не хранит запись голоса."
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "DuelRush"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the microphone to say an English phrase and check your listening answer."
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple speech recognition converts your English answer to text. When on-device recognition is unavailable, audio may be processed on Apple servers. DuelRush does not store your voice recording."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El micrófono permite pronunciar una frase en inglés y comprobar tu respuesta de escucha."
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple konuşma tanıma İngilizce yanıtını metne çevirir. Cihazda tanıma yoksa ses Apple sunucularında işlenebilir. DuelRush ses kaydını saklamaz."
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O microfone permite pronunciar uma frase em inglês e verificar sua resposta de escuta."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El reconocimiento de Apple convierte tu respuesta en inglés a texto. Si el reconocimiento local no está disponible, el audio puede procesarse en servidores de Apple. DuelRush no guarda tu voz."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микрофон нужен, чтобы произнести английскую фразу и проверить ответ в аудировании."
           }
         },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O reconhecimento da Apple converte sua resposta em inglês em texto. Se o reconhecimento local estiver indisponível, o áudio pode ser processado nos servidores da Apple. DuelRush não armazena sua voz."
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İngilizce bir cümle söylemek ve dinleme yanıtını kontrol etmek için mikrofon kullanılır."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple speech recognition converts your English answer to text. When on-device recognition is unavailable, audio may be processed on Apple servers. DuelRush does not store your voice recording."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El reconocimiento de Apple convierte tu respuesta en inglés a texto. Si el reconocimiento local no está disponible, el audio puede procesarse en servidores de Apple. DuelRush no guarda tu voz."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O reconhecimento da Apple converte sua resposta em inglês em texto. Se o reconhecimento local estiver indisponível, o áudio pode ser processado nos servidores da Apple. DuelRush não armazena sua voz."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервис речи Apple преобразует ваш английский ответ в текст. Если локальное распознавание недоступно, аудио может обрабатываться серверами Apple. DuelRush не хранит запись голоса."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple konuşma tanıma İngilizce yanıtını metne çevirir. Cihazda tanıma yoksa ses Apple sunucularında işlenebilir. DuelRush ses kaydını saklamaz."
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

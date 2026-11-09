@@ -3,6 +3,7 @@ import SwiftUI
 struct FriendsView: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
+    @StateObject private var rules = ChatRulesCoordinator()
     @Environment(\.scenePhase) private var scenePhase
     @State private var query = ""
     @State private var difficulty = "MEDIUM"
@@ -47,7 +48,9 @@ struct FriendsView: View {
                                 Label(challenge.challengerUsername, systemImage: "bolt.shield.fill").font(.headline)
                                 Text(L10n.text("Приглашает сыграть · \(difficultyLabel(challenge.difficulty))")).font(.subheadline).foregroundStyle(.secondary)
                                 HStack {
-                                    Button(L10n.text("Играть"), systemImage: "play.fill") { state.perform { try await state.respond(challenge, accept: true) } }.buttonStyle(SoftButtonStyle())
+                                    Button(L10n.text("Играть"), systemImage: "play.fill") {
+                                        rules.run { state.perform { try await state.respond(challenge, accept: true) } }
+                                    }.buttonStyle(SoftButtonStyle())
                                     Button(L10n.text("Отклонить"), systemImage: "xmark") { state.perform { try await state.respond(challenge, accept: false) } }.buttonStyle(SoftButtonStyle(color: RushTheme.accent))
                                 }.disabled(state.busy || state.searching || state.workout != nil || state.savedWorkout != nil)
                             }
@@ -91,7 +94,9 @@ struct FriendsView: View {
                         VStack(spacing: 16) {
                             player(friend.username, avatar: friend.avatarUrl, detail: L10n.text("\(friend.points) рейтинга"))
                             HStack {
-                                Button(L10n.text("Вызвать на дуэль"), systemImage: "bolt.shield.fill") { state.perform { try await state.challenge(friend, difficulty: difficulty) } }
+                                Button(L10n.text("Вызвать на дуэль"), systemImage: "bolt.shield.fill") {
+                                    rules.run { state.perform { try await state.challenge(friend, difficulty: difficulty) } }
+                                }
                                     .buttonStyle(SoftButtonStyle()).disabled(state.busy || state.searching || state.hasActiveInvitation || state.workout != nil || state.savedWorkout != nil)
                                 Spacer(); userMenu(friend)
                             }
@@ -101,6 +106,7 @@ struct FriendsView: View {
                 if state.friends.isEmpty { EmptyMessage(title: L10n.text("Вместе интереснее"), symbol: "person.2.fill", detail: L10n.text("Найди друга по никнейму и отправь первую заявку.")) }
             }.padding(20).frame(maxWidth: 700).frame(maxWidth: .infinity)
         }.scrollDismissesKeyboard(.interactively).background(RushTheme.background).navigationTitle(L10n.text("Друзья"))
+            .chatRules(rules)
             .task { await load() }.refreshable { await load() }
             .task(id: scenePhase) {
                 guard scenePhase == .active else { return }

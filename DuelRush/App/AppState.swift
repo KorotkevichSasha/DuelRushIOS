@@ -1,5 +1,12 @@
 import SwiftUI
 
+struct ListeningMiss: Identifiable, Equatable {
+    let id: String
+    let text: String
+    let audioURL: String?
+    var percent: Int
+}
+
 @MainActor
 final class Workout: ObservableObject, Identifiable {
     let id: UUID
@@ -104,7 +111,10 @@ final class AppState: ObservableObject {
     @Published var workout: Workout?
     @Published var savedWorkout: WorkoutSnapshot?
     @Published var localHistory: [LocalPracticeResult] = []
+    @Published var listeningMisses: [ListeningMiss] = []
     private var searchGeneration = UUID()
+    private var searchReconnectTask: Task<Void, Never>?
+    private var resumingSearch = false
     private var socialRefreshInFlight = false
     private var socialRefreshCount = 0
     private var recoveredChallengeID: String?
@@ -136,7 +146,7 @@ final class AppState: ObservableObject {
         socket.onFailure = { [weak self] message in
             guard let self else { return }
             if self.searching {
-                self.scheduleFallbackNow()
+                self.handleSearchDisconnect()
                 return
             }
             self.error = message
@@ -417,8 +427,7 @@ final class AppState: ObservableObject {
             let delay = MatchmakingTiming.fallbackDelay(matchmakingEstimates[difficulty]?.botFallbackSeconds)
             searchDeadline = Date().addingTimeInterval(delay)
             matchmakingTask = Task { [weak self] in
-                do { try await Task.sleep(for: .seconds(delay)) } catch { return }
-                await self?.startSearchFallback(generation: generation)
+                await self?.waitUntilSearchDeadline(generation: generation)
             }
         } catch {
             guard searching, searchGeneration == generation else { return }
@@ -436,8 +445,63 @@ final class AppState: ObservableObject {
     private func scheduleFallbackNow() {
         guard searching, !startingFallback else { return }
         matchmakingTask?.cancel()
+        searchReconnectTask?.cancel()
+        searchReconnectTask = nil
         let generation = searchGeneration
         matchmakingTask = Task { [weak self] in await self?.startSearchFallback(generation: generation) }
+    }
+    private func waitUntilSearchDeadline(generation: UUID) async {
+        while !Task.isCancelled {
+            guard searching, searchGeneration == generation, !startingFallback, workout == nil else { return }
+            if let deadline = searchDeadline, Date() >= deadline {
+                await startSearchFallback(generation: generation)
+                return
+            }
+            let remaining = searchDeadline?.timeIntervalSinceNow ?? 0.25
+            do { try await Task.sleep(for: .seconds(min(1, max(0.25, remaining)))) } catch { return }
+        }
+    }
+    /// A dropped socket before the deadline is not a reason to start the bot. Rejoin the same queue.
+    private func handleSearchDisconnect() {
+        guard searching, !startingFallback, searchDeadline != nil, !socket.connected, !resumingSearch else { return }
+        if let deadline = searchDeadline, Date() >= deadline {
+            scheduleFallbackNow()
+            return
+        }
+        guard searchReconnectTask == nil else { return }
+        let generation = searchGeneration
+        searchReconnectTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1))
+            await self?.resumeSearchIfNeeded()
+            self?.searchReconnectTask = nil
+            guard let self, self.searching, self.searchGeneration == generation, !self.socket.connected else { return }
+            self.handleSearchDisconnect()
+        }
+    }
+    func resumeSearchIfNeeded() async {
+        guard searching, !startingFallback, workout == nil, !resumingSearch else { return }
+        if let deadline = searchDeadline, Date() >= deadline {
+            await startSearchFallback(generation: searchGeneration)
+            return
+        }
+        guard !socket.connected else { return }
+        let generation = searchGeneration
+        resumingSearch = true
+        defer { resumingSearch = false }
+        do {
+            try await connectSocket()
+            guard searching, searchGeneration == generation, !startingFallback, workout == nil else { return }
+            if let deadline = searchDeadline, Date() >= deadline {
+                await startSearchFallback(generation: generation)
+                return
+            }
+            try await socket.join(difficulty: searchDifficulty)
+        } catch {
+            guard searching, searchGeneration == generation, !startingFallback, workout == nil else { return }
+            if searchDeadline.map({ Date() >= $0 }) == true {
+                await startSearchFallback(generation: generation)
+            }
+        }
     }
     private func startSearchFallback(generation: UUID) async {
         guard searching, searchGeneration == generation, !startingFallback, workout == nil else { return }
@@ -459,6 +523,8 @@ final class AppState: ObservableObject {
         // Once REST creation begins, wait for its result rather than abandoning a paid duel.
         guard !startingFallback else { return }
         matchmakingTask?.cancel(); matchmakingTask = nil
+        searchReconnectTask?.cancel(); searchReconnectTask = nil
+        resumingSearch = false
         searchDeadline = nil
         searchGeneration = UUID()
         let generation = searchGeneration

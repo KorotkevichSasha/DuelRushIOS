@@ -39,8 +39,11 @@ struct RootView: View {
         .fullScreenCover(item: $state.workout) { WorkoutView(workout: $0) }
         .sheet(item: $state.notice) { RewardView(notice: $0) }
         .safeAreaInset(edge: .top) {
-            if state.signedIn, onboardingComplete, state.workout == nil, let challenge = state.challenges.first {
-                FriendChallengeBanner(challenge: challenge)
+            if state.signedIn, onboardingComplete, state.workout == nil {
+                VStack(spacing: 0) {
+                    if state.searching, state.selectedTab != 2 { SearchStatusBanner() }
+                    if let challenge = state.challenges.first { FriendChallengeBanner(challenge: challenge) }
+                }
             }
         }
         .task(id: "\(state.signedIn)-\(scenePhase)") {
@@ -52,7 +55,8 @@ struct RootView: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active && state.searching { state.cancelSearch() }
+            guard phase == .active, state.searching else { return }
+            Task { await state.resumeSearchIfNeeded() }
         }
     }
 }
@@ -84,9 +88,38 @@ struct MainTabs: View {
     }
 }
 
+struct SearchStatusBanner: View {
+    @AppStorage("duelrush.language") private var interfaceLanguage = "system"
+    @EnvironmentObject private var state: AppState
+    var body: some View {
+        let _ = interfaceLanguage
+        HStack(spacing: 12) {
+            ProgressView()
+            VStack(alignment: .leading, spacing: 2) {
+                Text(state.startingFallback ? L10n.text("Готовим дуэль…") : L10n.text("Ищем соперника…")).font(.subheadline.bold())
+                TimelineView(.periodic(from: .now, by: 0.2)) { context in
+                    if let deadline = state.searchDeadline, !state.startingFallback {
+                        Text(L10n.text("До дуэли: \(DuelPreparation.remaining(until: deadline, now: context.date)) с"))
+                            .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                    }
+                }
+            }
+            Spacer()
+            Button(L10n.text("Отменить поиск")) { state.cancelSearch() }
+                .buttonStyle(SoftButtonStyle())
+                .disabled(state.startingFallback)
+        }
+        .padding(14)
+        .background(RushTheme.card)
+        .overlay(alignment: .bottom) { Divider() }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 struct FriendChallengeBanner: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
+    @StateObject private var rules = ChatRulesCoordinator()
     let challenge: Challenge
     var body: some View {
         let _ = interfaceLanguage
@@ -95,10 +128,13 @@ struct FriendChallengeBanner: View {
             HStack {
                 Text(difficultyLabel(challenge.difficulty)).font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                Button(L10n.text("Играть")) { state.perform { try await state.respond(challenge, accept: true) } }.buttonStyle(SoftButtonStyle())
+                Button(L10n.text("Играть")) {
+                    rules.run { state.perform { try await state.respond(challenge, accept: true) } }
+                }.buttonStyle(SoftButtonStyle())
                     .disabled(state.busy || state.searching || state.savedWorkout != nil || state.pendingFriendChallenge != nil || state.acceptingFriendChallenge != nil)
                 Button(L10n.text("Отклонить")) { state.perform { try await state.respond(challenge, accept: false) } }.font(.caption.bold()).disabled(state.busy)
             }
         }.padding(14).background(RushTheme.card).overlay(alignment: .bottom) { Divider() }
+            .chatRules(rules)
     }
 }
