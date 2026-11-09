@@ -128,3 +128,147 @@ struct WordFlow: Layout {
         return (CGSize(width: width, height: y + rowHeight), points)
     }
 }
+
+struct FlipCard<Front: View, Back: View>: View {
+    var flipped: Bool
+    var front: Front
+    var back: Back
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    init(flipped: Bool, @ViewBuilder front: () -> Front, @ViewBuilder back: () -> Back) {
+        self.flipped = flipped
+        self.front = front()
+        self.back = back()
+    }
+
+    var body: some View {
+        if reduceMotion {
+            if flipped { back } else { front }
+        } else {
+            FlipCardStack(progress: flipped ? 1 : 0, front: front, back: back)
+                .animation(.spring(response: 0.48, dampingFraction: 0.86), value: flipped)
+        }
+    }
+}
+
+private struct FlipCardStack<Front: View, Back: View>: View, Animatable {
+    var progress: Double
+    var front: Front
+    var back: Back
+    var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    var body: some View {
+        let angle = progress * 180
+        let showBack = MotionReveal.showsBack(progress: progress)
+        ZStack {
+            front.opacity(showBack ? 0 : 1).accessibilityHidden(showBack).allowsHitTesting(!showBack)
+            back
+                .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
+                .opacity(showBack ? 1 : 0)
+                .accessibilityHidden(!showBack)
+                .allowsHitTesting(showBack)
+        }
+        .rotation3DEffect(.degrees(angle), axis: (x: 0, y: 1, z: 0), perspective: 0.55)
+    }
+}
+
+struct ArrivalModifier: ViewModifier {
+    let index: Int
+    let visible: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(reduceMotion || visible ? 1 : 0)
+            .offset(y: reduceMotion || visible ? 0 : 16)
+            .animation(reduceMotion ? nil : .spring(response: 0.42, dampingFraction: 0.82).delay(MotionReveal.stagger(index: index)), value: visible)
+    }
+}
+
+struct AnswerNudge: ViewModifier {
+    let correct: Bool
+    let checked: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shift: CGFloat = 0
+    @State private var scale: CGFloat = 1
+
+    func body(content: Content) -> some View {
+        content
+            .offset(x: shift)
+            .scaleEffect(scale)
+            .onChange(of: checked) { _, isChecked in
+                guard isChecked, !reduceMotion else {
+                    shift = 0
+                    scale = 1
+                    return
+                }
+                if correct {
+                    scale = 0.96
+                    withAnimation(.spring(response: 0.32, dampingFraction: 0.58)) { scale = 1 }
+                } else {
+                    Task { await shake() }
+                }
+            }
+    }
+
+    private func shake() async {
+        for step in [CGFloat(12), -10, 7, -4, 0] {
+            withAnimation(.easeOut(duration: 0.05)) { shift = step }
+            try? await Task.sleep(for: .milliseconds(55))
+        }
+    }
+}
+
+struct ShineSweep: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var travel = false
+
+    var body: some View {
+        GeometryReader { geo in
+            if !reduceMotion {
+                LinearGradient(colors: [.clear, .white.opacity(0.55), .clear], startPoint: .top, endPoint: .bottom)
+                    .frame(width: max(28, geo.size.width * 0.28))
+                    .rotationEffect(.degrees(18))
+                    .offset(x: travel ? geo.size.width : -geo.size.width * 0.45)
+                    .onAppear {
+                        withAnimation(.easeInOut(duration: 0.9).delay(0.45)) { travel = true }
+                    }
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+struct SearchRipple: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        Group {
+            if reduceMotion {
+                Image(systemName: "person.2.fill").font(.title2).foregroundStyle(RushTheme.accent)
+                    .frame(width: 88, height: 88)
+            } else {
+                TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { context in
+                    let cycle = 2.6
+                    let time = context.date.timeIntervalSinceReferenceDate
+                    ZStack {
+                        ForEach(0..<3, id: \.self) { index in
+                            let phase = ((time / cycle) + Double(index) / 3).truncatingRemainder(dividingBy: 1)
+                            Circle()
+                                .stroke(RushTheme.accent.opacity(0.28 * (1 - phase)), lineWidth: 2)
+                                .scaleEffect(0.42 + 0.58 * phase)
+                        }
+                        Circle().fill(RushTheme.accent.opacity(0.12)).frame(width: 54, height: 54)
+                        Image(systemName: "person.2.fill").font(.title3).foregroundStyle(RushTheme.accent)
+                    }
+                    .frame(width: 96, height: 96)
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}

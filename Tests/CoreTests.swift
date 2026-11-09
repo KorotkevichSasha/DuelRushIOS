@@ -127,6 +127,17 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(evening[0].hour, 21)
         XCTAssertEqual(evening[0].minute, 30)
     }
+    func testMotionRevealCountsTheScoreAndTurnsTheCard() {
+        XCTAssertEqual(MotionReveal.counted(target: 7, progress: 0), 0)
+        XCTAssertEqual(MotionReveal.counted(target: 7, progress: 0.5), 3)
+        XCTAssertEqual(MotionReveal.counted(target: 7, progress: 1), 7)
+        XCTAssertEqual(MotionReveal.counted(target: 7, progress: 3), 7)
+        XCTAssertEqual(MotionReveal.counted(target: -4, progress: 0.5), -2)
+        XCTAssertFalse(MotionReveal.showsBack(progress: 0.5))
+        XCTAssertTrue(MotionReveal.showsBack(progress: 0.51))
+        XCTAssertEqual(MotionReveal.stagger(index: 2), 0.24, accuracy: 0.0001)
+        XCTAssertEqual(MotionReveal.stagger(index: -1), 0)
+    }
     func testSTOMPHeaderEscapesAndUnicodeJSONRoundTrip() {
         let frame = STOMPFrame(command: "MESSAGE", headers: ["destination": "/user/queue/duel-found", "custom": "colon:line\nslash\\"], body: "{\"username\":\"Саша\"}")
         XCTAssertEqual(STOMPFrame.parse(frame.encoded)?.body, frame.body)

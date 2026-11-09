@@ -88,6 +88,7 @@ struct TopicsView: View {
 
 struct WordsView: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @EnvironmentObject private var state: AppState
     @State private var term = ""
     @State private var translation = ""
@@ -136,18 +137,20 @@ struct WordsView: View {
                                 } label: { Image(systemName: "ellipsis").padding(12).foregroundStyle(.secondary) }.accessibilityLabel(L10n.text("Действия со словом"))
                             }
                             Button {
-                                if flipped.contains(word.id) { flipped.remove(word.id) } else { flipped.insert(word.id) }
+                                let turn = {
+                                    if flipped.contains(word.id) { flipped.remove(word.id) } else { flipped.insert(word.id) }
+                                }
+                                if reduceMotion { turn() } else { withAnimation(.spring(response: 0.48, dampingFraction: 0.86)) { turn() } }
                             } label: {
-                                HStack {
-                                    VStack(alignment: .leading, spacing: 8) {
-                                        Text(flipped.contains(word.id) ? L10n.text("ПЕРЕВОД") : L10n.text("ПРОВЕРЬ СЕБЯ")).font(.caption2.bold()).tracking(2)
-                                        Text(flipped.contains(word.id) ? word.translation : L10n.text("Вспомни перевод и нажми сюда")).font(.title3)
-                                    }
-                                    Spacer(); Image(systemName: "arrow.triangle.2.circlepath")
-                                }.foregroundStyle(flipped.contains(word.id) ? RushTheme.teal : .secondary)
-                                    .frame(maxWidth: .infinity, minHeight: 74, alignment: .leading).padding(16)
-                                    .background(RushTheme.teal.opacity(0.07), in: RoundedRectangle(cornerRadius: 18))
+                                FlipCard(flipped: flipped.contains(word.id)) {
+                                    wordFace(title: L10n.text("ПРОВЕРЬ СЕБЯ"), detail: L10n.text("Вспомни перевод и нажми сюда"), tint: .secondary)
+                                } back: {
+                                    wordFace(title: L10n.text("ПЕРЕВОД"), detail: word.translation, tint: RushTheme.teal)
+                                }
                             }.buttonStyle(.plain)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel(flipped.contains(word.id) ? "\(L10n.text("ПЕРЕВОД")). \(word.translation)" : L10n.text("ПРОВЕРЬ СЕБЯ"))
+                            .accessibilityAddTraits(.isButton)
                             if flipped.contains(word.id) {
                                 Text(L10n.text("Как хорошо помнишь?")).font(.caption.bold()).foregroundStyle(.secondary)
                                 WordFlow {
@@ -192,6 +195,20 @@ struct WordsView: View {
                         .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L10n.text("Закрыть")) { adding = false }.disabled(state.busy) } }
                 }.presentationDetents([.large]).interactiveDismissDisabled(state.busy)
             }
+    }
+    private func wordFace(title: String, detail: String, tint: Color) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(title).font(.caption2.bold()).tracking(2)
+                Text(detail).font(.title3)
+            }
+            Spacer()
+            Image(systemName: "arrow.triangle.2.circlepath")
+        }
+        .foregroundStyle(tint)
+        .frame(maxWidth: .infinity, minHeight: 74, alignment: .leading)
+        .padding(16)
+        .background(RushTheme.teal.opacity(0.07), in: RoundedRectangle(cornerRadius: 18))
     }
     private func filter(_ title: String, due: Bool) -> some View {
         Button { dueOnly = due } label: {

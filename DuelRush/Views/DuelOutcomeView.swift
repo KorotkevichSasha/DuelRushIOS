@@ -46,10 +46,14 @@ struct DuelOpponentStatus: View {
 struct DuelOutcomeView: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
     @EnvironmentObject private var state: AppState
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject var workout: Workout
     @State private var opponentReview = false
     @State private var retrying = false
     @State private var showEconomy = false
+    @State private var revealed = false
+    @State private var scoreProgress = 0.0
+    @State private var revealToken = ""
     private var settled: Bool { workout.settled || !workout.mode.isDuel }
     private var outcome: String {
         if let result = workout.result {
@@ -102,31 +106,85 @@ struct DuelOutcomeView: View {
             }.buttonStyle(RushButtonStyle()).disabled(state.busy || workout.submitting || (!settled && !workout.submitted))
         }
         .sheet(isPresented: $showEconomy) { NavigationStack { EconomyGuideView() } }
+        .onAppear { beginReveal() }
+        .onChange(of: outcomeStamp) { _, _ in beginReveal() }
+    }
+
+    private var outcomeStamp: String {
+        settled ? "\(ownScore):\(rivalScore):\(workout.result?.goldAwarded ?? -1):\(workout.result?.leaguePromoted == true)" : "waiting"
+    }
+
+    private var ownFirst: Bool {
+        workout.duelContext?.duel.player1.userId == state.profile?.id || workout.historyResult?.player1.userId == state.profile?.id
+    }
+
+    private var ownScore: Int {
+        workout.result.map { ownFirst ? $0.player1Score : $0.player2Score }
+            ?? workout.historyResult.map { ownFirst ? $0.player1Score : $0.player2Score }
+            ?? workout.engine.correctCount
+    }
+
+    private var rivalScore: Int {
+        workout.result.map { ownFirst ? $0.player2Score : $0.player1Score }
+            ?? workout.historyResult.map { ownFirst ? $0.player2Score : $0.player1Score }
+            ?? workout.offlineOpponent?.score ?? 0
+    }
+
+    private func beginReveal() {
+        guard settled else {
+            revealed = false
+            scoreProgress = 0
+            revealToken = ""
+            return
+        }
+        guard outcomeStamp != revealToken else { return }
+        revealToken = outcomeStamp
+        if reduceMotion {
+            revealed = true
+            scoreProgress = 1
+            return
+        }
+        revealed = false
+        scoreProgress = 0
+        Task { @MainActor in
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) { revealed = true }
+            withAnimation(.easeOut(duration: 0.7).delay(0.12)) { scoreProgress = 1 }
+        }
     }
 
     private var hero: some View {
         VStack(spacing: 18) {
             JewelIcon(symbol: settled ? "trophy.fill" : "checkmark.seal.fill", color: RushTheme.gold, size: 110)
+                .scaleEffect(reduceMotion || !settled || revealed ? 1 : 0.62)
+                .rotationEffect(.degrees(reduceMotion || !settled || revealed ? 0 : -14))
+                .opacity(reduceMotion || !settled || revealed ? 1 : 0)
+                .animation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.68), value: revealed)
             Text(settled ? outcome : L10n.text("Ты финишировал!")).font(.system(.largeTitle, design: .rounded, weight: .heavy)).multilineTextAlignment(.center)
+                .opacity(reduceMotion || !settled || revealed ? 1 : 0)
+                .offset(y: reduceMotion || !settled || revealed ? 0 : 10)
+                .animation(reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.82).delay(0.05), value: revealed)
             Text(workout.opponent(ownID: state.profile?.id)?.virtualPlayer == true ? L10n.text("ТРЕНИРОВКА С БОТОМ") : workout.duelContext?.friendChallenge == true ? L10n.text("ДУЭЛЬ С ДРУГОМ") : workout.offlineOpponent != nil ? L10n.text("ПРАКТИКА БЕЗ ИНТЕРНЕТА") : L10n.text("РЕЗУЛЬТАТ ДУЭЛИ"))
                 .font(.caption.bold()).tracking(2).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity).padding(.vertical, 12)
     }
 
     private var score: some View {
-        let ownFirst = workout.duelContext?.duel.player1.userId == state.profile?.id || workout.historyResult?.player1.userId == state.profile?.id
-        let leftScore = workout.result.map { ownFirst ? $0.player1Score : $0.player2Score }
-            ?? workout.historyResult.map { ownFirst ? $0.player1Score : $0.player2Score } ?? workout.engine.correctCount
-        let rightScore = workout.result.map { ownFirst ? $0.player2Score : $0.player1Score }
-            ?? workout.historyResult.map { ownFirst ? $0.player2Score : $0.player1Score } ?? workout.offlineOpponent?.score ?? 0
+        let leftScore = MotionReveal.counted(target: ownScore, progress: scoreProgress)
+        let rightScore = MotionReveal.counted(target: rivalScore, progress: scoreProgress)
         let opponent = workout.opponent(ownID: state.profile?.id)
         return RushCard {
             HStack(alignment: .center, spacing: 12) {
                 player(name: L10n.text("Ты"), avatar: state.profile?.avatarUrl)
-                Text("\(leftScore) : \(rightScore)").font(.system(size: 40, weight: .heavy, design: .rounded)).monospacedDigit().minimumScaleFactor(0.6)
+                Text("\(leftScore) : \(rightScore)")
+                    .font(.system(size: 40, weight: .heavy, design: .rounded))
+                    .monospacedDigit()
+                    .minimumScaleFactor(0.6)
+                    .contentTransition(.numericText())
                 player(name: opponent?.username ?? workout.offlineOpponent?.name ?? L10n.text("Соперник"), avatar: opponent?.avatarUrl)
             }.frame(maxWidth: .infinity)
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(ownScore) : \(rivalScore)")
     }
 
     private func player(name: String, avatar: String?) -> some View {
@@ -161,8 +219,11 @@ struct DuelOutcomeView: View {
                     Text(L10n.text("Твои награды")).font(.title2.bold())
                     HStack(spacing: 12) {
                         reward(L10n.text("Золото"), value: "+\(result.goldAwarded)", symbol: "star.circle.fill", color: RushTheme.gold)
+                            .modifier(ArrivalModifier(index: 0, visible: revealed))
                         reward(L10n.text("Опыт"), value: "+\(result.experienceAwarded)", symbol: "sparkles", color: RushTheme.teal)
+                            .modifier(ArrivalModifier(index: 1, visible: revealed))
                         reward(L10n.text("Рейтинг"), value: "\(result.ratingDelta >= 0 ? "+" : "")\(result.ratingDelta)", symbol: "trophy.fill", color: .purple)
+                            .modifier(ArrivalModifier(index: 2, visible: revealed))
                     }
                     if result.rewardMultiplierApplied == true { Label(L10n.text("Усилитель наград применён"), systemImage: "bolt.fill").foregroundStyle(RushTheme.gold).font(.subheadline.bold()) }
                     if let streak = result.duelStreakDays, streak > 0 { Label(L10n.text("Серия дуэлей: \(streak)"), systemImage: "flame.fill").font(.subheadline) }
@@ -182,6 +243,8 @@ struct DuelOutcomeView: View {
                         }
                     }
                 }
+                .overlay { ShineSweep().clipShape(RoundedRectangle(cornerRadius: 26)) }
+                .modifier(ArrivalModifier(index: 3, visible: revealed))
             }
             if result.levelPromoted == true || result.newLevel > (result.previousLevel ?? result.newLevel) {
                 RushCard {
@@ -193,6 +256,8 @@ struct DuelOutcomeView: View {
                         }
                     }
                 }
+                .overlay { ShineSweep().clipShape(RoundedRectangle(cornerRadius: 26)) }
+                .modifier(ArrivalModifier(index: 4, visible: revealed))
             }
             Button(L10n.text("Как начисляются награды?"), systemImage: "info.circle") { showEconomy = true }.font(.footnote)
         }

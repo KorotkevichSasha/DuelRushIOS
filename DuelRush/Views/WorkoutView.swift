@@ -6,6 +6,7 @@ struct WorkoutView: View {
     @EnvironmentObject private var state: AppState
     @ObservedObject var workout: Workout
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var speech = SpeechController()
     @State private var answer = ""
     @State private var feedbackReady = false
@@ -13,6 +14,8 @@ struct WorkoutView: View {
     @State private var showChat = false
     @State private var countdown = 0
     @State private var attempt = 0
+    @State private var summaryProgress = 0.0
+    @State private var countdownPulse = false
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -100,11 +103,19 @@ struct WorkoutView: View {
                                 answer = value
                             }), checked: workout.engine.checked, speech: speech)
                             .id("\(attempt)-\(questionIndex)")
-                        if workout.engine.checked { answerFeedback(question) }
+                        if workout.engine.checked {
+                            answerFeedback(question)
+                                .transition(.scale(scale: 0.94).combined(with: .opacity))
+                        }
                     }
+                    .animation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.82), value: workout.engine.checked)
                 }
+                .id(questionIndex)
+                .modifier(AnswerNudge(correct: workout.engine.lastCorrect, checked: workout.engine.checked))
+                .transition(reduceMotion ? .identity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity)))
             }
         }.padding(24).frame(maxWidth: 700).frame(maxWidth: .infinity)
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.28), value: workout.engine.index)
     }
     .safeAreaInset(edge: .bottom, spacing: 0) { checkButtonBar }
     .task(id: "\(workout.engine.index)-\(workout.engine.checked)") {
@@ -135,9 +146,18 @@ struct WorkoutView: View {
     private var preparation: some View {
         VStack(spacing: 28) {
             Text(L10n.text("ГОТОВЫ К ДУЭЛИ?")).font(.caption.bold()).tracking(3).foregroundStyle(RushTheme.teal)
-            Text("\(countdown)").font(.system(size: 110, weight: .heavy, design: .rounded))
-                .foregroundStyle(RushTheme.accent).contentTransition(.numericText())
-                .frame(width: 190, height: 190).background(RushTheme.accent.opacity(0.08), in: Circle())
+            ZStack {
+                Circle()
+                    .stroke(RushTheme.accent.opacity(countdownPulse ? 0 : 0.28), lineWidth: 3)
+                    .frame(width: 190, height: 190)
+                    .scaleEffect(reduceMotion || countdownPulse ? 1.18 : 0.92)
+                Text("\(countdown)").font(.system(size: 110, weight: .heavy, design: .rounded))
+                    .foregroundStyle(RushTheme.accent).contentTransition(.numericText())
+                    .scaleEffect(reduceMotion || countdownPulse ? 1 : 0.82)
+                    .frame(width: 190, height: 190).background(RushTheme.accent.opacity(0.08), in: Circle())
+            }
+            .onAppear { pulseCountdown() }
+            .onChange(of: countdown) { _, _ in pulseCountdown() }
             Text(workout.opponent(ownID: state.profile?.id)?.username ?? L10n.text("Соперник готов")).font(.title2.bold())
             if workout.opponent(ownID: state.profile?.id)?.virtualPlayer == true {
                 Label(L10n.text("Бот"), systemImage: "desktopcomputer").foregroundStyle(RushTheme.teal)
@@ -155,12 +175,37 @@ struct WorkoutView: View {
         if !workout.settled { workout.chat.start(api: state.api) }
     }
 
+    private func pulseCountdown() {
+        guard countdown > 0, !reduceMotion else {
+            countdownPulse = true
+            return
+        }
+        countdownPulse = false
+        Task { @MainActor in
+            withAnimation(.spring(response: 0.34, dampingFraction: 0.55)) { countdownPulse = true }
+        }
+    }
+
+    private func playSummary() {
+        if reduceMotion {
+            summaryProgress = 1
+            return
+        }
+        summaryProgress = 0
+        Task { @MainActor in
+            withAnimation(.easeOut(duration: 0.7)) { summaryProgress = 1 }
+        }
+    }
+
     private func answerFeedback(_ question: Question) -> some View {
         let correct = workout.engine.lastCorrect
         return VStack(alignment: .leading, spacing: 10) {
-            Label(correct ? L10n.text("Верно! Отличная работа") : L10n.text("Пока неверно — запомни ответ"),
-                  systemImage: correct ? "checkmark.circle.fill" : "xmark.circle.fill")
-                .font(.headline)
+            HStack(spacing: 8) {
+                Image(systemName: correct ? "checkmark.circle.fill" : "xmark.circle.fill")
+                    .symbolEffect(.bounce, value: workout.engine.checked)
+                Text(correct ? L10n.text("Верно! Отличная работа") : L10n.text("Пока неверно — запомни ответ"))
+            }
+            .font(.headline)
             if !correct {
                 Text(question.correctAnswers.first ?? "").font(.title3.bold())
             }
@@ -241,7 +286,8 @@ struct WorkoutView: View {
         if workout.engine.checked {
             guard feedbackReady else { return }
             answer = ""; feedbackReady = false
-            workout.engine.advance()
+            if reduceMotion { workout.engine.advance() }
+            else { withAnimation(.easeInOut(duration: 0.28)) { workout.engine.advance() } }
         } else {
             feedbackReady = false
             workout.engine.check(answer)
@@ -279,21 +325,24 @@ struct WorkoutView: View {
         let perfect = total > 0 && correct == total
         let progress = total == 0 ? 0 : Double(correct) / Double(total)
         let title = summaryTitle(correct: correct, total: total, perfect: perfect)
+        let shown = MotionReveal.counted(target: correct, progress: summaryProgress)
         return VStack(spacing: 16) {
             ZStack {
                 Circle().stroke(.primary.opacity(0.08), lineWidth: 12)
                 Circle()
-                    .trim(from: 0, to: progress)
+                    .trim(from: 0, to: progress * summaryProgress)
                     .stroke(LinearGradient(colors: perfect ? [RushTheme.teal, RushTheme.teal.opacity(0.65)] : [RushTheme.accent, .orange], startPoint: .top, endPoint: .bottomTrailing), style: StrokeStyle(lineWidth: 12, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                 VStack(spacing: 2) {
-                    Text("\(correct)").font(.system(size: 40, weight: .heavy, design: .rounded)).monospacedDigit()
+                    Text("\(shown)").font(.system(size: 40, weight: .heavy, design: .rounded)).monospacedDigit().contentTransition(.numericText())
                     Text(L10n.text("из \(total)")).font(.caption.bold()).foregroundStyle(.secondary)
                 }
             }
             .frame(width: 148, height: 148)
+            .scaleEffect(reduceMotion || summaryProgress > 0 ? 1 : 0.86)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(L10n.text("Верных ответов: \(correct) из \(total)"))
+            .onAppear { playSummary() }
             Text(title).font(.system(.title, design: .rounded, weight: .heavy)).multilineTextAlignment(.center)
             if let reward = workout.reward {
                 Text(reward)

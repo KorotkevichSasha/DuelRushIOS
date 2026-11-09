@@ -30,18 +30,21 @@ struct WordReviewView: View {
                                     .multilineTextAlignment(.center).textSelection(.enabled)
                                 Button(L10n.text("Произнести слово"), systemImage: "speaker.wave.2.fill") { speech.speak(word.term) }
                                     .buttonStyle(SoftButtonStyle(color: .purple))
-                                if revealed {
-                                    Divider()
-                                    Text(word.translation).font(.title2).multilineTextAlignment(.center)
-                                    Text(L10n.text("Как хорошо помнишь?")).foregroundStyle(.secondary)
-                                    ForEach(WordReviewGrade.allCases, id: \.rawValue) { grade in
-                                        Button(grade.title) { review(word, grade: grade) }
-                                            .buttonStyle(SoftButtonStyle(color: grade == .forgot ? RushTheme.accent : grade == .hard ? .orange : RushTheme.teal))
-                                            .disabled(saving)
-                                    }
-                                } else {
-                                    Text(L10n.text("Вспомни перевод, затем переверни карточку.")).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                                    Button(L10n.text("Показать перевод")) { revealed = true }.buttonStyle(RushButtonStyle())
+                                FlipCard(flipped: revealed) {
+                                    VStack(spacing: 16) {
+                                        Text(L10n.text("Вспомни перевод, затем переверни карточку.")).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                                        Button(L10n.text("Показать перевод")) { revealed = true }.buttonStyle(RushButtonStyle())
+                                    }.frame(maxWidth: .infinity, minHeight: 150)
+                                } back: {
+                                    VStack(spacing: 16) {
+                                        Text(word.translation).font(.title2).multilineTextAlignment(.center)
+                                        Text(L10n.text("Как хорошо помнишь?")).foregroundStyle(.secondary)
+                                        ForEach(WordReviewGrade.allCases, id: \.rawValue) { grade in
+                                            Button(grade.title) { review(word, grade: grade) }
+                                                .buttonStyle(SoftButtonStyle(color: grade == .forgot ? RushTheme.accent : grade == .hard ? .orange : RushTheme.teal))
+                                                .disabled(saving)
+                                        }
+                                    }.frame(maxWidth: .infinity, minHeight: 150)
                                 }
                             }.frame(maxWidth: .infinity).padding(.vertical, 24)
                         }

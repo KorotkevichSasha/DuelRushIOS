@@ -49,7 +49,8 @@ struct ArenaView: View {
                 if state.searching {
                     RushCard {
                         VStack(spacing: 16) {
-                            ProgressView(state.startingFallback ? L10n.text("Готовим дуэль…") : L10n.text("Ищем соперника…"))
+                            SearchRipple()
+                            Text(state.startingFallback ? L10n.text("Готовим дуэль…") : L10n.text("Ищем соперника…")).font(.headline)
                             TimelineView(.periodic(from: .now, by: 0.2)) { context in
                                 if let deadline = state.searchDeadline {
                                     Text(L10n.text("До дуэли: \(DuelPreparation.remaining(until: deadline, now: context.date)) с"))

@@ -56,3 +56,20 @@ public enum StudyReminderPlan {
         }
     }
 }
+
+public enum MotionReveal {
+    /// Whole score while a 0...1 reveal is running. Values outside that range stay on the ends.
+    public static func counted(target: Int, progress: Double) -> Int {
+        let span = min(1, max(0, progress))
+        return Int((Double(target) * span).rounded(.towardZero))
+    }
+
+    /// A card shows its back once the turn has passed the edge-on point.
+    public static func showsBack(progress: Double) -> Bool {
+        progress > 0.5
+    }
+
+    public static func stagger(index: Int, step: Double = 0.12) -> Double {
+        Double(max(0, index)) * step
+    }
+}
