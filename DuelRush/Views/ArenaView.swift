@@ -100,9 +100,6 @@ struct ArenaView: View {
                     arenaLink(L10n.text("Друзья"), detail: L10n.text("Вызови на дуэль"), symbol: "person.2.fill", color: RushTheme.teal) { FriendsView() }
                     arenaLink(L10n.text("История"), detail: L10n.text("Разбор игр"), symbol: "clock.arrow.circlepath", color: .purple) { HistoryView() }
                 }
-                NavigationLink { LocalHistoryView() } label: {
-                    FeatureTile(title: L10n.text("Твоя практика"), detail: L10n.text("Завершённые упражнения на устройстве"), symbol: "checkmark.seal.fill", color: RushTheme.gold)
-                }.buttonStyle(.plain)
             }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
         }.background(RushTheme.background).navigationTitle(L10n.text("Дуэли"))
             .chatRules(rules)
@@ -187,39 +184,72 @@ struct LocalHistoryView: View {
     @EnvironmentObject private var state: AppState
     var body: some View {
         let _ = interfaceLanguage
-        List {
-            ForEach(state.localHistory) { result in
-                NavigationLink {
-                    ScrollView {
-                        VStack(spacing: 16) {
-                            RushCard {
-                                VStack(alignment: .leading, spacing: 8) {
-                                    Text(L10n.text("Результат")).font(.headline)
-                                    Text("\(result.correctCount) / \(result.questionCount)").font(.title2.bold()).foregroundStyle(RushTheme.accent)
-                                    if let opponent = result.opponent {
-                                        Text(OfflineDuelRules.outcome(yourScore: result.correctCount, yourTime: result.timeSpent, opponent: opponent))
-                                        Text("\(opponent.name): \(opponent.score)").foregroundStyle(.secondary)
-                                    }
-                                }
-                            }
-                            ForEach(Array(result.questions.enumerated()), id: \.offset) { index, question in
-                                let submitted = result.answers.indices.contains(index) ? result.answers[index].submittedAnswer : ""
-                                AnswerReviewCard(number: index + 1, questionText: question.questionText, submitted: submitted,
-                                    correctAnswer: question.correctAnswers.first ?? "", correct: AnswerEvaluator.matches(question, answer: submitted))
-                            }
-                        }.padding(20).frame(maxWidth: 700).frame(maxWidth: .infinity)
-                    }.background(RushTheme.background).navigationTitle(L10n.content(result.title))
-                } label: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(L10n.content(result.title)).font(.headline)
-                        Text("\(result.correctCount) / \(result.questionCount)").foregroundStyle(RushTheme.accent)
-                        Text(result.date, style: .date).font(.caption).foregroundStyle(.secondary)
+        ScrollView {
+            LazyVStack(spacing: 16) {
+                if state.localHistory.isEmpty {
+                    EmptyMessage(title: L10n.text("Твоя практика"), symbol: "checkmark.seal", detail: L10n.text("Завершённые тренировки появятся здесь."))
+                }
+                ForEach(state.localHistory) { result in
+                    NavigationLink { sessionDetail(result) } label: { sessionCard(result) }
+                        .buttonStyle(.plain)
+                }
+            }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
+        }.background(RushTheme.background).navigationTitle(L10n.text("Практика на устройстве"))
+            .task { do { try state.loadJournal() } catch { state.error = error.localizedDescription } }
+    }
+
+    private func sessionCard(_ result: LocalPracticeResult) -> some View {
+        let perfect = result.questionCount > 0 && result.correctCount == result.questionCount
+        let tint = perfect ? RushTheme.teal : RushTheme.accent
+        return RushCard {
+            HStack(spacing: 16) {
+                VStack(spacing: 0) {
+                    Text("\(result.correctCount)").font(.system(.title2, design: .rounded, weight: .heavy))
+                    Text("/ \(result.questionCount)").font(.caption2.bold())
+                }
+                .foregroundStyle(tint)
+                .frame(width: 68, height: 68)
+                .background(tint.opacity(0.12), in: Circle())
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(L10n.text("Верных ответов: \(result.correctCount) из \(result.questionCount)"))
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(L10n.content(result.title)).font(.headline).foregroundStyle(.primary).lineLimit(2)
+                    if result.opponent != nil {
+                        Label(L10n.text("Офлайн-тренировка"), systemImage: "wifi.slash").font(.caption.bold()).foregroundStyle(.purple)
+                    }
+                    Text(result.date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func sessionDetail(_ result: LocalPracticeResult) -> some View {
+        let perfect = result.questionCount > 0 && result.correctCount == result.questionCount
+        return ScrollView {
+            VStack(spacing: 18) {
+                VStack(spacing: 8) {
+                    Text("\(result.correctCount) / \(result.questionCount)")
+                        .font(.system(size: 48, weight: .heavy, design: .rounded))
+                        .foregroundStyle(perfect ? RushTheme.teal : RushTheme.accent)
+                    Text(L10n.content(result.title)).font(.title3.bold()).multilineTextAlignment(.center)
+                    Text(result.date.formatted(date: .abbreviated, time: .shortened)).font(.subheadline).foregroundStyle(.secondary)
+                    if let opponent = result.opponent {
+                        Text(OfflineDuelRules.outcome(yourScore: result.correctCount, yourTime: result.timeSpent, opponent: opponent))
+                            .font(.headline).multilineTextAlignment(.center)
+                        Text("\(opponent.name): \(opponent.score)").foregroundStyle(.secondary)
                     }
                 }
-            }
-            if state.localHistory.isEmpty { Text(L10n.text("Завершённые тренировки появятся здесь.")).foregroundStyle(.secondary) }
-        }.navigationTitle(L10n.text("Практика на устройстве"))
-            .task { do { try state.loadJournal() } catch { state.error = error.localizedDescription } }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                ForEach(Array(result.questions.enumerated()), id: \.offset) { index, question in
+                    let submitted = result.answers.indices.contains(index) ? result.answers[index].submittedAnswer : ""
+                    AnswerReviewCard(number: index + 1, questionText: question.questionText, submitted: submitted,
+                        correctAnswer: question.correctAnswers.first ?? "", correct: AnswerEvaluator.matches(question, answer: submitted))
+                }
+            }.padding(20).frame(maxWidth: 700).frame(maxWidth: .infinity)
+        }.background(RushTheme.background).navigationTitle(L10n.text("Результат")).navigationBarTitleDisplayMode(.inline)
     }
 }
 

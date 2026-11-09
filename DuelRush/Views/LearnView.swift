@@ -16,6 +16,7 @@ struct LearnView: View {
                 habitCard
                 courseSwitcher
                 if showsWords { wordsCourse } else { grammarCourse }
+                practiceJournal
             }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: course)
         }.background(RushTheme.background).navigationTitle(L10n.text("Обучение"))
@@ -51,6 +52,29 @@ struct LearnView: View {
             courseChoice("grammar", title: L10n.text("Грамматика"), detail: L10n.text("Пройдено \(state.lessons.filter(\.isCompleted).count) из \(state.lessons.count) уроков"), symbol: "text.book.closed.fill", color: RushTheme.teal)
             courseChoice("words", title: L10n.text("Слова"), detail: state.dueWords.isEmpty ? L10n.text("На сегодня всё!") : L10n.text("Повторить · \(state.dueWords.count)"), symbol: "rectangle.on.rectangle.fill", color: .purple)
         }
+    }
+
+    private var practiceJournal: some View {
+        let latest = state.localHistory.first
+        return NavigationLink { LocalHistoryView() } label: {
+            RushCard {
+                HStack(spacing: 16) {
+                    JewelIcon(symbol: "checkmark.seal.fill", color: RushTheme.gold, size: 48)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(L10n.text("Твоя практика")).font(.headline)
+                        if let latest {
+                            Text(L10n.content(latest.title)).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                            Text("\(latest.correctCount) / \(latest.questionCount) · \(latest.date.formatted(date: .abbreviated, time: .omitted))")
+                                .font(.caption.bold()).foregroundStyle(RushTheme.accent)
+                        } else {
+                            Text(L10n.text("Завершённые тренировки появятся здесь.")).font(.subheadline).foregroundStyle(.secondary)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
+                }
+            }
+        }.buttonStyle(.plain)
     }
 
     private var grammarCourse: some View {
@@ -103,6 +127,7 @@ struct LearnView: View {
     }
 
     private func load() async {
+        do { try state.loadJournal() } catch { state.error = error.localizedDescription }
         do { try await state.loadLessons() } catch { state.error = error.localizedDescription }
         do { try await state.loadWords() } catch { state.error = error.localizedDescription }
     }
