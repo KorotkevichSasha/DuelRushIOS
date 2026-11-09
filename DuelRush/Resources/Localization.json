@@ -946,7 +946,8 @@
     "Слова": "Words",
     "Уроки по темам. Словарь и повторения — в соседнем разделе.": "Topic lessons. The word deck and reviews are in the other section.",
     "Словарь и повторения. Уроки по темам — в соседнем разделе.": "Word deck and reviews. Topic lessons are in the other section.",
-    "Не куплено. Не хватает золота.": "Not purchased. Not enough gold."
+    "Не куплено. Не хватает золота.": "Not purchased. Not enough gold.",
+    "Раздел {0}": "Section {0}"
   },
   "tr": {
     "Молодому ученому было полезно обсудить результат со своей командой.": "Genç bilim insanının sonucu ekibiyle tartışması faydalı oldu.",
@@ -1916,7 +1917,8 @@
     "Слова": "Kelimeler",
     "Уроки по темам. Словарь и повторения — в соседнем разделе.": "Konu dersleri. Kelime destesi ve tekrarlar diğer bölümde.",
     "Словарь и повторения. Уроки по темам — в соседнем разделе.": "Kelime destesi ve tekrarlar. Konu dersleri diğer bölümde.",
-    "Не куплено. Не хватает золота.": "Satın alınmadı. Yeterli altın yok."
+    "Не куплено. Не хватает золота.": "Satın alınmadı. Yeterli altın yok.",
+    "Раздел {0}": "Bölüm {0}"
   },
   "es": {
     "Молодому ученому было полезно обсудить результат со своей командой.": "Al joven científico le resultó útil discutir el resultado con su equipo.",
@@ -2886,7 +2888,8 @@
     "Слова": "Palabras",
     "Уроки по темам. Словарь и повторения — в соседнем разделе.": "Lecciones por tema. El vocabulario y los repasos están en la otra sección.",
     "Словарь и повторения. Уроки по темам — в соседнем разделе.": "Vocabulario y repasos. Las lecciones por tema están en la otra sección.",
-    "Не куплено. Не хватает золота.": "No se compró. No hay suficiente oro."
+    "Не куплено. Не хватает золота.": "No se compró. No hay suficiente oro.",
+    "Раздел {0}": "Sección {0}"
   },
   "pt": {
     "Молодому ученому было полезно обсудить результат со своей командой.": "Foi útil para o jovem cientista discutir o resultado com sua equipe.",
@@ -3856,6 +3859,7 @@
     "Слова": "Palavras",
     "Уроки по темам. Словарь и повторения — в соседнем разделе.": "Lições por tema. O vocabulário e as revisões ficam na outra seção.",
     "Словарь и повторения. Уроки по темам — в соседнем разделе.": "Vocabulário e revisões. As lições por tema ficam na outra seção.",
-    "Не куплено. Не хватает золота.": "Não comprado. Ouro insuficiente."
+    "Не куплено. Не хватает золота.": "Não comprado. Ouro insuficiente.",
+    "Раздел {0}": "Seção {0}"
   }
 }

@@ -127,38 +127,121 @@ struct PracticeSetupView: View {
 
 struct TopicsView: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @EnvironmentObject private var state: AppState
     private var topics: [String] { Array(Set(state.lessons.map(\.topic))).sorted() }
+    private var ordered: [LessonSummary] { topics.flatMap { lessons(in: $0) } }
+    private var nextLessonID: String? { ordered.first { !$0.isCompleted }?.id }
     var body: some View {
         let _ = interfaceLanguage
-        ScrollView {
-            VStack(spacing: 20) {
-                if state.lessons.isEmpty {
-                    EmptyMessage(title: L10n.text("Загружаем уроки"), symbol: "book", detail: L10n.text("Если список не появился, потяните экран вниз для обновления."))
-                }
-                ForEach(topics, id: \.self) { topic in
-                    RushCard {
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text(L10n.content(topic)).font(.title3.bold())
-                            ForEach(state.lessons.filter { $0.topic == topic }.sorted { (["EASY", "MEDIUM", "HARD"].firstIndex(of: $0.difficulty) ?? 0) < (["EASY", "MEDIUM", "HARD"].firstIndex(of: $1.difficulty) ?? 0) }) { lesson in
-                                Button { state.perform { try await state.startLesson(lesson) } } label: {
-                                    HStack {
-                                        Image(systemName: lesson.isCompleted ? "checkmark.circle.fill" : "play.circle.fill")
-                                            .foregroundStyle(lesson.isCompleted ? .green : RushTheme.accent)
-                                        Text(difficultyLabel(lesson.difficulty))
-                                        Spacer()
-                                        Text(lesson.isCompleted ? L10n.text("Пройден") : L10n.text("Начать")).font(.caption)
-                                    }.padding(14)
-                                        .background(lesson.isCompleted ? RushTheme.teal.opacity(0.08) : RushTheme.background, in: RoundedRectangle(cornerRadius: 16))
-                                }.buttonStyle(.plain).disabled(state.busy)
-                            }
-                        }
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(spacing: 28) {
+                    if state.lessons.isEmpty {
+                        EmptyMessage(title: L10n.text("Загружаем уроки"), symbol: "book", detail: L10n.text("Если список не появился, потяните экран вниз для обновления."))
                     }
-                }
-            }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle(L10n.text("Темы и уроки"))
-            .task { await load() }.refreshable { await load() }
+                    ForEach(Array(topics.enumerated()), id: \.element) { index, topic in
+                        pathSection(topic, number: index + 1)
+                    }
+                    if !state.lessons.isEmpty, nextLessonID == nil {
+                        Label(L10n.text("Все уроки пройдены! Можно повторить любую тему."), systemImage: "checkmark.seal.fill")
+                            .foregroundStyle(RushTheme.teal).font(.subheadline).multilineTextAlignment(.center)
+                    }
+                }.padding(20).frame(maxWidth: 560).frame(maxWidth: .infinity)
+            }
+            .background(RushTheme.background)
+            .navigationTitle(L10n.text("Темы и уроки"))
+            .task {
+                await load()
+                guard let id = nextLessonID else { return }
+                if reduceMotion { proxy.scrollTo(id, anchor: .center) }
+                else { withAnimation { proxy.scrollTo(id, anchor: .center) } }
+            }
+            .refreshable { await load() }
+        }
     }
+
+    private func pathSection(_ topic: String, number: Int) -> some View {
+        let items = lessons(in: topic)
+        return VStack(spacing: 22) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L10n.text("Раздел \(number)")).font(.caption.bold()).tracking(1)
+                Text(L10n.content(topic)).font(.title3.bold())
+            }
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(RushTheme.teal, in: RoundedRectangle(cornerRadius: 18))
+            .accessibilityElement(children: .combine)
+            VStack(spacing: 26) {
+                ForEach(Array(items.enumerated()), id: \.element.id) { index, lesson in
+                    lessonNode(lesson, lane: index)
+                }
+            }
+            .padding(.vertical, 8)
+            .background {
+                Capsule().fill(RushTheme.teal.opacity(0.16)).frame(width: 8)
+            }
+        }
+    }
+
+    private func lessonNode(_ lesson: LessonSummary, lane: Int) -> some View {
+        let current = lesson.id == nextLessonID
+        let done = lesson.isCompleted
+        return Button { state.perform { try await state.startLesson(lesson) } } label: {
+            VStack(spacing: 12) {
+                ZStack {
+                    Circle()
+                        .fill(done ? RushTheme.teal : current ? RushTheme.accent : RushTheme.card)
+                        .frame(width: current ? 86 : 68, height: current ? 86 : 68)
+                        .overlay(Circle().strokeBorder(done || current ? Color.white.opacity(0.4) : RushTheme.accent.opacity(0.35), lineWidth: 3))
+                        .shadow(color: (done ? RushTheme.teal : RushTheme.accent).opacity(current ? 0.28 : 0.08), radius: 10, y: 4)
+                    Image(systemName: done ? "checkmark" : "play.fill")
+                        .font(current ? .title.bold() : .title3.bold())
+                        .foregroundStyle(done || current ? .white : RushTheme.accent)
+                }
+                if current {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(L10n.content(lesson.topic)).font(.headline)
+                        Text(difficultyLabel(lesson.difficulty)).font(.subheadline)
+                        Text(L10n.text("Начать")).font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 10)
+                            .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .padding(14)
+                    .frame(width: 230)
+                    .background(RushTheme.accent, in: RoundedRectangle(cornerRadius: 18))
+                    .foregroundStyle(.white)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: laneAlignment(lane))
+            .padding(.horizontal, 12)
+        }
+        .buttonStyle(.plain)
+        .disabled(state.busy)
+        .id(lesson.id)
+        .accessibilityLabel("\(L10n.content(lesson.topic)), \(difficultyLabel(lesson.difficulty))")
+        .accessibilityValue(done ? L10n.text("Пройден") : L10n.text("Начать"))
+    }
+
+    private func laneAlignment(_ index: Int) -> Alignment {
+        switch index % 4 {
+        case 1: return .trailing
+        case 3: return .leading
+        default: return .center
+        }
+    }
+
+    private func lessons(in topic: String) -> [LessonSummary] {
+        state.lessons.filter { $0.topic == topic }.sorted {
+            let levels = ["EASY", "MEDIUM", "HARD"]
+            let lhs = levels.firstIndex(of: $0.difficulty) ?? 1
+            let rhs = levels.firstIndex(of: $1.difficulty) ?? 1
+            return lhs == rhs ? $0.id < $1.id : lhs < rhs
+        }
+    }
+
     private func load() async { do { try await state.loadLessons() } catch { state.error = error.localizedDescription } }
 }
 
