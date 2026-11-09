@@ -2,33 +2,109 @@ import SwiftUI
 
 struct LearnView: View {
     @AppStorage("duelrush.language") private var interfaceLanguage = "system"
+    @AppStorage("duelrush.learn.course") private var course = "grammar"
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @EnvironmentObject private var state: AppState
+    @State private var reviewing = false
+    private var habit: LearningProgress { LearningProgress(results: state.localHistory) }
+    private var showsWords: Bool { course == "words" }
     var body: some View {
         let _ = interfaceLanguage
         ScrollView {
             VStack(spacing: 20) {
                 ResumeWorkoutCard()
-                HeroCard(eyebrow: L10n.text("Каждый день — шаг вперёд"), title: L10n.text("Твой английский"), detail: L10n.text("Уроки, практика и умное повторение."), image: "learning")
-                RushCard {
-                    VStack(alignment: .leading, spacing: 14) {
-                        Label(L10n.text("Слушай и запоминай"), systemImage: "headphones").font(.title2.bold())
-                        Text(L10n.text("Два самостоятельных режима для ежедневной практики.")).foregroundStyle(.secondary)
-                        NavigationLink { ListeningView() } label: {
-                            Label(L10n.text("Открыть аудирование"), systemImage: "waveform").frame(maxWidth: .infinity)
-                        }.buttonStyle(RushButtonStyle())
-                        NavigationLink { WordsView() } label: {
-                            Label(L10n.text("Словарь и интервальное повторение"), systemImage: "rectangle.on.rectangle.fill").frame(maxWidth: .infinity)
-                        }.buttonStyle(SoftButtonStyle(color: .purple))
+                habitCard
+                courseSwitcher
+                if showsWords { wordsCourse } else { grammarCourse }
+            }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: course)
+        }.background(RushTheme.background).navigationTitle(L10n.text("Обучение"))
+            .task { await load() }.refreshable { await load() }
+            .sheet(isPresented: $reviewing) { WordReviewView(words: state.dueWords) }
+    }
+
+    private var habitCard: some View {
+        RushCard {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack {
+                    Label(L10n.text("Серия практики: \(habit.streakDays)"), systemImage: "flame.fill").foregroundStyle(RushTheme.accent)
+                    Spacer(minLength: 8)
+                    Text(L10n.text("\(habit.minutesToday) / 10 мин сегодня"))
+                }.font(.subheadline.bold())
+                NavigationLink { DailyTipView() } label: {
+                    HStack {
+                        Label(L10n.text("Совет дня"), systemImage: "lightbulb.fill")
+                        Spacer()
+                        if state.economy?.dailyTipAvailable == true {
+                            Text(L10n.text("Можно забрать награду")).font(.caption.bold()).foregroundStyle(RushTheme.gold)
+                        }
+                        Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.secondary)
+                    }.font(.subheadline.bold())
+                }.buttonStyle(.plain)
+                Text(L10n.text("Время практики учитывается на этом устройстве; завершённые уроки общие с Android.")).font(.caption2).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private var courseSwitcher: some View {
+        HStack(alignment: .top, spacing: 12) {
+            courseChoice("grammar", title: L10n.text("Грамматика"), detail: L10n.text("Пройдено \(state.lessons.filter(\.isCompleted).count) из \(state.lessons.count) уроков"), symbol: "text.book.closed.fill", color: RushTheme.teal)
+            courseChoice("words", title: L10n.text("Слова"), detail: state.dueWords.isEmpty ? L10n.text("На сегодня всё!") : L10n.text("Повторить · \(state.dueWords.count)"), symbol: "rectangle.on.rectangle.fill", color: .purple)
+        }
+    }
+
+    private var grammarCourse: some View {
+        VStack(spacing: 20) {
+            LearningPathCard()
+            NavigationLink { TopicsView() } label: { FeatureTile(title: L10n.text("Темы и уроки"), detail: L10n.text("Выбери тему и проходи её в своём темпе"), symbol: "books.vertical.fill", color: RushTheme.gold) }.buttonStyle(.plain)
+            NavigationLink { PracticeSetupView() } label: { FeatureTile(title: L10n.text("Быстрая практика"), detail: L10n.text("Несколько минут, чтобы стать увереннее"), symbol: "sparkles", color: RushTheme.accent) }.buttonStyle(.plain)
+            Text(L10n.text("Уроки по темам. Словарь и повторения — в соседнем разделе.")).font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    private var wordsCourse: some View {
+        VStack(spacing: 20) {
+            RushCard {
+                VStack(alignment: .leading, spacing: 14) {
+                    Label(L10n.text("Словарь и интервальное повторение"), systemImage: "rectangle.on.rectangle.fill").font(.title2.bold())
+                    Text(L10n.text("\(state.words.count) в словаре · \(state.dueWords.count) пора повторить")).foregroundStyle(.secondary)
+                    if state.dueWords.isEmpty {
+                        Label(L10n.text("На сегодня всё!"), systemImage: "checkmark.seal.fill").foregroundStyle(RushTheme.teal).font(.headline)
+                    } else {
+                        Button(L10n.text("Повторить карточки · \(state.dueWords.count)"), systemImage: "play.rectangle.fill") { reviewing = true }
+                            .buttonStyle(RushButtonStyle()).disabled(state.busy)
                     }
                 }
-                LearningPathCard()
-                NavigationLink { PracticeSetupView() } label: { FeatureTile(title: L10n.text("Быстрая практика"), detail: L10n.text("Несколько минут, чтобы стать увереннее"), symbol: "sparkles", color: RushTheme.accent) }.buttonStyle(.plain)
-                NavigationLink { TopicsView() } label: { FeatureTile(title: L10n.text("Темы и уроки"), detail: L10n.text("Выбери тему и проходи её в своём темпе"), symbol: "books.vertical.fill", color: RushTheme.gold) }.buttonStyle(.plain)
-                NavigationLink { DailyTipView() } label: { FeatureTile(title: L10n.text("Совет дня"), detail: L10n.text("Полезная привычка и ежедневная награда"), symbol: "lightbulb.fill", color: RushTheme.gold) }.buttonStyle(.plain)
-            }.padding(20).frame(maxWidth: 760).frame(maxWidth: .infinity)
-        }.background(RushTheme.background).navigationTitle(L10n.text("Обучение"))
-            .task { do { try await state.loadLessons() } catch { state.error = error.localizedDescription } }
-            .refreshable { do { try await state.loadLessons() } catch { state.error = error.localizedDescription } }
+            }
+            NavigationLink { WordsView() } label: { FeatureTile(title: L10n.text("Твой словарь"), detail: L10n.text("Сохраняй новые слова, а мы напомним, когда их повторить."), symbol: "text.book.closed.fill", color: .purple) }.buttonStyle(.plain)
+            NavigationLink { ListeningView() } label: { FeatureTile(title: L10n.text("Слушай и запоминай"), detail: L10n.text("Прослушайте фразу, затем произнесите её или напишите услышанное."), symbol: "waveform", color: RushTheme.teal) }.buttonStyle(.plain)
+            Text(L10n.text("Словарь и повторения. Уроки по темам — в соседнем разделе.")).font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    private func courseChoice(_ id: String, title: String, detail: String, symbol: String, color: Color) -> some View {
+        let selected = course == id
+        return Button {
+            if reduceMotion { course = id }
+            else { withAnimation(.easeInOut(duration: 0.2)) { course = id } }
+        } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                Image(systemName: symbol).font(.title3).foregroundStyle(selected ? color : .secondary)
+                Text(title).font(.headline).foregroundStyle(.primary)
+                Text(detail).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, minHeight: 118, alignment: .topLeading)
+            .background(selected ? color.opacity(0.12) : RushTheme.card, in: RoundedRectangle(cornerRadius: 22))
+            .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(selected ? color.opacity(0.7) : Color.primary.opacity(0.06), lineWidth: selected ? 1.5 : 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func load() async {
+        do { try await state.loadLessons() } catch { state.error = error.localizedDescription }
+        do { try await state.loadWords() } catch { state.error = error.localizedDescription }
     }
 }
 

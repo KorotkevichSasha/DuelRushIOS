@@ -13,17 +13,11 @@ struct LearningPathCard: View {
     }
     var body: some View {
         let _ = interfaceLanguage
-        let habit = LearningProgress(results: state.localHistory)
         RushCard {
             VStack(alignment: .leading, spacing: 16) {
                 Label(L10n.text("Твой путь обучения"), systemImage: "point.topleft.down.curvedto.point.bottomright.up").font(.title3.bold())
                 ProgressView(value: Double(completed), total: Double(max(1, state.lessons.count))).tint(RushTheme.teal)
                 Text(L10n.text("Пройдено \(completed) из \(state.lessons.count) уроков")).font(.subheadline)
-                HStack {
-                    Label(L10n.text("Серия практики: \(habit.streakDays)"), systemImage: "flame.fill")
-                    Spacer()
-                    Text(L10n.text("\(habit.minutesToday) / 10 мин сегодня"))
-                }.font(.caption).foregroundStyle(.secondary)
                 if let next {
                     Button { state.perform { try await state.startLesson(next) } } label: {
                         VStack(alignment: .leading, spacing: 5) {
@@ -34,7 +28,6 @@ struct LearningPathCard: View {
                 } else if !state.lessons.isEmpty {
                     Label(L10n.text("Все уроки пройдены! Можно повторить любую тему."), systemImage: "checkmark.seal.fill").foregroundStyle(RushTheme.teal).font(.subheadline)
                 }
-                Text(L10n.text("Время практики учитывается на этом устройстве; завершённые уроки общие с Android.")).font(.caption2).foregroundStyle(.secondary)
             }
         }
     }

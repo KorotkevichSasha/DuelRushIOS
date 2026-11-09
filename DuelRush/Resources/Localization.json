@@ -941,7 +941,11 @@
     "Не хватает золота. Есть {0}, нужно {1}.": "Not enough gold. You have {0} and need {1}.",
     "Безлимитная энергия уже активна. Искры покупать не нужно.": "Unlimited energy is already active. No need to buy sparks.",
     "Запас искр уже полный.": "Spark storage is already full.",
-    "Сейчас нельзя купить больше усиленных дуэлей.": "You can't buy more boosted duels right now."
+    "Сейчас нельзя купить больше усиленных дуэлей.": "You can't buy more boosted duels right now.",
+    "Грамматика": "Grammar",
+    "Слова": "Words",
+    "Уроки по темам. Словарь и повторения — в соседнем разделе.": "Topic lessons. The word deck and reviews are in the other section.",
+    "Словарь и повторения. Уроки по темам — в соседнем разделе.": "Word deck and reviews. Topic lessons are in the other section."
   },
   "tr": {
     "Молодому ученому было полезно обсудить результат со своей командой.": "Genç bilim insanının sonucu ekibiyle tartışması faydalı oldu.",
@@ -1906,7 +1910,11 @@
     "Не хватает золота. Есть {0}, нужно {1}.": "Yeterli altın yok. Sende {0} var, {1} gerekli.",
     "Безлимитная энергия уже активна. Искры покупать не нужно.": "Sınırsız enerji zaten açık. Kıvılcım almana gerek yok.",
     "Запас искр уже полный.": "Kıvılcım deposu zaten dolu.",
-    "Сейчас нельзя купить больше усиленных дуэлей.": "Şu anda daha fazla güçlendirilmiş düello alınamaz."
+    "Сейчас нельзя купить больше усиленных дуэлей.": "Şu anda daha fazla güçlendirilmiş düello alınamaz.",
+    "Грамматика": "Dilbilgisi",
+    "Слова": "Kelimeler",
+    "Уроки по темам. Словарь и повторения — в соседнем разделе.": "Konu dersleri. Kelime destesi ve tekrarlar diğer bölümde.",
+    "Словарь и повторения. Уроки по темам — в соседнем разделе.": "Kelime destesi ve tekrarlar. Konu dersleri diğer bölümde."
   },
   "es": {
     "Молодому ученому было полезно обсудить результат со своей командой.": "Al joven científico le resultó útil discutir el resultado con su equipo.",
@@ -2871,7 +2879,11 @@
     "Не хватает золота. Есть {0}, нужно {1}.": "No hay suficiente oro. Tienes {0} y necesitas {1}.",
     "Безлимитная энергия уже активна. Искры покупать не нужно.": "La energía ilimitada ya está activa. No hace falta comprar chispas.",
     "Запас искр уже полный.": "El depósito de chispas ya está lleno.",
-    "Сейчас нельзя купить больше усиленных дуэлей.": "Ahora no puedes comprar más duelos potenciados."
+    "Сейчас нельзя купить больше усиленных дуэлей.": "Ahora no puedes comprar más duelos potenciados.",
+    "Грамматика": "Gramática",
+    "Слова": "Palabras",
+    "Уроки по темам. Словарь и повторения — в соседнем разделе.": "Lecciones por tema. El vocabulario y los repasos están en la otra sección.",
+    "Словарь и повторения. Уроки по темам — в соседнем разделе.": "Vocabulario y repasos. Las lecciones por tema están en la otra sección."
   },
   "pt": {
     "Молодому ученому было полезно обсудить результат со своей командой.": "Foi útil para o jovem cientista discutir o resultado com sua equipe.",
@@ -3836,6 +3848,10 @@
     "Не хватает золота. Есть {0}, нужно {1}.": "Ouro insuficiente. Você tem {0} e precisa de {1}.",
     "Безлимитная энергия уже активна. Искры покупать не нужно.": "A energia ilimitada já está ativa. Não precisa comprar faíscas.",
     "Запас искр уже полный.": "O estoque de faíscas já está cheio.",
-    "Сейчас нельзя купить больше усиленных дуэлей.": "Não dá para comprar mais duelos turbinados agora."
+    "Сейчас нельзя купить больше усиленных дуэлей.": "Não dá para comprar mais duelos turbinados agora.",
+    "Грамматика": "Gramática",
+    "Слова": "Palavras",
+    "Уроки по темам. Словарь и повторения — в соседнем разделе.": "Lições por tema. O vocabulário e as revisões ficam na outra seção.",
+    "Словарь и повторения. Уроки по темам — в соседнем разделе.": "Vocabulário e revisões. As lições por tema ficam na outra seção."
   }
 }
