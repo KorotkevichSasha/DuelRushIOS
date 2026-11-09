@@ -47,9 +47,6 @@ struct StoreView: View {
                         }
                     }
                 }.buttonStyle(.plain).disabled(state.busy || state.economy?.dailyGiftAvailable != true)
-                NavigationLink { DailyTipView() } label: {
-                    FeatureTile(title: L10n.text("Совет дня"), detail: L10n.text("Полезная привычка с наградой"), symbol: "lightbulb.fill", color: RushTheme.gold)
-                }.buttonStyle(.plain)
                 NavigationLink { AvatarPickerView() } label: {
                     FeatureTile(title: L10n.text("Коллекция аватаров"), detail: L10n.text("Бесплатные образы, редкие аватары и своё фото"), symbol: "person.crop.circle.badge.plus", color: .purple)
                 }.buttonStyle(.plain)
@@ -107,15 +104,14 @@ struct StoreView: View {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                     ForEach(Array(ChatRules.premiumReactions.enumerated()), id: \.offset) { index, emoji in
                         let owned = ChatRules.freeReactions.contains(emoji) || ChatRules.unlocked(index, mask: state.economy?.chatReactionMask ?? 0)
-                        let shortfall = max(0, ChatRules.reactionPrice - (state.economy?.gold ?? 0))
                         Button {
                             guard state.requireGold(ChatRules.reactionPrice) else { return }
                             purchase = ShopItem(id: "chat-reactions/\(index)", title: L10n.text("Реакция \(emoji)"), price: ChatRules.reactionPrice)
                         } label: {
                             VStack(spacing: 12) {
                                 Text(emoji).font(.system(size: 48))
-                                Label(owned ? L10n.text("Открыто") : shortfall > 0 ? L10n.text("Не хватает \(shortfall) золота") : L10n.text("150 золота"), systemImage: owned ? "checkmark.circle.fill" : "lock.fill").font(.caption.bold())
-                                    .foregroundStyle(owned ? RushTheme.teal : shortfall > 0 ? RushTheme.accent : RushTheme.gold)
+                                Label(owned ? L10n.text("Открыто") : L10n.text("150 золота"), systemImage: owned ? "checkmark.circle.fill" : "lock.fill").font(.caption.bold())
+                                    .foregroundStyle(owned ? RushTheme.teal : RushTheme.gold)
                             }.frame(maxWidth: .infinity).padding(18)
                                 .background(RushTheme.gold.opacity(0.06), in: RoundedRectangle(cornerRadius: 20))
                         }.buttonStyle(.plain).disabled(owned || state.busy)
@@ -138,9 +134,6 @@ struct StoreView: View {
                 VStack(alignment: .leading, spacing: 5) {
                     if featured { Text(L10n.text("ВЫГОДНЫЙ ЗАПАС")).font(.caption2.bold()).tracking(1).foregroundStyle(RushTheme.teal) }
                     Text(item.title).font(.subheadline.bold()).foregroundStyle(.primary)
-                    if let block {
-                        Text(block).font(.caption).foregroundStyle(RushTheme.accent).fixedSize(horizontal: false, vertical: true)
-                    }
                 }
                 Spacer(minLength: 0)
                 Label("\(item.price)", systemImage: "star.circle.fill").font(.subheadline.bold()).foregroundStyle(RushTheme.gold)
@@ -149,7 +142,6 @@ struct StoreView: View {
                 .background(color.opacity(featured ? 0.10 : 0.035), in: RoundedRectangle(cornerRadius: 22))
                 .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(color.opacity(featured ? 0.45 : 0.1), lineWidth: featured ? 1.5 : 1))
         }.buttonStyle(.plain).disabled(state.busy)
-            .opacity(block == nil ? 1 : 0.85)
     }
     private func shopBlock(_ item: ShopItem) -> String? {
         guard let economy = state.economy else {
@@ -163,7 +155,7 @@ struct StoreView: View {
             return L10n.text("Сейчас нельзя купить больше усиленных дуэлей.")
         }
         guard economy.gold >= item.price else {
-            return L10n.text("Не хватает золота. Есть \(economy.gold), нужно \(item.price).")
+            return L10n.text("Не куплено. Не хватает золота.")
         }
         return nil
     }

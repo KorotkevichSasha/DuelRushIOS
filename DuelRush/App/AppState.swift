@@ -629,7 +629,7 @@ final class AppState: ObservableObject {
     func requireGold(_ price: Int) -> Bool {
         let gold = economy?.gold ?? 0
         guard gold >= price else {
-            error = L10n.text("Не хватает золота. Есть \(gold), нужно \(price).")
+            error = L10n.text("Не куплено. Не хватает золота.")
             return false
         }
         return true
