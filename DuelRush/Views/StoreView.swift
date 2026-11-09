@@ -93,6 +93,7 @@ struct StoreView: View {
                 if let item = purchase {
                     Button(L10n.text("Купить за \(item.price) золота")) {
                         purchase = nil
+                        guard state.requireGold(item.price) else { return }
                         state.perform { try await state.buyEconomy(item.id) }
                     }
                 }
@@ -106,16 +107,18 @@ struct StoreView: View {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                     ForEach(Array(ChatRules.premiumReactions.enumerated()), id: \.offset) { index, emoji in
                         let owned = ChatRules.freeReactions.contains(emoji) || ChatRules.unlocked(index, mask: state.economy?.chatReactionMask ?? 0)
+                        let shortfall = max(0, ChatRules.reactionPrice - (state.economy?.gold ?? 0))
                         Button {
+                            guard state.requireGold(ChatRules.reactionPrice) else { return }
                             purchase = ShopItem(id: "chat-reactions/\(index)", title: L10n.text("Реакция \(emoji)"), price: ChatRules.reactionPrice)
                         } label: {
                             VStack(spacing: 12) {
                                 Text(emoji).font(.system(size: 48))
-                                Label(owned ? L10n.text("Открыто") : L10n.text("150 золота"), systemImage: owned ? "checkmark.circle.fill" : "lock.fill").font(.caption.bold())
-                                    .foregroundStyle(owned ? RushTheme.teal : RushTheme.gold)
+                                Label(owned ? L10n.text("Открыто") : shortfall > 0 ? L10n.text("Не хватает \(shortfall) золота") : L10n.text("150 золота"), systemImage: owned ? "checkmark.circle.fill" : "lock.fill").font(.caption.bold())
+                                    .foregroundStyle(owned ? RushTheme.teal : shortfall > 0 ? RushTheme.accent : RushTheme.gold)
                             }.frame(maxWidth: .infinity).padding(18)
                                 .background(RushTheme.gold.opacity(0.06), in: RoundedRectangle(cornerRadius: 20))
-                        }.buttonStyle(.plain).disabled(owned || state.busy || (state.economy?.gold ?? 0) < ChatRules.reactionPrice)
+                        }.buttonStyle(.plain).disabled(owned || state.busy)
                     }
                 }
             }
@@ -125,12 +128,19 @@ struct StoreView: View {
         let featured = item.id == "rush-packs/BOOST"
         let symbol = item.id.hasPrefix("rush-packs") ? "bolt.fill" : item.id == "reward-boost" ? "sparkles" : "flame.fill"
         let color = item.id.hasPrefix("rush-packs") ? RushTheme.teal : RushTheme.gold
-        return Button { purchase = item } label: {
+        let block = shopBlock(item)
+        return Button {
+            if let block { state.error = block; return }
+            purchase = item
+        } label: {
             HStack(spacing: 14) {
                 JewelIcon(symbol: symbol, color: color, size: 42)
                 VStack(alignment: .leading, spacing: 5) {
                     if featured { Text(L10n.text("ВЫГОДНЫЙ ЗАПАС")).font(.caption2.bold()).tracking(1).foregroundStyle(RushTheme.teal) }
                     Text(item.title).font(.subheadline.bold()).foregroundStyle(.primary)
+                    if let block {
+                        Text(block).font(.caption).foregroundStyle(RushTheme.accent).fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 Spacer(minLength: 0)
                 Label("\(item.price)", systemImage: "star.circle.fill").font(.subheadline.bold()).foregroundStyle(RushTheme.gold)
@@ -138,14 +148,24 @@ struct StoreView: View {
             }.padding(14)
                 .background(color.opacity(featured ? 0.10 : 0.035), in: RoundedRectangle(cornerRadius: 22))
                 .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(color.opacity(featured ? 0.45 : 0.1), lineWidth: featured ? 1.5 : 1))
-        }.buttonStyle(.plain).disabled(state.busy || !canBuy(item))
-            .opacity((state.economy?.gold ?? 0) < item.price ? 0.55 : 1)
+        }.buttonStyle(.plain).disabled(state.busy)
+            .opacity(block == nil ? 1 : 0.85)
     }
-    private func canBuy(_ item: ShopItem) -> Bool {
-        guard let economy = state.economy, economy.gold >= item.price else { return false }
-        if item.id.hasPrefix("rush-packs") { return !economy.unlimitedEnergy && economy.rushCharges < economy.maxRushCharges }
-        if item.id == "reward-boost" { return (economy.rewardBoostDuelsRemaining ?? 0) <= 6 }
-        return true
+    private func shopBlock(_ item: ShopItem) -> String? {
+        guard let economy = state.economy else {
+            return L10n.text("Профиль ещё не загружен. Обновите экран и попробуйте снова.")
+        }
+        if item.id.hasPrefix("rush-packs") {
+            if economy.unlimitedEnergy { return L10n.text("Безлимитная энергия уже активна. Искры покупать не нужно.") }
+            if economy.rushCharges >= economy.maxRushCharges { return L10n.text("Запас искр уже полный.") }
+        }
+        if item.id == "reward-boost", (economy.rewardBoostDuelsRemaining ?? 0) > 6 {
+            return L10n.text("Сейчас нельзя купить больше усиленных дуэлей.")
+        }
+        guard economy.gold >= item.price else {
+            return L10n.text("Не хватает золота. Есть \(economy.gold), нужно \(item.price).")
+        }
+        return nil
     }
     private func load() async { do { try await state.loadProfile() } catch { state.error = error.localizedDescription } }
 }

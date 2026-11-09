@@ -625,6 +625,16 @@ final class AppState: ObservableObject {
         notice = RewardNotice(title: gift.awarded ? L10n.text("Ежедневный подарок") : L10n.text("Подарок уже получен"),
             detail: L10n.text("+\(gift.goldAwarded) золота · +\(gift.rushChargesAwarded) Rush-искр"))
     }
+    @discardableResult
+    func requireGold(_ price: Int) -> Bool {
+        let gold = economy?.gold ?? 0
+        guard gold >= price else {
+            error = L10n.text("Не хватает золота. Есть \(gold), нужно \(price).")
+            return false
+        }
+        return true
+    }
+
     func buyEconomy(_ path: String) async throws {
         economy = try await api.call("users/economy/\(path)", method: "POST")
         notice = RewardNotice(title: L10n.text("Готово"), detail: L10n.text("Баланс обновлён"))

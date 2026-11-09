@@ -102,7 +102,7 @@ struct AvatarPickerView: View {
                                     state.profile = updated; state.economy = updated.economy
 
                                 }
-                            } else { buyingIndex = index }
+                            } else if state.requireGold(prices[index] ?? 0) { buyingIndex = index }
                         } label: {
                             VStack(spacing: 8) {
                                 Image(String(format: "avatar_%02d", index)).resizable().scaledToFit().frame(height: 86).clipShape(Circle())
@@ -121,24 +121,29 @@ struct AvatarPickerView: View {
                         Label(L10n.text("Загрузить своё фото"), systemImage: "photo")
                     }.buttonStyle(SoftButtonStyle()).disabled(state.busy)
                 } else {
-                    Button(L10n.text("Свой аватар · 5000 золота")) { buyingCustom = true }.buttonStyle(SoftButtonStyle())
-                        .disabled(state.busy || (state.economy?.gold ?? 0) < 5000)
+                    Button(L10n.text("Свой аватар · 5000 золота")) {
+                        guard state.requireGold(5000) else { return }
+                        buyingCustom = true
+                    }.buttonStyle(SoftButtonStyle()).disabled(state.busy)
                 }
             }.padding(24).frame(maxWidth: 700).frame(maxWidth: .infinity)
         }.navigationTitle(L10n.text("Аватары")).background(RushTheme.background)
             .confirmationDialog(L10n.text("Купить аватар за \(prices[buyingIndex ?? 0] ?? 0) золота?"), isPresented: Binding(get: { buyingIndex != nil }, set: { if !$0 { buyingIndex = nil } }), titleVisibility: .visible) {
                 if let index = buyingIndex {
                     Button(L10n.text("Купить")) {
+                        let price = prices[index] ?? 0
                         buyingIndex = nil
+                        guard state.requireGold(price) else { return }
                         state.perform {
                             let _: Profile = try await state.api.call("users/profile/avatar/default/\(index)/purchase", method: "POST")
                             try await state.loadProfile()
                         }
-                    }.disabled((state.economy?.gold ?? 0) < (prices[index] ?? 0))
+                    }
                 }
             }
             .confirmationDialog(L10n.text("Открыть загрузку своего фото за 5000 золота?"), isPresented: $buyingCustom, titleVisibility: .visible) {
                 Button(L10n.text("Открыть за 5000 золота")) {
+                    guard state.requireGold(5000) else { return }
                     state.perform {
                         let _: Profile = try await state.api.call("users/profile/avatar/custom/purchase", method: "POST")
                         try await state.loadProfile()

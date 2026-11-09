@@ -44,13 +44,15 @@ struct DuelChatView: View {
                 get: { buyingReaction != nil }, set: { if !$0 { buyingReaction = nil } }), titleVisibility: .visible) {
                 if let index = buyingReaction {
                     Button(L10n.text("Купить за \(ChatRules.reactionPrice) золота")) {
-                        buyingReaction = nil; purchasing = true
+                        buyingReaction = nil
+                        guard state.requireGold(ChatRules.reactionPrice) else { return }
+                        purchasing = true
                         Task {
                             defer { purchasing = false }
                             do { state.economy = try await state.api.call("users/economy/chat-reactions/\(index)", method: "POST") }
                             catch { chat.error = error.localizedDescription }
                         }
-                    }.disabled((state.economy?.gold ?? 0) < ChatRules.reactionPrice || purchasing)
+                    }.disabled(purchasing)
                 }
             }
         }
@@ -110,7 +112,8 @@ struct DuelChatView: View {
                     ForEach(Array(ChatRules.premiumReactions.enumerated()), id: \.offset) { index, reaction in
                         let unlocked = ChatRules.freeReactions.contains(reaction) || ChatRules.unlocked(index, mask: state.economy?.chatReactionMask ?? 0)
                         Button {
-                            if unlocked { send(reaction, reaction: true) } else { buyingReaction = index }
+                            if unlocked { send(reaction, reaction: true) }
+                            else if state.requireGold(ChatRules.reactionPrice) { buyingReaction = index }
                         } label: {
                             VStack(spacing: 2) {
                                 Text(reaction).font(.title)
