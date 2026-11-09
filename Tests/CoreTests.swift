@@ -108,6 +108,25 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(places.map(\.place), [1, 2, 3])
         XCTAssertEqual(places.last?.isYou, true)
     }
+    func testStudyReminderUsesChosenClockOnTheNextSevenDays() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let slots = StudyReminderPlan.upcoming(hour: 26, minute: -5, count: 7, from: now, calendar: calendar)
+        XCTAssertEqual(slots.count, 7)
+        XCTAssertEqual(slots[0].hour, 23)
+        XCTAssertEqual(slots[0].minute, 0)
+        let tomorrow = calendar.dateComponents([.year, .month, .day], from: calendar.date(byAdding: .day, value: 1, to: now)!)
+        XCTAssertEqual(slots[0].year, tomorrow.year)
+        XCTAssertEqual(slots[0].month, tomorrow.month)
+        XCTAssertEqual(slots[0].day, tomorrow.day)
+        let week = calendar.dateComponents([.day], from: calendar.date(byAdding: .day, value: 7, to: now)!)
+        XCTAssertEqual(slots[6].day, week.day)
+        XCTAssertEqual(slots[6].hour, 23)
+        let evening = StudyReminderPlan.upcoming(hour: 21, minute: 30, count: 1, from: now, calendar: calendar)
+        XCTAssertEqual(evening[0].hour, 21)
+        XCTAssertEqual(evening[0].minute, 30)
+    }
     func testSTOMPHeaderEscapesAndUnicodeJSONRoundTrip() {
         let frame = STOMPFrame(command: "MESSAGE", headers: ["destination": "/user/queue/duel-found", "custom": "colon:line\nslash\\"], body: "{\"username\":\"Саша\"}")
         XCTAssertEqual(STOMPFrame.parse(frame.encoded)?.body, frame.body)

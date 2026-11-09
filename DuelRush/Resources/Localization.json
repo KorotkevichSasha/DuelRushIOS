@@ -934,7 +934,9 @@
     "Рядом": "Nearby",
     "Таблица": "Table",
     "Топ": "Top",
-    "Ты, место {0}, {1} рейтинга": "You, place {0}, {1} rating"
+    "Ты, место {0}, {1} рейтинга": "You, place {0}, {1} rating",
+    "Напоминать о практике": "Remind me to practice",
+    "Время напоминания": "Reminder time"
   },
   "tr": {
     "Молодому ученому было полезно обсудить результат со своей командой.": "Genç bilim insanının sonucu ekibiyle tartışması faydalı oldu.",
@@ -1892,7 +1894,9 @@
     "Рядом": "Yakın",
     "Таблица": "Tablo",
     "Топ": "Zirve",
-    "Ты, место {0}, {1} рейтинга": "Sen, sıra {0}, {1} puan"
+    "Ты, место {0}, {1} рейтинга": "Sen, sıra {0}, {1} puan",
+    "Напоминать о практике": "Pratiği hatırlat",
+    "Время напоминания": "Hatırlatma saati"
   },
   "es": {
     "Молодому ученому было полезно обсудить результат со своей командой.": "Al joven científico le resultó útil discutir el resultado con su equipo.",
@@ -2850,7 +2854,9 @@
     "Рядом": "Cerca",
     "Таблица": "Tabla",
     "Топ": "Top",
-    "Ты, место {0}, {1} рейтинга": "Tú, puesto {0}, {1} de clasificación"
+    "Ты, место {0}, {1} рейтинга": "Tú, puesto {0}, {1} de clasificación",
+    "Напоминать о практике": "Recordarme practicar",
+    "Время напоминания": "Hora del recordatorio"
   },
   "pt": {
     "Молодому ученому было полезно обсудить результат со своей командой.": "Foi útil para o jovem cientista discutir o resultado com sua equipe.",
@@ -3808,6 +3814,8 @@
     "Рядом": "Perto",
     "Таблица": "Tabela",
     "Топ": "Topo",
-    "Ты, место {0}, {1} рейтинга": "Você, lugar {0}, {1} de ranking"
+    "Ты, место {0}, {1} рейтинга": "Você, lugar {0}, {1} de ranking",
+    "Напоминать о практике": "Lembrar de praticar",
+    "Время напоминания": "Hora do lembrete"
   }
 }

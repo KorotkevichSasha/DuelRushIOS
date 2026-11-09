@@ -220,11 +220,31 @@ struct SettingsView: View {
     @AppStorage("duelrush.sounds") private var sounds = true
     @AppStorage("duelrush.haptics") private var haptics = true
     @AppStorage("duelrush.studyReminder.enabled") private var reminder = false
+    @AppStorage("duelrush.studyReminder.hour") private var reminderHour = 22
+    @AppStorage("duelrush.studyReminder.minute") private var reminderMinute = 0
     @State private var notificationMessage: String?
     @State private var email = ""
     @State private var deleting = false
     @State private var confirmText = ""
     @State private var loggingOut = false
+    private var reminderTime: Binding<Date> {
+        Binding(
+            get: {
+                var parts = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+                let clock = StudyReminderPlan.clamped(hour: reminderHour, minute: reminderMinute)
+                parts.hour = clock.hour
+                parts.minute = clock.minute
+                return Calendar.current.date(from: parts) ?? Date()
+            },
+            set: { date in
+                let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+                reminderHour = parts.hour ?? 22
+                reminderMinute = parts.minute ?? 0
+                guard reminder else { return }
+                Task { await StudyReminder.refreshIfEnabled() }
+            }
+        )
+    }
     var body: some View {
         let _ = interfaceLanguage
         Form {
@@ -238,7 +258,7 @@ struct SettingsView: View {
                 Toggle(L10n.text("Звуки приложения"), isOn: $sounds)
                 Toggle(L10n.text("Тактильный отклик"), isOn: $haptics)
                 Button(L10n.text("Проверить звук")) { InteractionFeedback.play(.tap) }
-                Toggle(L10n.text("Напоминать о практике в 22:00"), isOn: Binding(get: { reminder }, set: { value in
+                Toggle(L10n.text("Напоминать о практике"), isOn: Binding(get: { reminder }, set: { value in
                     if !value { reminder = false; StudyReminder.cancel() }
                     else {
                         Task {
@@ -249,6 +269,9 @@ struct SettingsView: View {
                         }
                     }
                 }))
+                if reminder {
+                    DatePicker(L10n.text("Время напоминания"), selection: reminderTime, displayedComponents: .hourAndMinute)
+                }
                 if let notificationMessage { Text(notificationMessage).font(.footnote).foregroundStyle(.secondary) }
             }
             Section(L10n.text("Оформление")) {

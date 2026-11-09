@@ -38,3 +38,21 @@ struct LeagueMilestone: Identifiable {
         .init(id: "LEGEND", name: "Legend", points: 3650, bonusGold: 500)
     ]
 }
+
+public enum StudyReminderPlan {
+    public static func clamped(hour: Int, minute: Int) -> (hour: Int, minute: Int) {
+        (min(23, max(0, hour)), min(59, max(0, minute)))
+    }
+
+    /// The next local days after `now`, at the chosen clock. Today is omitted: opening the app already counts as practice.
+    public static func upcoming(hour: Int, minute: Int, count: Int = 7, from now: Date = Date(), calendar: Calendar = .current) -> [DateComponents] {
+        let clock = clamped(hour: hour, minute: minute)
+        return (1...max(0, count)).compactMap { offset in
+            guard let date = calendar.date(byAdding: .day, value: offset, to: now) else { return nil }
+            var parts = calendar.dateComponents([.year, .month, .day], from: date)
+            parts.hour = clock.hour
+            parts.minute = clock.minute
+            return parts
+        }
+    }
+}
